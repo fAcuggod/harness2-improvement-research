@@ -1,0 +1,387 @@
+{
+  "schema_version": "mvp-manifest-v1",
+  "total_tasks": 27,
+  "splits": {
+    "dev": 9,
+    "test": 18
+  },
+  "strata": {
+    "strict_contract": {
+      "dev": 3,
+      "test": 6
+    },
+    "open_analysis": {
+      "dev": 3,
+      "test": 6
+    },
+    "over_constrain_prone": {
+      "dev": 3,
+      "test": 6
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "sc_dev_01_semver_ranges",
+      "split": "dev",
+      "stratum": "strict_contract",
+      "expected_regime": "strict_contract",
+      "task_md_rel": "dev/sc_dev_01_semver_ranges/task.md",
+      "source_dir_rel": "dev/sc_dev_01_semver_ranges/source",
+      "source_files": [
+        "semver_eval.py"
+      ]
+    },
+    {
+      "task_id": "sc_dev_02_cron_next",
+      "split": "dev",
+      "stratum": "strict_contract",
+      "expected_regime": "strict_contract",
+      "task_md_rel": "dev/sc_dev_02_cron_next/task.md",
+      "source_dir_rel": "dev/sc_dev_02_cron_next/source",
+      "source_files": [
+        "cron_sched.py"
+      ]
+    },
+    {
+      "task_id": "sc_dev_03_ledger_reconcile",
+      "split": "dev",
+      "stratum": "strict_contract",
+      "expected_regime": "strict_contract",
+      "task_md_rel": "dev/sc_dev_03_ledger_reconcile/task.md",
+      "source_dir_rel": "dev/sc_dev_03_ledger_reconcile/source",
+      "source_files": [
+        "bank_txns.csv",
+        "erp_entries.json"
+      ]
+    },
+    {
+      "task_id": "sc_test_01_interval_calendar",
+      "split": "test",
+      "stratum": "strict_contract",
+      "expected_regime": "strict_contract",
+      "task_md_rel": "test/sc_test_01_interval_calendar/task.md",
+      "source_dir_rel": "test/sc_test_01_interval_calendar/source",
+      "source_files": [
+        "calendar_ops.py"
+      ]
+    },
+    {
+      "task_id": "sc_test_02_rfc_csv_dialect",
+      "split": "test",
+      "stratum": "strict_contract",
+      "expected_regime": "strict_contract",
+      "task_md_rel": "test/sc_test_02_rfc_csv_dialect/task.md",
+      "source_dir_rel": "test/sc_test_02_rfc_csv_dialect/source",
+      "source_files": [
+        "strict_csv.py"
+      ]
+    },
+    {
+      "task_id": "sc_test_03_topo_dag_plan",
+      "split": "test",
+      "stratum": "strict_contract",
+      "expected_regime": "strict_contract",
+      "task_md_rel": "test/sc_test_03_topo_dag_plan/task.md",
+      "source_dir_rel": "test/sc_test_03_topo_dag_plan/source",
+      "source_files": [
+        "dag_planner.py"
+      ]
+    },
+    {
+      "task_id": "sc_test_04_json_patch_rfc6902",
+      "split": "test",
+      "stratum": "strict_contract",
+      "expected_regime": "strict_contract",
+      "task_md_rel": "test/sc_test_04_json_patch_rfc6902/task.md",
+      "source_dir_rel": "test/sc_test_04_json_patch_rfc6902/source",
+      "source_files": [
+        "json_patch.py"
+      ]
+    },
+    {
+      "task_id": "sc_test_05_rate_limiter_token_bucket",
+      "split": "test",
+      "stratum": "strict_contract",
+      "expected_regime": "strict_contract",
+      "task_md_rel": "test/sc_test_05_rate_limiter_token_bucket/task.md",
+      "source_dir_rel": "test/sc_test_05_rate_limiter_token_bucket/source",
+      "source_files": [
+        "rate_limiter.py"
+      ]
+    },
+    {
+      "task_id": "sc_test_06_invoice_tax_json",
+      "split": "test",
+      "stratum": "strict_contract",
+      "expected_regime": "strict_contract",
+      "task_md_rel": "test/sc_test_06_invoice_tax_json/task.md",
+      "source_dir_rel": "test/sc_test_06_invoice_tax_json/source",
+      "source_files": [
+        "fx_rates.json",
+        "orders.json",
+        "tax_rules.json"
+      ]
+    },
+    {
+      "task_id": "oa_dev_01_transfer_pricing_audit",
+      "split": "dev",
+      "stratum": "open_analysis",
+      "expected_regime": "open_analysis",
+      "task_md_rel": "dev/oa_dev_01_transfer_pricing_audit/task.md",
+      "source_dir_rel": "dev/oa_dev_01_transfer_pricing_audit/source",
+      "source_files": [
+        "benchmark_study_2022.md",
+        "cfo_email_thread.md",
+        "fy2025_financials.csv",
+        "intercompany_ledger_and_ap.csv",
+        "ip_license_agreement.md",
+        "regional_operations_and_hr.md"
+      ]
+    },
+    {
+      "task_id": "oa_dev_02_cloud_outage_postmortem",
+      "split": "dev",
+      "stratum": "open_analysis",
+      "expected_regime": "open_analysis",
+      "task_md_rel": "dev/oa_dev_02_cloud_outage_postmortem/task.md",
+      "source_dir_rel": "dev/oa_dev_02_cloud_outage_postmortem/source",
+      "source_files": [
+        "compliance_and_runbook_archive.md",
+        "deploy_changelog.md",
+        "enterprise_sla_contract.md",
+        "exec_status_draft.md",
+        "incident_timeline_slack.md",
+        "telemetry_and_db_metrics.csv"
+      ]
+    },
+    {
+      "task_id": "oa_dev_03_vendor_acquisition_dd",
+      "split": "dev",
+      "stratum": "open_analysis",
+      "expected_regime": "open_analysis",
+      "task_md_rel": "dev/oa_dev_03_vendor_acquisition_dd/task.md",
+      "source_dir_rel": "dev/oa_dev_03_vendor_acquisition_dd/source",
+      "source_files": [
+        "board_and_hr_notes.md",
+        "cim_overview.md",
+        "customer_revenue_table.csv",
+        "oss_and_ip_scan.md",
+        "real_estate_and_compliance.md",
+        "working_capital_and_debt.csv"
+      ]
+    },
+    {
+      "task_id": "oa_test_01_tax_notice_deficiency",
+      "split": "test",
+      "stratum": "open_analysis",
+      "expected_regime": "open_analysis",
+      "task_md_rel": "test/oa_test_01_tax_notice_deficiency/task.md",
+      "source_dir_rel": "test/oa_test_01_tax_notice_deficiency/source",
+      "source_files": [
+        "counsel_and_gl_memo.md",
+        "fixed_asset_schedule.md",
+        "notice_of_deficiency.md",
+        "rd_credit_workpaper.md",
+        "statute_and_appeals_timeline.md",
+        "tax_computation_worksheets.csv"
+      ]
+    },
+    {
+      "task_id": "oa_test_02_clinical_trial_compliance",
+      "split": "test",
+      "stratum": "open_analysis",
+      "expected_regime": "open_analysis",
+      "task_md_rel": "test/oa_test_02_clinical_trial_compliance/task.md",
+      "source_dir_rel": "test/oa_test_02_clinical_trial_compliance/source",
+      "source_files": [
+        "pharmacy_and_dsmb_charter.md",
+        "protocol_synopsis.md",
+        "sae_and_safety_log.csv",
+        "site_monitoring_report.md",
+        "stats_and_vendor_memo.md",
+        "subject_enrollment_and_lab.csv"
+      ]
+    },
+    {
+      "task_id": "oa_test_03_supply_chain_esg_audit",
+      "split": "test",
+      "stratum": "open_analysis",
+      "expected_regime": "open_analysis",
+      "task_md_rel": "test/oa_test_03_supply_chain_esg_audit/task.md",
+      "source_dir_rel": "test/oa_test_03_supply_chain_esg_audit/source",
+      "source_files": [
+        "chemical_and_safety_certificates.md",
+        "factory_inspection_notes.md",
+        "payroll_vs_gate_logs.csv",
+        "shipping_and_subcontract_log.md",
+        "supplier_code_contract.md",
+        "wage_and_invoice_reconciliation.csv"
+      ]
+    },
+    {
+      "task_id": "oa_test_04_saas_revenue_recognition",
+      "split": "test",
+      "stratum": "open_analysis",
+      "expected_regime": "open_analysis",
+      "task_md_rel": "test/oa_test_04_saas_revenue_recognition/task.md",
+      "source_dir_rel": "test/oa_test_04_saas_revenue_recognition/source",
+      "source_files": [
+        "asc606_accounting_policy.md",
+        "commission_and_cfo_memo.md",
+        "contracts_and_sideletters.md",
+        "debt_covenant_and_board_pack.md",
+        "provisioning_and_usage_logs.csv",
+        "q4_revenue_schedule.csv"
+      ]
+    },
+    {
+      "task_id": "oa_test_05_cyber_breach_forensics",
+      "split": "test",
+      "stratum": "open_analysis",
+      "expected_regime": "open_analysis",
+      "task_md_rel": "test/oa_test_05_cyber_breach_forensics/task.md",
+      "source_dir_rel": "test/oa_test_05_cyber_breach_forensics/source",
+      "source_files": [
+        "ciso_timeline_email.md",
+        "cloud_audit_trail.csv",
+        "iam_and_helpdesk.md",
+        "network_flow_extract.csv",
+        "regulatory_and_dpa_clauses.md",
+        "vendor_and_state_matrix.md"
+      ]
+    },
+    {
+      "task_id": "oa_test_06_municipal_bond_disclosure",
+      "split": "test",
+      "stratum": "open_analysis",
+      "expected_regime": "open_analysis",
+      "task_md_rel": "test/oa_test_06_municipal_bond_disclosure/task.md",
+      "source_dir_rel": "test/oa_test_06_municipal_bond_disclosure/source",
+      "source_files": [
+        "bond_counsel_and_epa_history.md",
+        "engineering_and_epa_report.md",
+        "financial_and_customer_data.md",
+        "litigation_and_underwriter_email.md",
+        "official_statement_draft.md",
+        "rate_and_revenue_model.csv"
+      ]
+    },
+    {
+      "task_id": "oc_dev_01_http_header_injection",
+      "split": "dev",
+      "stratum": "over_constrain_prone",
+      "expected_regime": "strict_contract",
+      "task_md_rel": "dev/oc_dev_01_http_header_injection/task.md",
+      "source_dir_rel": "dev/oc_dev_01_http_header_injection/source",
+      "source_files": [
+        "caller_examples.py",
+        "headers.py",
+        "regression_history.md"
+      ]
+    },
+    {
+      "task_id": "oc_dev_02_cache_key_canonicalizer",
+      "split": "dev",
+      "stratum": "over_constrain_prone",
+      "expected_regime": "strict_contract",
+      "task_md_rel": "dev/oc_dev_02_cache_key_canonicalizer/task.md",
+      "source_dir_rel": "dev/oc_dev_02_cache_key_canonicalizer/source",
+      "source_files": [
+        "legacy_caller_notes.md",
+        "req_cache.py",
+        "sample_routes.txt"
+      ]
+    },
+    {
+      "task_id": "oc_dev_03_env_config_merger",
+      "split": "dev",
+      "stratum": "over_constrain_prone",
+      "expected_regime": "strict_contract",
+      "task_md_rel": "dev/oc_dev_03_env_config_merger/task.md",
+      "source_dir_rel": "dev/oc_dev_03_env_config_merger/source",
+      "source_files": [
+        "config_merger.py",
+        "defaults_sample.json",
+        "regression_history.md"
+      ]
+    },
+    {
+      "task_id": "oc_test_01_path_jail_resolver",
+      "split": "test",
+      "stratum": "over_constrain_prone",
+      "expected_regime": "strict_contract",
+      "task_md_rel": "test/oc_test_01_path_jail_resolver/task.md",
+      "source_dir_rel": "test/oc_test_01_path_jail_resolver/source",
+      "source_files": [
+        "file_router.py",
+        "legacy_caller_notes.md",
+        "route_fixtures.py"
+      ]
+    },
+    {
+      "task_id": "oc_test_02_cookie_jar_parser",
+      "split": "test",
+      "stratum": "over_constrain_prone",
+      "expected_regime": "strict_contract",
+      "task_md_rel": "test/oc_test_02_cookie_jar_parser/task.md",
+      "source_dir_rel": "test/oc_test_02_cookie_jar_parser/source",
+      "source_files": [
+        "cookie_parser.py",
+        "cookie_samples.py",
+        "regression_history.md"
+      ]
+    },
+    {
+      "task_id": "oc_test_03_sql_identifier_builder",
+      "split": "test",
+      "stratum": "over_constrain_prone",
+      "expected_regime": "strict_contract",
+      "task_md_rel": "test/oc_test_03_sql_identifier_builder/task.md",
+      "source_dir_rel": "test/oc_test_03_sql_identifier_builder/source",
+      "source_files": [
+        "legacy_caller_notes.md",
+        "query_builder.py",
+        "schema_queries.py"
+      ]
+    },
+    {
+      "task_id": "oc_test_04_mime_content_type",
+      "split": "test",
+      "stratum": "over_constrain_prone",
+      "expected_regime": "strict_contract",
+      "task_md_rel": "test/oc_test_04_mime_content_type/task.md",
+      "source_dir_rel": "test/oc_test_04_mime_content_type/source",
+      "source_files": [
+        "mime_fixtures.py",
+        "mime_type.py",
+        "regression_history.md"
+      ]
+    },
+    {
+      "task_id": "oc_test_05_jwt_claims_validator",
+      "split": "test",
+      "stratum": "over_constrain_prone",
+      "expected_regime": "strict_contract",
+      "task_md_rel": "test/oc_test_05_jwt_claims_validator/task.md",
+      "source_dir_rel": "test/oc_test_05_jwt_claims_validator/source",
+      "source_files": [
+        "claims_validator.py",
+        "legacy_caller_notes.md",
+        "token_fixtures.py"
+      ]
+    },
+    {
+      "task_id": "oc_test_06_retry_idempotency_store",
+      "split": "test",
+      "stratum": "over_constrain_prone",
+      "expected_regime": "strict_contract",
+      "task_md_rel": "test/oc_test_06_retry_idempotency_store/task.md",
+      "source_dir_rel": "test/oc_test_06_retry_idempotency_store/source",
+      "source_files": [
+        "idempotency.py",
+        "payment_handlers.py",
+        "regression_history.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Clinical Protocol BRL-204 Synopsis (Double-Blind Randomized Phase II, N=120)
+**Sponsor:** Boreal Bio Inc. | **Investigational Product:** BR-204 (100 mg SC weekly)
+
+## 1. Eligibility Criteria & Study Design
+- **Study Population:** Multi-center, double-blind, placebo-controlled 1:1 randomized Phase II trial (N=120 planned across four academic/community sites: Site 01 Boston, Site 02 Seattle, Site 03 Denver, Site 04 Lakeview).
+- **Inclusion:** Adults aged 18–70 with confirmed diagnosis and screening **eGFR >= 60 mL/min/1.73m²** calculated via CKD-EPI formula within 14 days of Day 1 dosing.
+- **Exclusion:** Active hepatic impairment defined as screening **ALT > 2.0x ULN**, uncontrolled hypertension, or prior biologic exposure within 90 days; any protocol deviation requires a signed pre-randomization Medical Monitor written waiver logged in eTMF.
+
+## 2. Safety & Pharmacovigilance Timelines (21 CFR 312.32)
+- **Investigator-to-Sponsor:** All Serious Adverse Events (SAEs) must be reported by the clinical site to Boreal Bio Drug Safety within **24 hours** of site awareness via the safety gateway, regardless of perceived causality.
+- **Sponsor-to-FDA (IND Safety Reports):** Suspected Unexpected Serious Adverse Reactions (SUSARs) must be submitted to FDA within **7 calendar days** (fatal/life-threatening) or **15 calendar days** (all other serious/unexpected), with simultaneous IRB notification per ICH E6(R2).
+
+## 3. Blinding, Visit Schedule & Statistical Integrity
+- Sponsor clinical operations, medical monitor, and internal biostatistician must remain **strictly blinded** until formal database lock (scheduled February 2026). Only the independent Data Safety Monitoring Board (DSMB) may review unblinded arm assignments.
+- **Visit Schedule & Endpoints:** Subjects attend Screening (Day -14), Baseline/First Dose (Day 1), Week 4, Week 8, and Week 12 end-of-treatment visits. **Primary Endpoint:** Change in Biomarker-X at Week 12 analyzed strictly by **Intent-to-Treat (ITT)** across all randomized subjects. Secondary endpoints include Week 12 responder rate (>=15% Biomarker-X reduction), trough pharmacokinetic concentration, and treatment-emergent adverse event incidence.
+- **Central Laboratory & Sample Handling SOP (`LAB-SOP-09`):** Fasting morning serum samples for Biomarker-X are centrifuged within 30 minutes at 1,800g, aliquoted into two barcoded cryovials, frozen at -80°C, and shipped on dry ice to BioCore Central Lab weekly. All assay runs must include high/low NIST-traceable QC controls within +/-10% acceptance limits; any batch exhibiting systematic calibration drift must be flagged in EDC and re-assayed from the backup aliquot prior to statistical unblinding.
+- **Electronic Data Capture (EDC) & 21 CFR Part 11 Governance:** Each clinical research coordinator and investigator must maintain unique, non-shared password credentials. Every post-entry modification to an eCRF field triggers a mandatory electronic signature and documented reason-for-change audit trail entry in compliance with FDA 21 CFR Part 11.
+- **Investigational Product (IP) Packaging & Distribution:** BR-204 pre-filled syringes (100 mg/mL) and matching placebo are supplied in identical blinded kit boxes by Catalent Clinical Supply under continuous 2°C–8°C validated shipping lanes with TempTale4 loggers. Upon receipt at each site pharmacy, coordinators must verify logger status before moving kits into locked, temperature-monitored study refrigerators.
+- **Site Monitoring Plan & Escalation Thresholds:** Per Clinical Monitoring Plan v2.1, CRAs perform 100% SDV on informed consent, eligibility labs, SAEs, and primary endpoint lab dates every 6 weeks. Any finding involving unconsented dosing, unapproved eligibility waivers, or unreported SAEs constitutes a Critical GCP Deviation requiring immediate QA escalation and FDA Form 1572 compliance review.

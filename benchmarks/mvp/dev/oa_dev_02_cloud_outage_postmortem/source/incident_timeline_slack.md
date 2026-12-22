@@ -1,0 +1,13 @@
+# Slack Transcript Archive — `#inc-4092-payments` (2026-03-14 UTC)
+- **13:50:00** `[sre-handoff]`: "US-East shift handoff complete. All payment queues green, Redis hit ratio 99.4%, Kafka consumer lag 0.2s. Weekend deploy freeze starts 18:00 UTC."
+- **14:02:11** `[deploy-bot]`: `checkout-core-api` v4.18.0 rollout completed in US-East (100% traffic shifted across 24 EKS pods).
+- **14:04:00** `[metrics-obs]`: Checkout 5xx error rate jumps from 0.04% to 42%. PagerDuty webhook fails silently because the API integration token **expired on 2026-03-01** (no synthetic alert configured for token expiry).
+- **14:12:00** `[deploy-bot]`: Scheduled synthetic health check on `/healthz` (shallow readiness probe not touching PostgreSQL pool) continues returning HTTP 200 OK.
+- **14:21:00** `[cs-lead-maya]`: "@sre-oncall Twitter & merchant support queue exploding with checkout timeouts! Why didn't anyone ack the page?" (17 minutes undetected by SRE).
+- **14:24:00** `[sre-kyle]`: "Just saw Maya's ping—never got a PagerDuty alert. Investigating US-East pods now."
+- **14:28:00** `[sre-kyle]`: "Found it: `checkout_tx` DB connection pool (`max_connections=200`) hit **100% saturation**! Sync FraudGuard calls are holding DB locks open for up to 30 seconds."
+- **14:35:00** `[sre-kyle]`: "Running `rollback_4_18.sh`... CRASHED on migration `0094_add_risk_col.sql` foreign key lock! Having to manually craft hotfix revert."
+- **14:52:00** `[sre-kyle]`: "Tried scaling EKS pods from 24 to 40, made DB connection contention worse; scaling back down while building branch revert PR."
+- **15:19:00** `[sre-kyle]`: "Manual revert of PR #8821 deployed to all US-East pods; pool draining."
+- **15:24:00** `[sre-kyle]`: "Error rate back to 0.03%, latency normal. Full recovery confirmed (80 minutes total customer-facing outage: 14:04 to 15:24 UTC)."
+- **15:40:00** `[dba-priya]`: "Confirmed PostgreSQL primary disk storage remained below **45% utilization** throughout and **zero payment data loss** or ledger corruption occurred. All in-flight idempotency keys reconciled cleanly."

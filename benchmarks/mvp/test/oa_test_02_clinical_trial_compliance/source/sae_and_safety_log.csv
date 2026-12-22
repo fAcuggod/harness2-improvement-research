@@ -1,0 +1,4 @@
+subject_id,site_id,event,severity,onset_date,reported_to_sponsor,reported_to_fda,outcome,relatedness
+04-07,Site_04,Acute Kidney Injury,Life-Threatening SAE,2025-11-12,2025-11-26,not_submitted,hospitalized,probably_related
+02-11,Site_02,Mild Headache,Non-Serious AE,2025-11-15,2025-11-16,na,resolved,unlikely
+04-15,Site_04,Grade 3 ALT Elevation,Serious AE,2025-12-01,2025-12-09,not_submitted,ongoing,possibly_related

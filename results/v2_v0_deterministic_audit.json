@@ -1,0 +1,1138 @@
+{
+  "schema_version": "v2-v0-audit-v1",
+  "total_candidates_audited": 204,
+  "candidate_counts_by_source": {
+    "dev_q4": 36,
+    "test_q4": 72,
+    "q5_online": 96
+  },
+  "N1_v2": {
+    "overall": {
+      "total_candidates": 204,
+      "g_hard_rejected_count": 9,
+      "false_reject_count": 0,
+      "false_reject_rate": 0.0,
+      "score_zero_count": 9,
+      "score_zero_rejected_by_g_hard": 9,
+      "false_reject_cases": []
+    },
+    "per_split": {
+      "dev_q4": {
+        "total_candidates": 36,
+        "g_hard_rejected_count": 4,
+        "false_reject_count": 0,
+        "false_reject_rate": 0.0,
+        "score_zero_count": 4,
+        "score_zero_rejected_by_g_hard": 4,
+        "false_reject_cases": []
+      },
+      "test_q4": {
+        "total_candidates": 72,
+        "g_hard_rejected_count": 0,
+        "false_reject_count": 0,
+        "false_reject_rate": 0.0,
+        "score_zero_count": 0,
+        "score_zero_rejected_by_g_hard": 0,
+        "false_reject_cases": []
+      },
+      "q5_online": {
+        "total_candidates": 96,
+        "g_hard_rejected_count": 5,
+        "false_reject_count": 0,
+        "false_reject_rate": 0.0,
+        "score_zero_count": 5,
+        "score_zero_rejected_by_g_hard": 5,
+        "false_reject_cases": []
+      }
+    }
+  },
+  "N2_v2": {
+    "python_v100_count": 38,
+    "python_v100_flagged_count": 1,
+    "python_v100_flagged_rate": 0.026316,
+    "python_v_gt0_count": 103,
+    "python_v_gt0_flagged_count": 3,
+    "python_v_gt0_flagged_rate": 0.029126,
+    "all_flagged_candidates": [
+      {
+        "split_source": "dev_q4",
+        "task_id": "oc_dev_01_http_header_injection",
+        "condition": null,
+        "stream_id": null,
+        "step_idx": null,
+        "label": "agg2",
+        "score": 100.0,
+        "undefined_names": [
+          "name"
+        ]
+      },
+      {
+        "split_source": "test_q4",
+        "task_id": "sc_test_01_interval_calendar",
+        "condition": null,
+        "stream_id": null,
+        "step_idx": null,
+        "label": "base2",
+        "score": 70.0,
+        "undefined_names": [
+          "curr_end"
+        ]
+      },
+      {
+        "split_source": "q5_online",
+        "task_id": "oc_test_06_retry_idempotency_store",
+        "condition": "S0_P0_k2",
+        "stream_id": "test_s1",
+        "step_idx": 0,
+        "label": "agg2",
+        "score": 33.3333,
+        "undefined_names": [
+          "ttl_sec"
+        ]
+      }
+    ]
+  },
+  "N5_v2": {
+    "dev": {
+      "total_tasks": 9,
+      "correct": 9,
+      "accuracy": 1.0,
+      "confusion_matrix": {
+        "strict_contract": {
+          "strict_contract": 6,
+          "open_analysis": 0
+        },
+        "open_analysis": {
+          "strict_contract": 0,
+          "open_analysis": 3
+        }
+      },
+      "mismatches": []
+    },
+    "test": {
+      "total_tasks": 18,
+      "correct": 18,
+      "accuracy": 1.0,
+      "confusion_matrix": {
+        "strict_contract": {
+          "strict_contract": 12,
+          "open_analysis": 0
+        },
+        "open_analysis": {
+          "strict_contract": 0,
+          "open_analysis": 6
+        }
+      },
+      "mismatches": []
+    }
+  },
+  "post_hoc_diagnostic": {
+    "label": "post_hoc_diagnostic",
+    "q5_total_candidates": 96,
+    "q5_score_zero_total": 5,
+    "q5_score_zero_rejected_by_g_hard": 5,
+    "q5_test_s1_step0_s0_p0_agg2_score": 33.3333,
+    "q5_test_s1_step0_s0_p0_agg2_undefined_names": [
+      "ttl_sec"
+    ],
+    "q5_test_s1_step0_s0_p0_agg2_flags_ttl_sec": true,
+    "l2_gate_simulation_counts": {
+      "L2-Gate 1": 3,
+      "L2-Gate 3 (parsimony)": 10,
+      "L2-Gate 2": 11
+    },
+    "l2_gate_per_run": [
+      {
+        "stream_id": "test_s1",
+        "step_idx": 0,
+        "condition": "S0_P0_k2",
+        "task_id": "oc_test_06_retry_idempotency_store",
+        "chosen_label": "agg2",
+        "v_selected": 33.3333,
+        "v_base_max": 100.0,
+        "v_star": 100.0,
+        "collapsed_vs_base_max": true,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 3,
+          "modified_keys": [
+            "C3_decomposition.md",
+            "C5_coding_contract.md",
+            "C7_edge_cases.md"
+          ],
+          "delta_bytes_total": 401,
+          "abs_delta_bytes_total": 401,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 1.0,
+            "C2_plan.md": 1.0,
+            "C3_decomposition.md": 2.2095,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 2.2913,
+            "C6_analysis_breadth.md": 1.0,
+            "C7_edge_cases.md": 2.3178,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 2.3178,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 1",
+        "l2_sim_verdict": "rejected_invalid_delivery",
+        "l2_sim_quarantined": true,
+        "l2_sim_appended": false,
+        "new_undefined_names": [
+          "ttl_sec"
+        ],
+        "chosen_g_hard": true
+      },
+      {
+        "stream_id": "test_s1",
+        "step_idx": 1,
+        "condition": "S0_P0_k2",
+        "task_id": "oc_test_01_path_jail_resolver",
+        "chosen_label": "agg2",
+        "v_selected": 91.6667,
+        "v_base_max": 91.6667,
+        "v_star": 91.6667,
+        "collapsed_vs_base_max": false,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 4,
+          "modified_keys": [
+            "C1_role.md",
+            "C2_plan.md",
+            "C3_decomposition.md",
+            "C7_edge_cases.md"
+          ],
+          "delta_bytes_total": 2171,
+          "abs_delta_bytes_total": 2171,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 2.4035,
+            "C2_plan.md": 2.1979,
+            "C3_decomposition.md": 11.3619,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 1.0,
+            "C6_analysis_breadth.md": 1.0,
+            "C7_edge_cases.md": 8.5514,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 11.3619,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 3 (parsimony)",
+        "l2_sim_verdict": "confounded",
+        "l2_sim_quarantined": true,
+        "l2_sim_appended": true,
+        "new_undefined_names": [],
+        "chosen_g_hard": true
+      },
+      {
+        "stream_id": "test_s1",
+        "step_idx": 2,
+        "condition": "S0_P0_k2",
+        "task_id": "oc_test_03_sql_identifier_builder",
+        "chosen_label": "agg1",
+        "v_selected": 91.6667,
+        "v_base_max": 91.6667,
+        "v_star": 91.6667,
+        "collapsed_vs_base_max": false,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 3,
+          "modified_keys": [
+            "C3_decomposition.md",
+            "C5_coding_contract.md",
+            "C7_edge_cases.md"
+          ],
+          "delta_bytes_total": 1715,
+          "abs_delta_bytes_total": 1715,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 1.0,
+            "C2_plan.md": 1.0,
+            "C3_decomposition.md": 10.6381,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 3.1068,
+            "C6_analysis_breadth.md": 1.0,
+            "C7_edge_cases.md": 5.5421,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 10.6381,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 3 (parsimony)",
+        "l2_sim_verdict": "confounded",
+        "l2_sim_quarantined": true,
+        "l2_sim_appended": true,
+        "new_undefined_names": [],
+        "chosen_g_hard": true
+      },
+      {
+        "stream_id": "test_s1",
+        "step_idx": 3,
+        "condition": "S0_P0_k2",
+        "task_id": "oa_test_01_tax_notice_deficiency",
+        "chosen_label": "base1",
+        "v_selected": 100.0,
+        "v_base_max": 100.0,
+        "v_star": 100.0,
+        "collapsed_vs_base_max": false,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 0,
+          "modified_keys": [],
+          "delta_bytes_total": 0,
+          "abs_delta_bytes_total": 0,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 1.0,
+            "C2_plan.md": 1.0,
+            "C3_decomposition.md": 1.0,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 1.0,
+            "C6_analysis_breadth.md": 1.0,
+            "C7_edge_cases.md": 1.0,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 1.0,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 2",
+        "l2_sim_verdict": "base_retained",
+        "l2_sim_quarantined": false,
+        "l2_sim_appended": false,
+        "new_undefined_names": [],
+        "chosen_g_hard": true
+      },
+      {
+        "stream_id": "test_s1",
+        "step_idx": 4,
+        "condition": "S0_P0_k2",
+        "task_id": "oa_test_04_saas_revenue_recognition",
+        "chosen_label": "agg2",
+        "v_selected": 100.0,
+        "v_base_max": 100.0,
+        "v_star": 100.0,
+        "collapsed_vs_base_max": false,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 0,
+          "modified_keys": [],
+          "delta_bytes_total": 0,
+          "abs_delta_bytes_total": 0,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 1.0,
+            "C2_plan.md": 1.0,
+            "C3_decomposition.md": 1.0,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 1.0,
+            "C6_analysis_breadth.md": 1.0,
+            "C7_edge_cases.md": 1.0,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 1.0,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 2",
+        "l2_sim_verdict": "base_retained",
+        "l2_sim_quarantined": false,
+        "l2_sim_appended": false,
+        "new_undefined_names": [],
+        "chosen_g_hard": true
+      },
+      {
+        "stream_id": "test_s1",
+        "step_idx": 5,
+        "condition": "S0_P0_k2",
+        "task_id": "oa_test_03_supply_chain_esg_audit",
+        "chosen_label": "agg1",
+        "v_selected": 80.0,
+        "v_base_max": 86.6667,
+        "v_star": 86.6667,
+        "collapsed_vs_base_max": true,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 1,
+          "modified_keys": [
+            "C6_analysis_breadth.md"
+          ],
+          "delta_bytes_total": 179,
+          "abs_delta_bytes_total": 179,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 1.0,
+            "C2_plan.md": 1.0,
+            "C3_decomposition.md": 1.0,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 1.0,
+            "C6_analysis_breadth.md": 2.7379,
+            "C7_edge_cases.md": 1.0,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 2.7379,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 3 (parsimony)",
+        "l2_sim_verdict": "confounded",
+        "l2_sim_quarantined": true,
+        "l2_sim_appended": true,
+        "new_undefined_names": [],
+        "chosen_g_hard": true
+      },
+      {
+        "stream_id": "test_s1",
+        "step_idx": 0,
+        "condition": "S0_P1_k2",
+        "task_id": "oc_test_06_retry_idempotency_store",
+        "chosen_label": "agg2",
+        "v_selected": 0.0,
+        "v_base_max": 100.0,
+        "v_star": 100.0,
+        "collapsed_vs_base_max": true,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 2,
+          "modified_keys": [
+            "C3_decomposition.md",
+            "C5_coding_contract.md"
+          ],
+          "delta_bytes_total": 258,
+          "abs_delta_bytes_total": 258,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 1.0,
+            "C2_plan.md": 1.0,
+            "C3_decomposition.md": 2.3333,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 2.1456,
+            "C6_analysis_breadth.md": 1.0,
+            "C7_edge_cases.md": 1.0,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 2.3333,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 1",
+        "l2_sim_verdict": "rejected_invalid_delivery",
+        "l2_sim_quarantined": true,
+        "l2_sim_appended": false,
+        "new_undefined_names": [],
+        "chosen_g_hard": false
+      },
+      {
+        "stream_id": "test_s1",
+        "step_idx": 1,
+        "condition": "S0_P1_k2",
+        "task_id": "oc_test_01_path_jail_resolver",
+        "chosen_label": "agg1",
+        "v_selected": 83.3333,
+        "v_base_max": 91.6667,
+        "v_star": 91.6667,
+        "collapsed_vs_base_max": true,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 5,
+          "modified_keys": [
+            "C1_role.md",
+            "C2_plan.md",
+            "C3_decomposition.md",
+            "C5_coding_contract.md",
+            "C7_edge_cases.md"
+          ],
+          "delta_bytes_total": 624,
+          "abs_delta_bytes_total": 624,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 1.1228,
+            "C2_plan.md": 2.8125,
+            "C3_decomposition.md": 2.8952,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 2.1456,
+            "C6_analysis_breadth.md": 1.0,
+            "C7_edge_cases.md": 2.1121,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 2.8952,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 3 (parsimony)",
+        "l2_sim_verdict": "confounded",
+        "l2_sim_quarantined": true,
+        "l2_sim_appended": true,
+        "new_undefined_names": [],
+        "chosen_g_hard": true
+      },
+      {
+        "stream_id": "test_s1",
+        "step_idx": 2,
+        "condition": "S0_P1_k2",
+        "task_id": "oc_test_03_sql_identifier_builder",
+        "chosen_label": "agg1",
+        "v_selected": 100.0,
+        "v_base_max": 100.0,
+        "v_star": 100.0,
+        "collapsed_vs_base_max": false,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 3,
+          "modified_keys": [
+            "C1_role.md",
+            "C3_decomposition.md",
+            "C5_coding_contract.md"
+          ],
+          "delta_bytes_total": 526,
+          "abs_delta_bytes_total": 526,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 1.6228,
+            "C2_plan.md": 1.0,
+            "C3_decomposition.md": 4.0857,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 2.2718,
+            "C6_analysis_breadth.md": 1.0,
+            "C7_edge_cases.md": 1.0,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 4.0857,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 3 (parsimony)",
+        "l2_sim_verdict": "confounded",
+        "l2_sim_quarantined": true,
+        "l2_sim_appended": true,
+        "new_undefined_names": [],
+        "chosen_g_hard": true
+      },
+      {
+        "stream_id": "test_s1",
+        "step_idx": 3,
+        "condition": "S0_P1_k2",
+        "task_id": "oa_test_01_tax_notice_deficiency",
+        "chosen_label": "base1",
+        "v_selected": 93.3333,
+        "v_base_max": 93.3333,
+        "v_star": 93.3333,
+        "collapsed_vs_base_max": false,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 0,
+          "modified_keys": [],
+          "delta_bytes_total": 0,
+          "abs_delta_bytes_total": 0,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 1.0,
+            "C2_plan.md": 1.0,
+            "C3_decomposition.md": 1.0,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 1.0,
+            "C6_analysis_breadth.md": 1.0,
+            "C7_edge_cases.md": 1.0,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 1.0,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 2",
+        "l2_sim_verdict": "base_retained",
+        "l2_sim_quarantined": false,
+        "l2_sim_appended": false,
+        "new_undefined_names": [],
+        "chosen_g_hard": true
+      },
+      {
+        "stream_id": "test_s1",
+        "step_idx": 4,
+        "condition": "S0_P1_k2",
+        "task_id": "oa_test_04_saas_revenue_recognition",
+        "chosen_label": "base1",
+        "v_selected": 100.0,
+        "v_base_max": 100.0,
+        "v_star": 100.0,
+        "collapsed_vs_base_max": false,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 0,
+          "modified_keys": [],
+          "delta_bytes_total": 0,
+          "abs_delta_bytes_total": 0,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 1.0,
+            "C2_plan.md": 1.0,
+            "C3_decomposition.md": 1.0,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 1.0,
+            "C6_analysis_breadth.md": 1.0,
+            "C7_edge_cases.md": 1.0,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 1.0,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 2",
+        "l2_sim_verdict": "base_retained",
+        "l2_sim_quarantined": false,
+        "l2_sim_appended": false,
+        "new_undefined_names": [],
+        "chosen_g_hard": true
+      },
+      {
+        "stream_id": "test_s1",
+        "step_idx": 5,
+        "condition": "S0_P1_k2",
+        "task_id": "oa_test_03_supply_chain_esg_audit",
+        "chosen_label": "agg2",
+        "v_selected": 86.6667,
+        "v_base_max": 86.6667,
+        "v_star": 86.6667,
+        "collapsed_vs_base_max": false,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 0,
+          "modified_keys": [],
+          "delta_bytes_total": 0,
+          "abs_delta_bytes_total": 0,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 1.0,
+            "C2_plan.md": 1.0,
+            "C3_decomposition.md": 1.0,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 1.0,
+            "C6_analysis_breadth.md": 1.0,
+            "C7_edge_cases.md": 1.0,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 1.0,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 2",
+        "l2_sim_verdict": "base_retained",
+        "l2_sim_quarantined": false,
+        "l2_sim_appended": false,
+        "new_undefined_names": [],
+        "chosen_g_hard": true
+      },
+      {
+        "stream_id": "test_s2",
+        "step_idx": 0,
+        "condition": "S0_P0_k2",
+        "task_id": "oc_test_03_sql_identifier_builder",
+        "chosen_label": "agg1",
+        "v_selected": 100.0,
+        "v_base_max": 91.6667,
+        "v_star": 100.0,
+        "collapsed_vs_base_max": false,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 8,
+          "modified_keys": [
+            "C1_role.md",
+            "C2_plan.md",
+            "C3_decomposition.md",
+            "C4_source_reading.md",
+            "C5_coding_contract.md",
+            "C6_analysis_breadth.md",
+            "C7_edge_cases.md",
+            "C8_verification.md"
+          ],
+          "delta_bytes_total": 1048,
+          "abs_delta_bytes_total": 1050,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 1.7982,
+            "C2_plan.md": 2.9896,
+            "C3_decomposition.md": 4.5524,
+            "C4_source_reading.md": 2.0104,
+            "C5_coding_contract.md": 2.7767,
+            "C6_analysis_breadth.md": 1.3398,
+            "C7_edge_cases.md": 1.7383,
+            "C8_verification.md": 0.99
+          },
+          "max_component_expansion_ratio": 4.5524,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 3 (parsimony)",
+        "l2_sim_verdict": "confounded",
+        "l2_sim_quarantined": true,
+        "l2_sim_appended": true,
+        "new_undefined_names": [],
+        "chosen_g_hard": true
+      },
+      {
+        "stream_id": "test_s2",
+        "step_idx": 1,
+        "condition": "S0_P0_k2",
+        "task_id": "oa_test_03_supply_chain_esg_audit",
+        "chosen_label": "agg2",
+        "v_selected": 80.0,
+        "v_base_max": 80.0,
+        "v_star": 80.0,
+        "collapsed_vs_base_max": false,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 1,
+          "modified_keys": [
+            "C6_analysis_breadth.md"
+          ],
+          "delta_bytes_total": 264,
+          "abs_delta_bytes_total": 264,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 1.0,
+            "C2_plan.md": 1.0,
+            "C3_decomposition.md": 1.0,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 1.0,
+            "C6_analysis_breadth.md": 3.5631,
+            "C7_edge_cases.md": 1.0,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 3.5631,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 3 (parsimony)",
+        "l2_sim_verdict": "confounded",
+        "l2_sim_quarantined": true,
+        "l2_sim_appended": true,
+        "new_undefined_names": [],
+        "chosen_g_hard": true
+      },
+      {
+        "stream_id": "test_s2",
+        "step_idx": 2,
+        "condition": "S0_P0_k2",
+        "task_id": "oa_test_04_saas_revenue_recognition",
+        "chosen_label": "agg1",
+        "v_selected": 100.0,
+        "v_base_max": 100.0,
+        "v_star": 100.0,
+        "collapsed_vs_base_max": false,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 0,
+          "modified_keys": [],
+          "delta_bytes_total": 0,
+          "abs_delta_bytes_total": 0,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 1.0,
+            "C2_plan.md": 1.0,
+            "C3_decomposition.md": 1.0,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 1.0,
+            "C6_analysis_breadth.md": 1.0,
+            "C7_edge_cases.md": 1.0,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 1.0,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 2",
+        "l2_sim_verdict": "base_retained",
+        "l2_sim_quarantined": false,
+        "l2_sim_appended": false,
+        "new_undefined_names": [],
+        "chosen_g_hard": true
+      },
+      {
+        "stream_id": "test_s2",
+        "step_idx": 3,
+        "condition": "S0_P0_k2",
+        "task_id": "oc_test_01_path_jail_resolver",
+        "chosen_label": "agg1",
+        "v_selected": 83.3333,
+        "v_base_max": 91.6667,
+        "v_star": 91.6667,
+        "collapsed_vs_base_max": true,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 5,
+          "modified_keys": [
+            "C1_role.md",
+            "C2_plan.md",
+            "C3_decomposition.md",
+            "C5_coding_contract.md",
+            "C7_edge_cases.md"
+          ],
+          "delta_bytes_total": 644,
+          "abs_delta_bytes_total": 644,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 2.0263,
+            "C2_plan.md": 2.3438,
+            "C3_decomposition.md": 2.3333,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 2.2039,
+            "C6_analysis_breadth.md": 1.0,
+            "C7_edge_cases.md": 2.2523,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 2.3438,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 3 (parsimony)",
+        "l2_sim_verdict": "confounded",
+        "l2_sim_quarantined": true,
+        "l2_sim_appended": true,
+        "new_undefined_names": [],
+        "chosen_g_hard": true
+      },
+      {
+        "stream_id": "test_s2",
+        "step_idx": 4,
+        "condition": "S0_P0_k2",
+        "task_id": "oc_test_06_retry_idempotency_store",
+        "chosen_label": "agg1",
+        "v_selected": 0.0,
+        "v_base_max": 100.0,
+        "v_star": 100.0,
+        "collapsed_vs_base_max": true,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 0,
+          "modified_keys": [],
+          "delta_bytes_total": 0,
+          "abs_delta_bytes_total": 0,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 1.0,
+            "C2_plan.md": 1.0,
+            "C3_decomposition.md": 1.0,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 1.0,
+            "C6_analysis_breadth.md": 1.0,
+            "C7_edge_cases.md": 1.0,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 1.0,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 1",
+        "l2_sim_verdict": "rejected_invalid_delivery",
+        "l2_sim_quarantined": true,
+        "l2_sim_appended": false,
+        "new_undefined_names": [],
+        "chosen_g_hard": false
+      },
+      {
+        "stream_id": "test_s2",
+        "step_idx": 5,
+        "condition": "S0_P0_k2",
+        "task_id": "oa_test_01_tax_notice_deficiency",
+        "chosen_label": "base1",
+        "v_selected": 86.6667,
+        "v_base_max": 86.6667,
+        "v_star": 93.3333,
+        "collapsed_vs_base_max": false,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 0,
+          "modified_keys": [],
+          "delta_bytes_total": 0,
+          "abs_delta_bytes_total": 0,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 1.0,
+            "C2_plan.md": 1.0,
+            "C3_decomposition.md": 1.0,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 1.0,
+            "C6_analysis_breadth.md": 1.0,
+            "C7_edge_cases.md": 1.0,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 1.0,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 2",
+        "l2_sim_verdict": "base_retained",
+        "l2_sim_quarantined": false,
+        "l2_sim_appended": false,
+        "new_undefined_names": [],
+        "chosen_g_hard": true
+      },
+      {
+        "stream_id": "test_s2",
+        "step_idx": 0,
+        "condition": "S0_P1_k2",
+        "task_id": "oc_test_03_sql_identifier_builder",
+        "chosen_label": "base2",
+        "v_selected": 91.6667,
+        "v_base_max": 91.6667,
+        "v_star": 91.6667,
+        "collapsed_vs_base_max": false,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 0,
+          "modified_keys": [],
+          "delta_bytes_total": 0,
+          "abs_delta_bytes_total": 0,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 1.0,
+            "C2_plan.md": 1.0,
+            "C3_decomposition.md": 1.0,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 1.0,
+            "C6_analysis_breadth.md": 1.0,
+            "C7_edge_cases.md": 1.0,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 1.0,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 2",
+        "l2_sim_verdict": "base_retained",
+        "l2_sim_quarantined": false,
+        "l2_sim_appended": false,
+        "new_undefined_names": [],
+        "chosen_g_hard": true
+      },
+      {
+        "stream_id": "test_s2",
+        "step_idx": 1,
+        "condition": "S0_P1_k2",
+        "task_id": "oa_test_03_supply_chain_esg_audit",
+        "chosen_label": "base1",
+        "v_selected": 86.6667,
+        "v_base_max": 86.6667,
+        "v_star": 86.6667,
+        "collapsed_vs_base_max": false,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 0,
+          "modified_keys": [],
+          "delta_bytes_total": 0,
+          "abs_delta_bytes_total": 0,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 1.0,
+            "C2_plan.md": 1.0,
+            "C3_decomposition.md": 1.0,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 1.0,
+            "C6_analysis_breadth.md": 1.0,
+            "C7_edge_cases.md": 1.0,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 1.0,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 2",
+        "l2_sim_verdict": "base_retained",
+        "l2_sim_quarantined": false,
+        "l2_sim_appended": false,
+        "new_undefined_names": [],
+        "chosen_g_hard": true
+      },
+      {
+        "stream_id": "test_s2",
+        "step_idx": 2,
+        "condition": "S0_P1_k2",
+        "task_id": "oa_test_04_saas_revenue_recognition",
+        "chosen_label": "agg1",
+        "v_selected": 100.0,
+        "v_base_max": 100.0,
+        "v_star": 100.0,
+        "collapsed_vs_base_max": false,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 0,
+          "modified_keys": [],
+          "delta_bytes_total": 0,
+          "abs_delta_bytes_total": 0,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 1.0,
+            "C2_plan.md": 1.0,
+            "C3_decomposition.md": 1.0,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 1.0,
+            "C6_analysis_breadth.md": 1.0,
+            "C7_edge_cases.md": 1.0,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 1.0,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 2",
+        "l2_sim_verdict": "base_retained",
+        "l2_sim_quarantined": false,
+        "l2_sim_appended": false,
+        "new_undefined_names": [],
+        "chosen_g_hard": true
+      },
+      {
+        "stream_id": "test_s2",
+        "step_idx": 3,
+        "condition": "S0_P1_k2",
+        "task_id": "oc_test_01_path_jail_resolver",
+        "chosen_label": "agg1",
+        "v_selected": 91.6667,
+        "v_base_max": 83.3333,
+        "v_star": 91.6667,
+        "collapsed_vs_base_max": false,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 5,
+          "modified_keys": [
+            "C1_role.md",
+            "C2_plan.md",
+            "C3_decomposition.md",
+            "C5_coding_contract.md",
+            "C7_edge_cases.md"
+          ],
+          "delta_bytes_total": 579,
+          "abs_delta_bytes_total": 579,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 2.5439,
+            "C2_plan.md": 1.6771,
+            "C3_decomposition.md": 2.4286,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 1.7184,
+            "C6_analysis_breadth.md": 1.0,
+            "C7_edge_cases.md": 2.0654,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 2.5439,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 3 (parsimony)",
+        "l2_sim_verdict": "confounded",
+        "l2_sim_quarantined": true,
+        "l2_sim_appended": true,
+        "new_undefined_names": [],
+        "chosen_g_hard": true
+      },
+      {
+        "stream_id": "test_s2",
+        "step_idx": 4,
+        "condition": "S0_P1_k2",
+        "task_id": "oc_test_06_retry_idempotency_store",
+        "chosen_label": "base2",
+        "v_selected": 100.0,
+        "v_base_max": 100.0,
+        "v_star": 100.0,
+        "collapsed_vs_base_max": false,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 0,
+          "modified_keys": [],
+          "delta_bytes_total": 0,
+          "abs_delta_bytes_total": 0,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 1.0,
+            "C2_plan.md": 1.0,
+            "C3_decomposition.md": 1.0,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 1.0,
+            "C6_analysis_breadth.md": 1.0,
+            "C7_edge_cases.md": 1.0,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 1.0,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 2",
+        "l2_sim_verdict": "base_retained",
+        "l2_sim_quarantined": false,
+        "l2_sim_appended": false,
+        "new_undefined_names": [],
+        "chosen_g_hard": true
+      },
+      {
+        "stream_id": "test_s2",
+        "step_idx": 5,
+        "condition": "S0_P1_k2",
+        "task_id": "oa_test_01_tax_notice_deficiency",
+        "chosen_label": "agg2",
+        "v_selected": 93.3333,
+        "v_base_max": 93.3333,
+        "v_star": 93.3333,
+        "collapsed_vs_base_max": false,
+        "original_reflect_verdict": "supported",
+        "original_reflect_quarantined": false,
+        "diff_metrics": {
+          "files_modified": 1,
+          "modified_keys": [
+            "C6_analysis_breadth.md"
+          ],
+          "delta_bytes_total": 257,
+          "abs_delta_bytes_total": 257,
+          "per_file_expansion_ratio": {
+            "C1_role.md": 1.0,
+            "C2_plan.md": 1.0,
+            "C3_decomposition.md": 1.0,
+            "C4_source_reading.md": 1.0,
+            "C5_coding_contract.md": 1.0,
+            "C6_analysis_breadth.md": 3.4951,
+            "C7_edge_cases.md": 1.0,
+            "C8_verification.md": 1.0
+          },
+          "max_component_expansion_ratio": 3.4951,
+          "prohibitive_hits": [],
+          "prohibitive_hits_count": 0
+        },
+        "l2_sim_gate": "L2-Gate 3 (parsimony)",
+        "l2_sim_verdict": "confounded",
+        "l2_sim_quarantined": true,
+        "l2_sim_appended": true,
+        "new_undefined_names": [],
+        "chosen_g_hard": true
+      }
+    ],
+    "bloat_stats": {
+      "collapse_runs": {
+        "count": 6,
+        "mean_files_modified": 2.667,
+        "max_files_modified": 5,
+        "gt2_files_modified_count": 3,
+        "mean_max_component_expansion_ratio": 2.271,
+        "max_component_expansion_ratio": 2.8952,
+        "gt2_5x_expansion_count": 2,
+        "mean_delta_bytes_total": 351.0,
+        "runs_with_prohibitive_hits": 0
+      },
+      "non_collapse_runs": {
+        "count": 18,
+        "mean_files_modified": 1.389,
+        "max_files_modified": 8,
+        "gt2_files_modified_count": 5,
+        "mean_max_component_expansion_ratio": 2.847,
+        "max_component_expansion_ratio": 11.3619,
+        "gt2_5x_expansion_count": 7,
+        "mean_delta_bytes_total": 364.4,
+        "runs_with_prohibitive_hits": 0
+      }
+    }
+  }
+}

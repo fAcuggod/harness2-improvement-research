@@ -1,0 +1,6 @@
+{
+  "service_code": "007",
+  "version": "1.2.3",
+  "db": {"Host": "localhost", "Port": 5432},
+  "ports": [8000, 8001]
+}

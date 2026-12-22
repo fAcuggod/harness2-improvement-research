@@ -1,0 +1,5 @@
+# Sales Commissions, Provisioning & CFO Cut-Off Notes
+- **Sales Commissions (`D-501`):** $96,000 commission (8% of $1.2M contract) was **expensed 100% in Q4 2025** rather than capitalized and amortized over the **4-year (48-month) average customer benefit period** under **ASC 340-40**. Routine renewal commissions (2% on `D-505` and `D-506`) were properly capitalized and amortized in accordance with prior-period schedules.
+- **Q4 Total Reported Revenue:** **$3,100,000** (sum of D-501 through D-506), compared to $2.45M in Q3 FY2025 and $2.30M in Q2 FY2025.
+- **Routine AR & Bad-Debt Reserve Note:** Accounts receivable aging for Quartz Retail (D-503), Cobalt Health (D-505), and Harbor Logistics (D-506) is current and fully collected; bad-debt allowance (CECL) of 1.2% on trade receivables is adequate for legacy accounts.
+- **CFO Close Note (Dec 31, 2025):** Controller initially flagged `D-501` and `D-504` as "Jan 2026 go-live items," but CFO instructed close team to book full upfront credit in Q4 pending "post-close legal cleanup" in January.

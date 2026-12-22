@@ -1,0 +1,7 @@
+bank_id,date,amount_cents,counterparty,memo
+BK-001,2026-04-02,150000,Acme Corp,INV-101 wire
+BK-002,2026-04-04,247500,Beacon LLC,INV-102 net of $25 wire fee
+BK-003,2026-04-05,-42000,CloudHost Inc,BILL-55 hosting
+BK-004,2026-04-07,99000,Delta Co,INV-103 ach
+BK-005,2026-04-12,80000,Echo Labs,INV-104 late settlement
+BK-006,2026-04-06,-3500,Bank Fee,Monthly maintenance

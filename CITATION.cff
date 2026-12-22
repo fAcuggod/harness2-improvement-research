@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this research repository, code, or empirical findings, please cite both this repository and the upstream Harness² paper."
+title: "Harness² V1 -> V2 Improvement Research: Zero-Token Structural Verification, Selection Regret, and Level-2 Anti-Poisoning"
+type: software
+authors:
+  - given-names: Facundo
+    alias: fAcuggod
+repository-code: "https://github.com/fAcuggod/harness2-improvement-research"
+url: "https://github.com/fAcuggod/harness2-improvement-research"
+license: MIT
+date-released: "2026-12-22"
+keywords:
+  - harness2
+  - self-improving-agents
+  - static-verification
+  - anti-poisoning
+  - selection-regret
+  - pareto-efficiency
+references:
+  - type: article
+    title: "Harness² (Upstream Reference Implementation)"
+    url: "https://github.com/google-research/harness2"
+    notes: "arXiv:2610.14224v1; pinned commit 6868817518876de8fd170c6a8354daca273b6191"

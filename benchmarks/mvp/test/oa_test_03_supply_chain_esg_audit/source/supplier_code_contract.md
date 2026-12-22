@@ -1,0 +1,12 @@
+# NordicTextiles AB — Supplier Code of Conduct & Master Supply Agreement
+**Supplier:** Vertex Apparel Ltd. (Dhaka Export Processing Zone Facility, 120 Total Sewing/Dye Staff)
+**MSA Effective Date:** March 1, 2024 | **Product Scope:** Technical Knit & Fleece Outerwear (`NT-400` Series)
+**Governance Framework:** Incorporates ILO Fundamental Conventions, OECD Due Diligence Guidance for Responsible Supply Chains in the Garment and Footwear Sector, and NordicTextiles AB's zero-tolerance life-safety protocol.
+
+## Key Contractual Covenants
+- **Working Hours & Wages (Sec. 4.1):** Maximum workweek is **60 hours** total (48 regular + 12 overtime max); workers must receive at least **1 full rest day in every 7-day period**; all overtime hours must be compensated at **>= 150% of base hourly wage** ($2.50/hr base, $3.75/hr minimum overtime). Deductions for uniforms, tools, or cafeteria meals are strictly prohibited, and wage payments must occur by the 7th working day of the following month via verifiable bank or mobile-money transfer.
+- **Zero Unauthorized Subcontracting (Sec. 6.2):** Written buyer pre-approval is mandatory prior to any Tier-2 outsourcing, cut-make-trim transfer, or off-site wet processing. Breach triggers **15% liquidated damages** on the affected monthly invoice plus immediate termination rights and return-freight recovery.
+- **Restricted Substances List (Sec. 8.1):** Alkylphenol ethoxylates (**APEOs**), perfluorinated compounds, heavy metals, and Azo dyes (>30 ppm) are strictly banned across all dyeing, scouring, and finishing steps. Annual third-party SGS chemical testing and quarterly wastewater laboratory analysis are required.
+- **Life & Fire Safety (Sec. 9.3):** All emergency exits must remain unlocked, unlatched, and unobstructed from both sides during active shifts, illuminated exit signage must operate on battery backup, fire-alarm pull stations must be tested monthly, and a current municipal fire safety certificate must be maintained continuously.
+- **Customs & Quality Assurance (Sec. 11.1–11.4):** Standard AQL 2.5 final random inspection applies prior to FCL container loading at Chittagong port; commercial invoices must carry verified Certificate of Origin (Form A) and accurate carton-level packing lists.
+- **Clean Historical Audit Baseline (Q1–Q3 2025):** Semi-annual third-party BSCI social audit conducted in April 2025 recorded compliant 52–56 hr/wk schedules, valid fire certificate (then expiring August 2025), and clean dye-house wastewater testing prior to Q4 winter volume pressures.

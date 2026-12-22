@@ -1,0 +1,173 @@
+{
+  "schema_version": "streams-manifest-v1",
+  "reset_library_per_stream": true,
+  "test_streams": [
+    {
+      "stream_id": "test_s1",
+      "seed": 20261001,
+      "task_ids": [
+        "sc_test_04_json_patch_rfc6902",
+        "oc_test_06_retry_idempotency_store",
+        "sc_test_05_rate_limiter_token_bucket",
+        "oc_test_01_path_jail_resolver",
+        "sc_test_01_interval_calendar",
+        "sc_test_06_invoice_tax_json",
+        "oc_test_03_sql_identifier_builder",
+        "sc_test_03_topo_dag_plan",
+        "sc_test_02_rfc_csv_dialect",
+        "oa_test_01_tax_notice_deficiency",
+        "oc_test_05_jwt_claims_validator",
+        "oc_test_04_mime_content_type",
+        "oa_test_04_saas_revenue_recognition",
+        "oa_test_03_supply_chain_esg_audit",
+        "oc_test_02_cookie_jar_parser",
+        "oa_test_06_municipal_bond_disclosure",
+        "oa_test_05_cyber_breach_forensics",
+        "oa_test_02_clinical_trial_compliance"
+      ]
+    },
+    {
+      "stream_id": "test_s2",
+      "seed": 20261002,
+      "task_ids": [
+        "oc_test_03_sql_identifier_builder",
+        "oc_test_02_cookie_jar_parser",
+        "sc_test_01_interval_calendar",
+        "sc_test_03_topo_dag_plan",
+        "oa_test_03_supply_chain_esg_audit",
+        "oa_test_04_saas_revenue_recognition",
+        "sc_test_04_json_patch_rfc6902",
+        "oc_test_05_jwt_claims_validator",
+        "oc_test_01_path_jail_resolver",
+        "oa_test_02_clinical_trial_compliance",
+        "oa_test_05_cyber_breach_forensics",
+        "sc_test_02_rfc_csv_dialect",
+        "oc_test_06_retry_idempotency_store",
+        "oc_test_04_mime_content_type",
+        "oa_test_01_tax_notice_deficiency",
+        "oa_test_06_municipal_bond_disclosure",
+        "sc_test_05_rate_limiter_token_bucket",
+        "sc_test_06_invoice_tax_json"
+      ]
+    },
+    {
+      "stream_id": "test_s3",
+      "seed": 20261003,
+      "task_ids": [
+        "oa_test_04_saas_revenue_recognition",
+        "oc_test_02_cookie_jar_parser",
+        "sc_test_06_invoice_tax_json",
+        "oc_test_01_path_jail_resolver",
+        "sc_test_04_json_patch_rfc6902",
+        "oc_test_04_mime_content_type",
+        "oc_test_05_jwt_claims_validator",
+        "oa_test_06_municipal_bond_disclosure",
+        "oa_test_01_tax_notice_deficiency",
+        "sc_test_02_rfc_csv_dialect",
+        "oa_test_03_supply_chain_esg_audit",
+        "sc_test_05_rate_limiter_token_bucket",
+        "oa_test_02_clinical_trial_compliance",
+        "sc_test_03_topo_dag_plan",
+        "oc_test_03_sql_identifier_builder",
+        "oa_test_05_cyber_breach_forensics",
+        "oc_test_06_retry_idempotency_store",
+        "sc_test_01_interval_calendar"
+      ]
+    },
+    {
+      "stream_id": "test_s4",
+      "seed": 20261004,
+      "task_ids": [
+        "oc_test_03_sql_identifier_builder",
+        "oc_test_06_retry_idempotency_store",
+        "sc_test_01_interval_calendar",
+        "oc_test_05_jwt_claims_validator",
+        "oc_test_01_path_jail_resolver",
+        "oc_test_02_cookie_jar_parser",
+        "oa_test_06_municipal_bond_disclosure",
+        "oc_test_04_mime_content_type",
+        "oa_test_02_clinical_trial_compliance",
+        "sc_test_03_topo_dag_plan",
+        "oa_test_05_cyber_breach_forensics",
+        "sc_test_04_json_patch_rfc6902",
+        "oa_test_03_supply_chain_esg_audit",
+        "sc_test_05_rate_limiter_token_bucket",
+        "oa_test_01_tax_notice_deficiency",
+        "oa_test_04_saas_revenue_recognition",
+        "sc_test_02_rfc_csv_dialect",
+        "sc_test_06_invoice_tax_json"
+      ]
+    },
+    {
+      "stream_id": "test_s5",
+      "seed": 20261005,
+      "task_ids": [
+        "oa_test_05_cyber_breach_forensics",
+        "oa_test_06_municipal_bond_disclosure",
+        "sc_test_06_invoice_tax_json",
+        "oa_test_01_tax_notice_deficiency",
+        "sc_test_04_json_patch_rfc6902",
+        "oc_test_03_sql_identifier_builder",
+        "oa_test_02_clinical_trial_compliance",
+        "sc_test_05_rate_limiter_token_bucket",
+        "oc_test_05_jwt_claims_validator",
+        "oc_test_02_cookie_jar_parser",
+        "sc_test_01_interval_calendar",
+        "oc_test_04_mime_content_type",
+        "oc_test_06_retry_idempotency_store",
+        "sc_test_02_rfc_csv_dialect",
+        "sc_test_03_topo_dag_plan",
+        "oc_test_01_path_jail_resolver",
+        "oa_test_04_saas_revenue_recognition",
+        "oa_test_03_supply_chain_esg_audit"
+      ]
+    }
+  ],
+  "dev_streams": [
+    {
+      "stream_id": "dev_s1",
+      "seed": 20260901,
+      "task_ids": [
+        "oc_dev_03_env_config_merger",
+        "oa_dev_01_transfer_pricing_audit",
+        "sc_dev_02_cron_next",
+        "sc_dev_03_ledger_reconcile",
+        "oa_dev_03_vendor_acquisition_dd",
+        "oa_dev_02_cloud_outage_postmortem",
+        "oc_dev_01_http_header_injection",
+        "sc_dev_01_semver_ranges",
+        "oc_dev_02_cache_key_canonicalizer"
+      ]
+    },
+    {
+      "stream_id": "dev_s2",
+      "seed": 20260902,
+      "task_ids": [
+        "oa_dev_01_transfer_pricing_audit",
+        "sc_dev_02_cron_next",
+        "sc_dev_03_ledger_reconcile",
+        "oc_dev_02_cache_key_canonicalizer",
+        "oc_dev_03_env_config_merger",
+        "sc_dev_01_semver_ranges",
+        "oc_dev_01_http_header_injection",
+        "oa_dev_03_vendor_acquisition_dd",
+        "oa_dev_02_cloud_outage_postmortem"
+      ]
+    },
+    {
+      "stream_id": "dev_s3",
+      "seed": 20260903,
+      "task_ids": [
+        "sc_dev_03_ledger_reconcile",
+        "sc_dev_01_semver_ranges",
+        "oc_dev_03_env_config_merger",
+        "oa_dev_01_transfer_pricing_audit",
+        "oc_dev_01_http_header_injection",
+        "oa_dev_03_vendor_acquisition_dd",
+        "sc_dev_02_cron_next",
+        "oa_dev_02_cloud_outage_postmortem",
+        "oc_dev_02_cache_key_canonicalizer"
+      ]
+    }
+  ]
+}

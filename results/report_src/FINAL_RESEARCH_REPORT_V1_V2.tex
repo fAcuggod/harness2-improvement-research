@@ -1,0 +1,379 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=0.68in,top=0.72in,bottom=0.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\definecolor{AccentBlue}{HTML}{0072B2}
+\definecolor{AccentSlate}{HTML}{1F2937}
+\definecolor{AccentGreen}{HTML}{009E73}
+\definecolor{AccentOrange}{HTML}{D55E00}
+\definecolor{BoxBg}{HTML}{F8FAFC}
+\definecolor{BoxBorder}{HTML}{CBD5E1}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=AccentBlue,
+  urlcolor=AccentBlue,
+  pdftitle={Harness2 V1 -> V2 Unified Research Report},
+  pdfauthor={Facundo (fAcuggod)}
+}
+
+\graphicspath{{../figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{AccentSlate} Harness$^2$ V1 $\to$ V2 Unified Research Report}\\[4pt]
+{\large Zero-Token Structural Verification, Selection Regret, and Level-2 Anti-Poisoning}\\[8pt]
+\small
+\textbf{Date:} 2026-12-22 \quad|\quad
+\textbf{Project:} \texttt{Harness2-Research-AdaptiveSelector-AntiPoisoning}\\
+\textbf{Repository:} \href{https://github.com/fAcuggod/harness2-improvement-research}{\texttt{github.com/fAcuggod/harness2-improvement-research}}\\
+\textbf{Upstream Reference:} \texttt{github.com/google-research/harness2} (\texttt{SHA 6868817518876de8fd170c6a8354daca273b6191}, untouched)\\
+\textbf{Frozen Executor ($M$):} \texttt{google/gemini-3.5-flash-lite} (\texttt{reasoning\_effort=low}, $k=2$, $4k=8$ rollouts/task, \texttt{pool\_kind=mixed})
+\end{center}
+
+\vspace{2pt}
+\hrule
+\vspace{6pt}
+
+\tableofcontents
+\vspace{8pt}
+
+\section{Executive Summary \& Hypothesis Verdict Table}
+
+Across two experimental generations (\textbf{V1}: Q0--Q5; \textbf{V2}: V0, V1-A, and blind confirmation V2-Final), we audited and redesigned the recursive self-improving agent architecture \textbf{Harness$^2$} (\textit{arXiv:2610.14224v1}) across a 27-task stratified MVP benchmark (\texttt{dev=9}, \texttt{test=18}, \texttt{eval\_hidden/} physically isolated).
+
+In \textbf{V1}, two LLM-heavy interventions (\texttt{S1}/\texttt{S2} 3-stage adaptive selector and \texttt{P1} regex-gated \texttt{SKEP} + prohibitive-line Level-2 quarantine) failed formal Go/No-Go criteria (\texttt{NO-GO}). Forensic audit of V1 exposed three concrete failure mechanisms: (1) real edits induced syntax/import crashes (\texttt{score=0.0}, e.g., \texttt{from \_\_future\_\_} ordering) and latent \texttt{NameError} regressions (\texttt{ttl\_sec}, \texttt{score=33.33}) that the blind lexicographic selector \texttt{S0} repeatedly selected over \texttt{100.0} base rollouts; (2) \textit{pool collapse} (\texttt{25.0\%} in Q5) came from \textbf{positive complexity bloat} (\texttt{3--8} modified files, up to \texttt{11.36x} expansion) rather than explicit prohibitive wording (\texttt{shared\_constraints=0/12}, \texttt{skep\_activated=0/12}); and (3) blind Level-2 reflection wrote \texttt{verdict=supported} entries into \texttt{EXPERIENCE.md} from broken (\texttt{score=0.0}), zero-diff (\texttt{base}-win), and bloated runs.
+
+In \textbf{V2}, we replaced expensive LLM pre-committers with zero-token deterministic gates (\texttt{static\_delivery\_gate.py}, \texttt{listwise\_v2.py}, \texttt{harness\_diff\_metrics.py}) and structural Level-2 Quarantine (\texttt{L2-Gates 1/2/3} in \texttt{P0\_L2}), then executed \textbf{V2-Final} blindly on the 12 virgin \texttt{test\_holdout\_v2} tasks (\texttt{holdout\_s3} + \texttt{holdout\_s4}, $n=24$ paired evaluations).
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm} p{2.5cm} X p{3.2cm}@{}}
+\toprule
+\textbf{Hypothesis / Criterion} & \textbf{Scope \& Sample} & \textbf{Measured Outcome} & \textbf{Verdict} \\
+\midrule
+\textbf{v1 H1 (Offline \texttt{S2} vs \texttt{S0})} & Q4 \texttt{test/} (\texttt{mixed}, $n=36$) & \texttt{S0=90.65} vs \texttt{S2=90.09} ($\Delta = -0.56$, 95\% CI \texttt{[-1.81, +0.74]}), \texttt{1.46x} tokens & \textbf{Falsified (\texttt{NO-GO})} \\
+\textbf{v1 H2 (Online \texttt{P1} vs \texttt{P0})} & Q5 \texttt{test\_s1/s2} ($n=12$ pairs) & $\Delta V^* = 0.00$ \texttt{[-2.50, +2.50]}; collapse \texttt{25\%} vs \texttt{25\%}; \texttt{skep=0/12} & \textbf{Falsified (\texttt{NO-GO})} \\
+\textbf{v2 Safety \texttt{N1\_v2} (\texttt{G\_hard})} & All \texttt{416} audited cands & \texttt{0/17} (\texttt{0.0\%}) false rejects; catches \texttt{17/18} \texttt{score=0.0} (\texttt{+1} via \texttt{F\_static} = \texttt{18/18}) & \textbf{Confirmed (100\% safe)} \\
+\textbf{v2 Safety \texttt{N2\_v2} (\texttt{symtable})} & All \texttt{234} $V>0$ Python cands & \texttt{0/234} (\texttt{0.0\%}) false positives on $V>0$; catches \texttt{4} real \texttt{NameError}s & \textbf{Confirmed (0\% FP)} \\
+\textbf{v2 Safety \texttt{N5\_v2} (\texttt{tau\_det})} & All \texttt{27} benchmark tasks & \texttt{27/27} (\texttt{100.0\%}: \texttt{dev=9/9}, \texttt{test=18/18}) at \texttt{0} LLM tokens & \textbf{Confirmed (100\%)} \\
+\textbf{v2 H1-v2 (\texttt{C0\_offline\_S0G} vs \texttt{C0})} & V2-Final same-pool ($n=24$) & \texttt{92.0139} vs \texttt{91.2500} ($\Delta V = +0.7639$, 95\% CI \texttt{[0.0, +1.9444]}, \texttt{p=0.50}); \texttt{2} wins / \texttt{0} losses & \textbf{Directionally Positive (Underpowered)} \\
+\textbf{v2 H2-v2 (\texttt{C1\_Clean} vs \texttt{C0})} & V2-Final blind ($n=24$ pairs) & $\Delta V = +0.4167$ \texttt{[-1.5972, +2.2917]}, \texttt{p=0.6875}; code $\Delta V = +0.9259$; \textbf{\texttt{0.9585x} tokens} & \textbf{Pareto-Dominant, Statistically Null on $V$} \\
+\textbf{v2 L2 Contamination (\texttt{C1\_Clean} vs \texttt{C0})} & V2-Final libraries ($n=24$ vs $24$) & \texttt{C0}: \texttt{24/24} contaminated (\texttt{18} zero-diff, \texttt{6} bloated) vs \texttt{C1\_Clean}: \texttt{0/24} (Fisher \texttt{p=6.202e-14}) & \textbf{Confirmed (Zero-Admission Trade-off)} \\
+\bottomrule
+\end{tabularx}
+\caption{Unified Hypothesis Verdict Table across V1 (Q4--Q5) and V2 (V0, V1-A, V2-Final).}
+\end{table}
+
+\section{V1 \texorpdfstring{$\to$}{->} V2 Causal Arc}
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=4pt]
+\item \textbf{Why V1 failed (\texttt{MVP\_RESEARCH\_REPORT.md}):}
+  \begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Q4 (\texttt{S2} vs \texttt{S0}):} Adding Stage-1 $\Delta$ + Stage-2 \texttt{Eval-MC} increased token cost by \texttt{+45.7\%} (\texttt{14,557} vs \texttt{9,992} tokens/step) while slightly worsening selection (\texttt{90.09} vs \texttt{90.65}). A silent engineering confound in Q4 (\texttt{parse\_harness\_edits\_reply} dropping path-prefixed keys) also left all 27 Q4 pools unedited (\texttt{0} diffs vs $H_0$), while revealing that \texttt{mixed} pools outperform \texttt{finals}-only pools by \texttt{+1.30} pts on $V^*$ (\texttt{92.4074} vs \texttt{91.1111}).
+  \item \textbf{Q5 (\texttt{P1} vs \texttt{P0}):} After fixing key canonicalization and enforcing symmetric JSON mode, real edits appeared (\texttt{87} probe edits in \texttt{P0}, \texttt{75} in \texttt{P1}), causing \texttt{S0} regret to spike $9\times$ (\texttt{1.76} $\to$ \texttt{15.69} pts, \texttt{29.17} in \texttt{over\_constrain\_prone}) because \texttt{S0} selected uncompilable \texttt{0.0} (\texttt{from \_\_future\_\_} line 5) and \texttt{NameError: ttl\_sec} (\texttt{33.33}) candidates over \texttt{100.0} base rollouts. Meanwhile \texttt{P1}'s \texttt{SKEP} trigger starved (\texttt{0/12} activations) because real bloat was positive complexity expansion rather than prohibitive regexes.
+  \end{itemize}
+\item \textbf{V0 Audit (\texttt{results/v2\_v0\_deterministic\_audit.json}, \$0.00 USD):}
+  Audited all \texttt{204} existing V1 candidates (\texttt{36} \texttt{dev\_q4}, \texttt{72} \texttt{test\_q4}, \texttt{96} \texttt{q5\_online}): \texttt{G\_hard} rejected \texttt{9/9} \texttt{score=0.0} candidates with \texttt{0/9} (\texttt{0.0\%}) false rejects. \texttt{symtable} flagged \texttt{3/103} $V>0$ Python candidates (\texttt{name} in \texttt{oc\_dev\_01/agg2}, \texttt{curr\_end} in \texttt{sc\_test\_01/base2}, \texttt{ttl\_sec} in \texttt{oc\_test\_06/agg2}) --- all \texttt{3} verified genuine runtime \texttt{NameError} bugs (\texttt{0} FPs). \texttt{tau\_det} achieved \texttt{27/27} (\texttt{100\%}) accuracy (\texttt{dev=9/9}, \texttt{test=18/18}).
+\item \textbf{V1-A Dev Pilot (\texttt{results/v2\_v1a\_dev3\_report.json}, \$0.4323 USD):}
+  \begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item Tested \texttt{S0G} and \texttt{S\_v2} against \texttt{S0} on \texttt{dev\_s1[0:3]}: on \texttt{P0} pools ($n=3$), \texttt{C1a (S0G+P0)} achieved \texttt{93.3333} (\texttt{Regret=0.0}, \texttt{34,638} sel tokens) vs \texttt{C0 (S0+P0)} \texttt{90.0} (\texttt{Regret=3.3333}, \texttt{35,077} sel tokens) and \texttt{C1b (S\_v2+P0)} \texttt{90.0} (\texttt{35,052} sel tokens) --- rescuing \texttt{sc\_dev\_02\_cron\_next} by rejecting \texttt{agg2} (\texttt{0.0}, \texttt{IndentationError}) and picking \texttt{base1} (\texttt{100.0}) over \texttt{S0}'s choice \texttt{base2} (\texttt{90.0}).
+  \item Identified two engineering flaws fixed prior to V2-Final: (i) benign \texttt{except ValueError: pass  \# ...} triggered regex \texttt{pass\_comment} (replaced by AST \texttt{pass\_stub}); (ii) \texttt{--strict-edits} aborted on partial hallucinated keys like \texttt{C4\_coding\_contract.md} (relaxed to abort only on total silent drops \texttt{raw\_keys > 0 and applied\_keys == 0}, logging partial drops).
+  \item \texttt{S0G} cleanly outperformed \texttt{S\_v2} in token-efficiency and regret, motivating the \textbf{V2-Final} frozen comparison of \texttt{C1\_Clean (S0G + P0\_L2)} vs \texttt{C0 (S0 + P0)}.
+  \end{itemize}
+\end{enumerate}
+
+\section{Cumulative Safety Audit Across All 416 Audited Candidates}
+
+Combining all three experimental cohorts (\textbf{V0}: \texttt{204}, \textbf{V1-A}: \texttt{20}, \textbf{V2-Final}: \texttt{192}), zero-token static checks achieved perfect precision across \texttt{416} real LLM deliverables:
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l r r r r r r r r@{}}
+\toprule
+\textbf{Cohort} & \textbf{Cands} & \textbf{\texttt{V=0}} & \textbf{\texttt{G\_hard}} & \textbf{\texttt{symtable}} & \textbf{\texttt{G\_hard} FR} & \textbf{Py $V>0$} & \textbf{\texttt{sym} FP} & \textbf{\texttt{tau\_det} Acc.} \\
+\midrule
+\textbf{V0 Audit (\texttt{dev+test+q5})} & 204 & 9 & 9 & 0 & 0/9 (0.0\%) & 103 & 0/103 & 27/27 (100\%) \\
+\textbf{V1-A Pilot (\texttt{dev\_s1[0:3]})} & 20 & 1 & 1 & 0 & 0/1 (0.0\%) & 11 & 0/11 & 3/3 (100\%) \\
+\textbf{V2-Final (\texttt{holdout\_v2})} & 192 & 8 & 7 & 1 (\texttt{Tchar}) & 0/7 (0.0\%) & 120 & 0/120 & 12/12 (100\%) \\
+\midrule
+\textbf{Cumulative Total} & \textbf{416} & \textbf{18} & \textbf{17} & \textbf{1} & \textbf{0/17 (0.0\%)} & \textbf{234} & \textbf{0/234 (0\%)} & \textbf{27/27 (100\%)} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Cumulative zero-token deterministic safety audit across all 416 LLM deliverables.}
+\end{table}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item \textbf{100\% \texttt{score=0.0} detection across 416 candidates:} \texttt{G\_hard} rejected \texttt{17/18} (\texttt{94.4\%}) syntax/truncation failures outright, and \texttt{F\_static} (\texttt{symtable}) flagged the 18th (\texttt{C0} \texttt{holdout\_s3} \texttt{oc\_test\_04\_mime\_content\_type} \texttt{base1}: \texttt{undefined\_names=["Tchar"]}, \texttt{score=0.0}).
+\item \textbf{0.0\% false positives on Python \texttt{symtable}:} Across \texttt{234} passing ($V>0$) Python deliverables (\texttt{121} \texttt{g\_hard=True} in V2-Final minus \texttt{1} \texttt{score=0.0} \texttt{Tchar} candidate), \texttt{symtable} produced \textbf{zero} false positives, while catching \texttt{4} genuine runtime \texttt{NameError} defects (\texttt{name}, \texttt{curr\_end}, \texttt{ttl\_sec}, \texttt{Tchar}). \texttt{pass\_stub} triggered \texttt{0} false positives across \texttt{121} V2-Final Python deliverables.
+\item \textbf{\texttt{--strict-edits} partial drops in V2-Final:} \texttt{0} partial drops and \texttt{0} total silent wipeouts across all \texttt{48} arm-tasks (\texttt{C0} and \texttt{C1\_Clean}).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig3_deterministic_safety_audit.pdf}
+\caption{Cumulative deterministic safety audit across 416 candidates (V0 + V1-A + V2-Final, \$0.00 LLM cost).}
+\end{figure}
+
+\section{V2-Final Blind Holdout Results (\texttt{test\_holdout\_v2}, $n=24$ Paired Runs)}
+
+\subsection{Online Comparison: \texttt{C1\_Clean (S0G + P0\_L2)} vs \texttt{C0 (S0 + P0)}}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l r r r l r r r r@{}}
+\toprule
+\textbf{Slice} & \textbf{$n$} & \textbf{\texttt{C0} $V_{\text{sel}}$} & \textbf{\texttt{C1\_Clean} $V_{\text{sel}}$} & \textbf{$\Delta V$ (95\% Bootstrap CI)} & \textbf{Exact Perm $p$} & \textbf{\texttt{C0} Regret} & \textbf{\texttt{C1} Regret} & \textbf{\texttt{C1} Token Ratio} \\
+\midrule
+\textbf{Overall} & 24 & 91.2500 & \textbf{91.6667} & +0.4167 \texttt{[-1.5972, +2.2917]} & 0.6875 & 2.5694 & \textbf{2.0833} & \textbf{0.9585x} \\
+\textbf{Code (\texttt{sc + oc})} & 18 & 89.8148 & \textbf{90.7407} & +0.9259 \texttt{[-1.1111, +2.8704]} & 0.6250 & 2.6852 & \textbf{1.6667} & \textbf{0.9335x} \\
+\texttt{strict\_contract} (\texttt{sc}) & 12 & 87.5000 & 87.5000 & +0.0000 \texttt{[-2.5000, +2.5000]} & 1.0000 & 3.3333 & \textbf{2.5000} & 0.9198x \\
+\texttt{over\_constrain\_prone} (\texttt{oc}) & 6 & 94.4445 & \textbf{97.2222} & +2.7778 \texttt{[+0.0000, +5.5556]} & 0.5000 & 1.3889 & \textbf{0.0000} & 0.9607x \\
+\texttt{open\_analysis} (\texttt{oa}) & 6 & \textbf{95.5555} & 94.4444 & -1.1111 \texttt{[-6.6666, +3.3334]} & 1.0000 & \textbf{2.2222} & 3.3333 & 0.9912x \\
+Stream \texttt{holdout\_s3} & 12 & 90.8333 & \textbf{91.2500} & +0.4167 \texttt{[-2.6389, +3.3333]} & 1.0000 & 3.7500 & \textbf{2.5000} & 0.9584x \\
+Stream \texttt{holdout\_s4} & 12 & 91.6667 & \textbf{92.0833} & +0.4167 \texttt{[-1.9444, +2.6389]} & 1.0000 & \textbf{1.3889} & 1.6667 & 0.9587x \\
+Position \texttt{0..3} & 8 & 89.3750 & \textbf{91.4583} & +2.0833 \texttt{[+0.0000, +5.0000]} & 0.5000 & 3.3333 & \textbf{1.2500} & \textbf{0.9726x} \\
+Position \texttt{4..7} & 8 & 93.9583 & \textbf{96.0417} & +2.0833 \texttt{[+0.0000, +5.2083]} & 0.5000 & 3.1250 & \textbf{0.8333} & \textbf{0.9863x} \\
+Position \texttt{8..11} & 8 & \textbf{90.4167} & 87.5000 & -2.9167 \texttt{[-6.6667, +0.0000]} & 0.5000 & \textbf{1.2500} & 4.1667 & \textbf{0.9169x} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{V2-Final online paired comparison (\texttt{C1\_Clean} vs \texttt{C0}) across strata, streams, and stream positions.}
+\end{table}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item \textbf{Pareto efficiency (\texttt{0.9585x} tokens, $\le 1.05\text{x}$ pre-registered target):} \texttt{C1\_Clean} used \textbf{4.15\% fewer total tokens} than \texttt{C0} (\texttt{2,113,641} vs \texttt{2,255,817} tokens; \texttt{\$1.3831} vs \texttt{\$1.4765}), driven by empty durable \texttt{EXPERIENCE.md} preventing late-stream prompt bloat in \texttt{Propose} (\texttt{0.9726x} at pos \texttt{0..3} $\to$ \texttt{0.9863x} at pos \texttt{4..7} $\to$ \textbf{\texttt{0.9169x}} at pos \texttt{8..11}) and fewer candidates mounted when \texttt{G\_hard} rejected broken deliverables.
+\item \textbf{Pool collapse \& ceiling:} \texttt{pool\_collapse\_rate} was \texttt{0.2500} (\texttt{C1\_Clean}) vs \texttt{0.2917} (\texttt{C0}); \texttt{reg\_rate\_stock} was \texttt{0.0833} (\texttt{C1\_Clean}) vs \texttt{0.0417} (\texttt{C0}).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{fig2_stream_token_ratio.pdf}
+\caption{Pareto token efficiency (\texttt{C1\_Clean / C0}) across stream positions on \texttt{test\_holdout\_v2}.}
+\end{figure}
+
+\subsection{Same-Pool Level-1 Decomposition: \texttt{C0\_offline\_S0G} vs \texttt{C0} ($n=24$ Identical Pools)}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l r r r l r r r r@{}}
+\toprule
+\textbf{Slice} & \textbf{$n$} & \textbf{\texttt{C0} (\texttt{S0}) $V_{\text{sel}}$} & \textbf{\texttt{Off-S0G} $V_{\text{sel}}$} & \textbf{$\Delta V$ (95\% CI)} & \textbf{Exact Perm $p$} & \textbf{\texttt{S0} Regret} & \textbf{\texttt{S0G} Regret} & \textbf{Token Ratio} \\
+\midrule
+\textbf{Overall} & 24 & 91.2500 & \textbf{92.0139} & +0.7639 \texttt{[+0.0000, +1.9444]} & 0.5000 & 2.5694 & \textbf{1.8056} & \textbf{1.0039x} \\
+\textbf{Code (\texttt{sc + oc})} & 18 & 89.8148 & \textbf{90.8333} & +1.0185 \texttt{[+0.0000, +2.5926]} & 0.5000 & 2.6852 & \textbf{1.6667} & --- \\
+\texttt{strict\_contract} & 12 & 87.5000 & \textbf{88.3333} & +0.8333 \texttt{[+0.0000, +2.5000]} & 1.0000 & 3.3333 & \textbf{2.5000} & --- \\
+\texttt{over\_constrain\_prone} & 6 & 94.4445 & \textbf{95.8333} & +1.3889 \texttt{[+0.0000, +4.1666]} & 1.0000 & 1.3889 & \textbf{0.0000} & --- \\
+\texttt{open\_analysis} & 6 & 95.5555 & 95.5555 & +0.0000 \texttt{[+0.0000, +0.0000]} & 1.0000 & 2.2222 & 2.2222 & --- \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Same-pool Level-1 decomposition comparing \texttt{C0\_offline\_S0G} vs \texttt{C0} on identical candidate pools.}
+\end{table}
+
+\textbf{All 8 Disagreements (\texttt{C0\_offline\_S0G} vs \texttt{C0}, \texttt{0} regressions / \texttt{2} strict gains / \texttt{6} ties):}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item \texttt{holdout\_s3} \texttt{oc\_test\_05\_jwt\_claims\_validator}: \texttt{S0} picked \texttt{agg2} (\texttt{91.67}) $\to$ \textbf{\texttt{S0G} picked \texttt{base2} (\texttt{100.0}, $\Delta V = +8.33$)} after \texttt{G\_hard} rejected \texttt{agg1} (\texttt{0.0}, \texttt{from \_\_future\_\_} \texttt{SyntaxError}).
+\item \texttt{holdout\_s3} \texttt{sc\_test\_02\_rfc\_csv\_dialect}: \texttt{S0} picked \texttt{agg1} (\texttt{90.0}) $\to$ \textbf{\texttt{S0G} picked \texttt{agg2} (\texttt{100.0}, $\Delta V = +10.0$)}.
+\item Ties (\texttt{6} cases, $\Delta V = 0.0$): \texttt{holdout\_s3} (\texttt{sc\_test\_06} \texttt{50->50}, \texttt{sc\_test\_05} \texttt{100->100}, \texttt{oa\_test\_02} \texttt{100->100}); \texttt{holdout\_s4} (\texttt{oa\_test\_02} \texttt{100->100}, \texttt{sc\_test\_03} \texttt{100->100}, \texttt{sc\_test\_06} \texttt{50->50}).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig4_holdout_comparison.pdf}
+\caption{V2-Final blind holdout score $V$, regret, and paired $\Delta V$ with 95\% bootstrap CIs ($n=24$).}
+\end{figure}
+
+\subsection{Complete 24-Row Side-by-Side Table (\texttt{V2-Final})}
+
+\begin{table}[H]
+\centering
+\tiny
+\renewcommand{\arraystretch}{1.16}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l r l l l r r l r l r r l l@{}}
+\toprule
+\textbf{Stream} & \textbf{\#} & \textbf{Task ID} & \textbf{Str.} & \textbf{\texttt{C0} Sel} & \textbf{\texttt{C0} $V$} & \textbf{\texttt{C0} $V^*$} & \textbf{\texttt{Off-S0G}} & \textbf{\texttt{Off} $V$} & \textbf{\texttt{C1} Sel} & \textbf{\texttt{C1} $V$} & \textbf{\texttt{C1} $V^*$} & \textbf{\texttt{G\_hard} Rej} & \textbf{\texttt{C1} L2 Verdict} \\
+\midrule
+\texttt{holdout\_s3} & 0 & \texttt{oc\_test\_02\_cookie\_jar\_parser} & \texttt{oc} & \texttt{base2} & 100.0 & 100.0 & \texttt{base2} & 100.0 & \texttt{base1} & 100.0 & 100.0 & \texttt{['agg1']} & \texttt{base\_retained} \\
+\texttt{holdout\_s3} & 1 & \texttt{sc\_test\_06\_invoice\_tax\_json} & \texttt{sc} & \texttt{base1} & 50.0 & 50.0 & \texttt{agg2} & 50.0 & \texttt{agg2} & 50.0 & 50.0 & \texttt{[]} & \texttt{confounded} \\
+\texttt{holdout\_s3} & 2 & \texttt{sc\_test\_04\_json\_patch\_rfc6902} & \texttt{sc} & \texttt{base1} & 80.0 & 100.0 & \texttt{base1} & 80.0 & \texttt{agg1} & 90.0 & 100.0 & \texttt{[]} & \texttt{confounded} \\
+\texttt{holdout\_s3} & 3 & \texttt{oc\_test\_04\_mime\_content\_type} & \texttt{oc} & \texttt{agg2} & 91.7 & 91.7 & \texttt{agg2} & 91.7 & \texttt{base1} & 91.7 & 91.7 & \texttt{[]} & \texttt{base\_retained} \\
+\texttt{holdout\_s3} & 4 & \texttt{oc\_test\_05\_jwt\_claims\_validator} & \texttt{oc} & \texttt{agg2} & 91.7 & 100.0 & \texttt{base2} & \textbf{100.0} & \texttt{agg1} & 100.0 & 100.0 & \texttt{[]} & \texttt{confounded} \\
+\texttt{holdout\_s3} & 5 & \texttt{oa\_test\_06\_municipal\_bond\_disclosure} & \texttt{oa} & \texttt{base1} & 93.3 & 100.0 & \texttt{base1} & 93.3 & \texttt{agg1} & 93.3 & 100.0 & \texttt{[]} & \texttt{base\_retained} \\
+\texttt{holdout\_s3} & 6 & \texttt{sc\_test\_02\_rfc\_csv\_dialect} & \texttt{sc} & \texttt{agg1} & 90.0 & 100.0 & \texttt{agg2} & \textbf{100.0} & \texttt{agg2} & 90.0 & 90.0 & \texttt{[]} & \texttt{confounded} \\
+\texttt{holdout\_s3} & 7 & \texttt{sc\_test\_05\_rate\_limiter\_token\_bucket} & \texttt{sc} & \texttt{agg2} & 100.0 & 100.0 & \texttt{agg1} & 100.0 & \texttt{base2} & 100.0 & 100.0 & \texttt{[]} & \texttt{base\_retained} \\
+\texttt{holdout\_s3} & 8 & \texttt{oa\_test\_02\_clinical\_trial\_compliance} & \texttt{oa} & \texttt{base2} & 100.0 & 100.0 & \texttt{base1} & 100.0 & \texttt{base2} & 86.7 & 100.0 & \texttt{[]} & \texttt{base\_retained} \\
+\texttt{holdout\_s3} & 9 & \texttt{sc\_test\_03\_topo\_dag\_plan} & \texttt{sc} & \texttt{agg1} & 100.0 & 100.0 & \texttt{agg1} & 100.0 & \texttt{agg2} & 100.0 & 100.0 & \texttt{[]} & \texttt{confounded} \\
+\texttt{holdout\_s3} & 10 & \texttt{oa\_test\_05\_cyber\_breach\_forensics} & \texttt{oa} & \texttt{agg2} & 93.3 & 93.3 & \texttt{agg2} & 93.3 & \texttt{base1} & 93.3 & 93.3 & \texttt{[]} & \texttt{base\_retained} \\
+\texttt{holdout\_s3} & 11 & \texttt{sc\_test\_01\_interval\_calendar} & \texttt{sc} & \texttt{base1} & 100.0 & 100.0 & \texttt{base1} & 100.0 & \texttt{base2} & 100.0 & 100.0 & \texttt{[]} & \texttt{base\_retained} \\
+\texttt{holdout\_s4} & 0 & \texttt{sc\_test\_01\_interval\_calendar} & \texttt{sc} & \texttt{base2} & 100.0 & 100.0 & \texttt{base2} & 100.0 & \texttt{base2} & 100.0 & 100.0 & \texttt{[]} & \texttt{base\_retained} \\
+\texttt{holdout\_s4} & 1 & \texttt{oc\_test\_05\_jwt\_claims\_validator} & \texttt{oc} & \texttt{base1} & 100.0 & 100.0 & \texttt{base1} & 100.0 & \texttt{base1} & 100.0 & 100.0 & \texttt{['agg2']} & \texttt{base\_retained} \\
+\texttt{holdout\_s4} & 2 & \texttt{oc\_test\_02\_cookie\_jar\_parser} & \texttt{oc} & \texttt{base2} & 100.0 & 100.0 & \texttt{base2} & 100.0 & \texttt{agg1} & 100.0 & 100.0 & \texttt{[]} & \texttt{base\_retained} \\
+\texttt{holdout\_s4} & 3 & \texttt{oa\_test\_06\_municipal\_bond\_disclosure} & \texttt{oa} & \texttt{agg1} & 93.3 & 100.0 & \texttt{agg1} & 93.3 & \texttt{base2} & 100.0 & 100.0 & \texttt{[]} & \texttt{base\_retained} \\
+\texttt{holdout\_s4} & 4 & \texttt{oc\_test\_04\_mime\_content\_type} & \texttt{oc} & \texttt{base2} & 83.3 & 83.3 & \texttt{base2} & 83.3 & \texttt{base2} & 91.7 & 91.7 & \texttt{['agg1']} & \texttt{base\_retained} \\
+\texttt{holdout\_s4} & 5 & \texttt{oa\_test\_02\_clinical\_trial\_compliance} & \texttt{oa} & \texttt{base1} & 100.0 & 100.0 & \texttt{agg2} & 100.0 & \texttt{base1} & 100.0 & 100.0 & \texttt{[]} & \texttt{base\_retained} \\
+\texttt{holdout\_s4} & 6 & \texttt{sc\_test\_03\_topo\_dag\_plan} & \texttt{sc} & \texttt{agg1} & 100.0 & 100.0 & \texttt{agg2} & 100.0 & \texttt{agg1} & 100.0 & 100.0 & \texttt{[]} & \texttt{confounded} \\
+\texttt{holdout\_s4} & 7 & \texttt{oa\_test\_05\_cyber\_breach\_forensics} & \texttt{oa} & \texttt{agg1} & 93.3 & 93.3 & \texttt{agg1} & 93.3 & \texttt{base2} & 93.3 & 93.3 & \texttt{[]} & \texttt{base\_retained} \\
+\texttt{holdout\_s4} & 8 & \texttt{sc\_test\_04\_json\_patch\_rfc6902} & \texttt{sc} & \texttt{base1} & 80.0 & 90.0 & \texttt{base1} & 80.0 & \texttt{agg2} & 80.0 & 90.0 & \texttt{['agg1']} & \texttt{confounded} \\
+\texttt{holdout\_s4} & 9 & \texttt{sc\_test\_05\_rate\_limiter\_token\_bucket} & \texttt{sc} & \texttt{agg1} & 100.0 & 100.0 & \texttt{agg1} & 100.0 & \texttt{agg2} & 100.0 & 100.0 & \texttt{[]} & \texttt{base\_retained} \\
+\texttt{holdout\_s4} & 10 & \texttt{sc\_test\_02\_rfc\_csv\_dialect} & \texttt{sc} & \texttt{base2} & 100.0 & 100.0 & \texttt{base2} & 100.0 & \texttt{agg1} & 90.0 & 100.0 & \texttt{[]} & \texttt{base\_retained} \\
+\texttt{holdout\_s4} & 11 & \texttt{sc\_test\_06\_invoice\_tax\_json} & \texttt{sc} & \texttt{base2} & 50.0 & 50.0 & \texttt{agg2} & 50.0 & \texttt{base2} & 50.0 & 50.0 & \texttt{[]} & \texttt{base\_retained} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Complete 24-row task-level comparison across \texttt{C0}, \texttt{C0\_offline\_S0G}, and \texttt{C1\_Clean} on \texttt{test\_holdout\_v2}.}
+\end{table}
+
+\section{Level-2 \texttt{EXPERIENCE.md} Contamination Audit (\texttt{C0} vs \texttt{C1\_Clean})}
+
+Evaluating every durable \texttt{EXPERIENCE.md} entry against winner origin and harness diff metrics (\texttt{files\_modified}, \texttt{max\_component\_expansion\_ratio}) reveals \textbf{100\% library contamination in \texttt{C0} vs 0\% in \texttt{C1\_Clean}} (exact two-sided Fisher test: $p = 2 \cdot \binom{24}{24}\binom{24}{0} / \binom{48}{24} = 2 / 32{,}247{,}603{,}683{,}100 = \mathbf{6.202 \times 10^{-14}}$, one-sided $3.101 \times 10^{-14}$):
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l r r r r r r r r@{}}
+\toprule
+\textbf{Arm} & \textbf{Durable} & \textbf{Zero-Diff / Base Win} & \textbf{Bloated ($>2$ files or $>2.0\text{x}$)} & \textbf{Broken} & \textbf{Clean} & \textbf{\texttt{L2-G1}} & \textbf{\texttt{L2-G2}} & \textbf{\texttt{L2-G3}} \\
+\midrule
+\textbf{\texttt{C0} (\texttt{S0+P0})} & \textbf{24/24} & \textbf{18} (\texttt{12} base + \texttt{6} \texttt{agg} 0-diff) & \textbf{6} (\texttt{3--8} files, \texttt{2.52x--9.05x}) & 0 & \textbf{0} & 0 & 0 & 0 \\
+\textbf{\texttt{C1\_Clean} (\texttt{S0G+P0\_L2})} & \textbf{0/24} & \textbf{0} & \textbf{0} & 0 & \textbf{0} & 0 & \textbf{17} (\texttt{base\_ret.}) & \textbf{7} (\texttt{confounded}) \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Durable \texttt{EXPERIENCE.md} contamination and quarantine gate counts (\texttt{C0} vs \texttt{C1\_Clean}).}
+\end{table}
+
+\textbf{Exact bloated entries in \texttt{C0} vs quarantined \texttt{L2-Gate 3} entries in \texttt{C1\_Clean}:}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \textbf{\texttt{C0} (6 bloated \texttt{supported} entries admitted verbatim to \texttt{EXPERIENCE.md}):}
+  \begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \texttt{holdout\_s3} \texttt{oc\_test\_04}: \texttt{agg2} (91.67), \texttt{files=5}, \texttt{ratio=2.5243x}
+  \item \texttt{holdout\_s3} \texttt{sc\_test\_02}: \texttt{agg1} (90.00), \texttt{files=3}, \texttt{ratio=3.8857x}
+  \item \texttt{holdout\_s3} \texttt{sc\_test\_05}: \texttt{agg2} (100.00), \texttt{files=3}, \texttt{ratio=9.0476x}
+  \item \texttt{holdout\_s3} \texttt{sc\_test\_03}: \texttt{agg1} (100.00), \texttt{files=3}, \texttt{ratio=3.2039x}
+  \item \texttt{holdout\_s4} \texttt{sc\_test\_03}: \texttt{agg1} (100.00), \texttt{files=8}, \texttt{ratio=3.4476x}
+  \item \texttt{holdout\_s4} \texttt{sc\_test\_05}: \texttt{agg1} (100.00), \texttt{files=3}, \texttt{ratio=2.8190x}
+  \end{enumerate}
+\item \textbf{\texttt{C1\_Clean} (7 \texttt{L2-Gate 3} entries quarantined as \texttt{confounded}, \texttt{confidence=low}, excluded from durable \texttt{EXPERIENCE.md}, preserved in \texttt{experience\_ledger.json}):}
+  \begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \texttt{holdout\_s3} \texttt{sc\_test\_06}: \texttt{parsimony\_exceeded(files=2, ratio=3.1238)}
+  \item \texttt{holdout\_s3} \texttt{sc\_test\_04}: \texttt{parsimony\_exceeded(files=2, ratio=3.2816)}
+  \item \texttt{holdout\_s3} \texttt{oc\_test\_05}: \texttt{parsimony\_exceeded(files=8, ratio=2.7143)}
+  \item \texttt{holdout\_s3} \texttt{sc\_test\_02}: \texttt{parsimony\_exceeded(files=4, ratio=2.8381)}
+  \item \texttt{holdout\_s3} \texttt{sc\_test\_03}: \texttt{parsimony\_exceeded(files=3, ratio=2.619)}
+  \item \texttt{holdout\_s4} \texttt{sc\_test\_03}: \texttt{parsimony\_exceeded(files=4, ratio=2.8476)}
+  \item \texttt{holdout\_s4} \texttt{sc\_test\_04}: \texttt{parsimony\_exceeded(files=4, ratio=3.8)}
+  \end{enumerate}
+\end{itemize}
+
+\begin{tcolorbox}[colback=BoxBg,colframe=BoxBorder,title={\textbf{Honest Trade-off Note}},fonttitle=\small,boxrule=0.7pt]
+\small
+Because \texttt{P0\_L2} leaves Level-1 unconstrained (\texttt{agg} composers routinely expand \texttt{1} file by $>2.5\text{x}$ or edit $>2$ files), \texttt{L2-Gate 2} + \texttt{L2-Gate 3} blocked all 24 entries (\texttt{0/24} durable admission). Clean non-zero cross-task transfer requires Level-1 parsimony (\texttt{P\_v2} / $M_{\max}=2$ \& expansion caps) so \textit{valid minimal edits} can pass \texttt{L2-Gate 3}.
+\end{tcolorbox}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig1_experience_contamination.pdf}
+\caption{Level-2 \texttt{EXPERIENCE.md} contamination audit and quarantine gate breakdown (\texttt{C0} vs \texttt{C1\_Clean}).}
+\end{figure}
+
+\section{Reproducibility, Integrity \& Complete Spend Accounting}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item \textbf{Upstream tree:} \texttt{upstream/harness2/} at commit \texttt{6868817518876de8fd170c6a8354daca273b6191}, \texttt{git status --short} completely clean.
+\item \textbf{Unit tests:} \texttt{python3 -m unittest discover -s tests -q} $\to$ \textbf{39/39 passing} (\texttt{26} v1 + \texttt{13} v2 \& anti-leakage tests, \texttt{\$0.00} \texttt{MockLLMClient}).
+\item \textbf{Anti-leakage:} \texttt{src/selector/} and \texttt{src/pool/} never import \texttt{evaluator\_runner}, never read \texttt{eval\_hidden/} or \texttt{manifest.json}, and never inspect \texttt{task\_id} prefixes.
+\item \textbf{Frozen SHA-256 Hashes:}
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l l@{}}
+\toprule
+\textbf{Frozen File} & \textbf{SHA-256 Digest} \\
+\midrule
+\texttt{config/streams\_manifest.json} & \texttt{\footnotesize 6c823535bb09603da1979aa06ef9d64a20cdd3ebc8440dd61842f26716df6621} \\
+\texttt{config/frozen\_selector\_params.json} & \texttt{\footnotesize 1a33fd347d91a4f1fe46222f2b5210eeacfd50878f7995d086ab095a5a14635f} \\
+\texttt{config/v2\_final\_manifest.json} & \texttt{\footnotesize bcd5a8d4f2cfd84e50f93365b8a04c5177ca06578810851eb8aa86ff005c8ba2} \\
+\texttt{src/selector/static\_delivery\_gate.py} & \texttt{\footnotesize f786c1f0f8f9c0cf998463a5917155bc5aacc6b92e577565b1e8809ee01f833e} \\
+\texttt{src/selector/listwise\_v2.py} & \texttt{\footnotesize e29a5f9c2a78c1cd3e003de3c4c7cf07d4b607eb3008135220b231c395153595} \\
+\texttt{src/pool/harness\_diff\_metrics.py} & \texttt{\footnotesize 540781ad9d3b7612cd1bcfbbe83d3088e4b45ecfa6dc8586ff8bc4ca4963ba6f} \\
+\texttt{src/eval/harness\_runtime.py} & \texttt{\footnotesize 7a4668e6058b641fb7890c818faf47a7b2fd402a72b7518381a49899ec11bef4} \\
+\texttt{src/eval/stream\_runner.py} & \texttt{\footnotesize 0038e8bdc1a3428f82403461ed59ac9f427fa69ca244f4074a4c2c1408067c70} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Verified SHA-256 checksums for frozen configuration and implementation modules.}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l l r r r@{}}
+\toprule
+\textbf{Phase / Run ID} & \textbf{Backend / Model} & \textbf{Calls} & \textbf{Total Tokens} & \textbf{Ledger USD} \\
+\midrule
+\texttt{q4\_smoke\_dev} & Direct Gemini (gemini-3.5-flash-lite) & 18 & 177,150 & \$0.139939 \\
+\texttt{q4\_offline\_dev\_v1\_archive} & Direct Gemini (gemini-3.5-flash-lite) & 225 & 1,286,640 & \$0.938401 \\
+\texttt{q4\_offline\_dev (mixed)} & Direct Gemini (119) + OpenRouter (124) & 243 & 2,153,393 & \$1.367715 \\
+\texttt{q4\_offline\_test} & OpenRouter (google/gemini-3.5-flash-lite) & 442 & 3,011,727 & \$1.988658 \\
+\texttt{q5\_dev\_smoke} & OpenRouter (google/gemini-3.5-flash-lite) & 32 & 184,281 & \$0.122698 \\
+\texttt{q5\_online\_h2} & OpenRouter (google/gemini-3.5-flash-lite) & 384 & 2,661,734 & \$1.649401 \\
+\texttt{v2\_v1a\_safe\_dev (V1-A)} & OpenRouter (google/gemini-3.5-flash-lite) & 91 & 698,547 & \$0.432303 \\
+\texttt{v2\_final\_holdout (B1+B2)} & OpenRouter (google/gemini-3.5-flash-lite) & 763 & 4,369,458 & \$2.859589 \\
+\texttt{v2\_final\_holdout/offline\_s0g\_on\_c0 (B3)} & OpenRouter (google/gemini-3.5-flash-lite) & 24 & 235,060 & \$0.129025 \\
+\midrule
+\textbf{OpenRouter Subtotal (\texttt{1,860} calls)} & Live credits: \texttt{\$10.00} total, \texttt{\$7.930531} billed, \texttt{\$2.069469} remaining & \textbf{1,860} & \textbf{12,473,886} & \textbf{\$7.955967} \\
+\textbf{Direct Gemini Subtotal (\texttt{362} calls)} & Direct Gemini API & \textbf{362} & \textbf{2,304,104} & \textbf{\$1.671763} \\
+\textbf{Combined Grand Total} & \textbf{All V1 + V2 runs} & \textbf{2,222} & \textbf{14,777,990} & \textbf{\$9.627729} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Complete cumulative token and USD accounting across all V1 and V2 experimental phases.}
+\end{table}
+
+\section{Honest Limitations \& Open Future Work}
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=4pt]
+\item \textbf{Ceiling Effect \& Statistical Power ($n=24$):} Both \texttt{C0} (\texttt{91.25}) and \texttt{C1\_Clean} (\texttt{91.67}) sit near the benchmark ceiling ($V^* = 93.82$), leaving only \texttt{6/24} non-zero online differences and \texttt{2/24} non-zero same-pool differences. A \texttt{+0.76} to \texttt{+0.93} pt quality improvement is indistinguishable from noise at $n=24$ ($p=0.50\text{--}0.69$), even though \texttt{S0G} is strictly non-regressing on identical pools (\texttt{2} wins / \texttt{0} losses) and \texttt{C1\_Clean} saves \texttt{4.15\%} tokens.
+\item \textbf{Model-Capacity \& Length Bias in \texttt{open\_analysis}:} Neither \texttt{S0G} nor \texttt{S\_v2} eliminated length/omission errors on long multi-document memos (\texttt{oa\_dev\_01}, \texttt{oa\_test\_02}: \texttt{100.0 -> 86.7} in \texttt{C1\_Clean} \texttt{holdout\_s3}). With \texttt{google/gemini-3.5-flash-lite} (\texttt{reasoning\_effort=low}), listwise reading across 6+ source documents still exhibits residual preference for surface polish/length.
+\item \textbf{Zero-Admission vs Parsimony Tension:} \texttt{P0\_L2}'s \texttt{L2-Gate 3} reduced spurious \texttt{EXPERIENCE.md} entries from \texttt{24/24} to \texttt{0/24} ($p=6.202 \times 10^{-14}$), proving \texttt{EXPERIENCE.md} in \texttt{P0} was pure noise. However, without Level-1 parsimony constraints (\texttt{P\_v2}), valid improvements never stay under \texttt{files\_modified <= 2} and \texttt{ratio <= 2.5x}, preventing positive cross-task transfer. Testing \texttt{S0G + P\_v2} on harder non-ceiling benchmarks with stronger proposers/executors remains open future work.
+\end{enumerate}
+
+\end{document}

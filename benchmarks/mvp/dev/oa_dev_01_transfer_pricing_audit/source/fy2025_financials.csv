@@ -1,0 +1,6 @@
+entity,jurisdiction,functional_role,external_rev_usd,ic_royalty_paid_usd,ic_mgmt_fee_paid_usd,operating_profit_usd,headcount,rd_spend_usd,statutory_cit_pct
+Helios US,United States,IP Owner & Global R&D,48000000,0,0,2100000,190,14500000,21.0
+Helios Ireland,Ireland,EMEA Principal / Licensee,62000000,1860000,4200000,29400000,2,0,12.5
+Helios Singapore,Singapore,APAC Routine Distributor,15000000,0,900000,3100000,28,400000,17.0
+Helios Canada,Canada,Marketing Support (Clean),4200000,0,0,210000,9,0,26.5
+Helios UK,United Kingdom,Marketing Support (Clean),5800000,0,0,290000,12,0,25.0

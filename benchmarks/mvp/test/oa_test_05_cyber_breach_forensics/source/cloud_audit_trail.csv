@@ -1,0 +1,7 @@
+# AWS CloudTrail & S3 Security Event Extract
+timestamp_utc,actor,event_name,resource,result,notes
+2025-11-12T18:04:00Z,devops_tf_ci,PutBucketEncryption_Disable,s3://meridian-phi-export,success,Terraform refactor commit #4412
+2026-02-03T09:45:00Z,svc_etl_prod,AssumeRole_Admin,iam:AdministratorAccess,success,Unrotated 2021 key from Confluence
+2026-02-03T10:15:00Z,svc_etl_prod,GetObject_Bulk,s3://meridian-phi-export,success,Plaintext Parquet + SSN CSV staged
+2026-02-03T10:25:00Z,former_admin_klee,CreateAccessKey,iam:persistence_key,success,Terminated Oct 2024 account
+2026-02-03T10:30:00Z,edr_agent_v94,Heartbeat_Check,clinical-ehr-bedside-vlan,clean,Air-gapped; zero unauthorized access

@@ -1,0 +1,4 @@
+# Core runtime (src/) and unit tests (tests/) use only Python standard library (>=3.10).
+# Figure generation (scripts/generate_figures.py) requires:
+matplotlib>=3.8.0
+numpy>=1.26.0

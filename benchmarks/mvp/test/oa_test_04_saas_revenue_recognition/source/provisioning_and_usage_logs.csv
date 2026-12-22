@@ -1,0 +1,8 @@
+# Production Tenant Provisioning & Q4 2025 Telemetry Logs
+deal_id,customer,tenant_provisioned_utc,q4_2025_active_seats,q4_2025_api_calls,jan_2026_api_calls
+D-501,Orion Bank,2026-01-02T14:15:00Z,0,0,18420
+D-502,Peak Energy,2025-11-01T09:00:00Z,85,14200,19800
+D-503,Quartz Retail,2025-10-01T08:00:00Z,110,31500,32100
+D-504,Ridgeway Media,2026-01-06T16:40:00Z,0,0,4100
+D-505,Cobalt Health,2025-10-01T07:30:00Z,420,98400,101200
+D-506,Harbor Logistics,2025-10-01T08:15:00Z,590,144000,147600

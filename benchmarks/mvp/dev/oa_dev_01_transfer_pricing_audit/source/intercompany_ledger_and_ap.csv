@@ -1,0 +1,10 @@
+# Intercompany Ledger, Aging & Treasury Benchmark Reference (FY2024-FY2025)
+# Treasury Reference Note: FY2025 average 12-month SOFR = 4.50% (per Bloomberg Treasury Close)
+entry_id,from_entity,to_entity,description,invoice_date,due_date,amount_usd,status_as_of_2025_12_31,interest_accrued_usd
+IC-2024-009,Helios US,Helios Ireland,FY2023-Q4 Royalty & Inventory Advance,2024-01-29,2024-03-14,11500000,unpaid_657_days_past_due,0
+IC-2025-101,Helios US,Helios Ireland,FY2025 IP Royalty (booked at 3.0% cut),2025-12-19,2026-01-18,1860000,accrued_at_year_end,0
+IC-2025-102,Helios US,Helios Ireland,Strategic Support Mgmt Fee (Aviation/IR),2025-12-19,2026-01-18,4200000,accrued_at_year_end,0
+IC-2025-103,Helios US,Helios Singapore,Regional Mgmt Fee (no benefit memo),2025-12-19,2026-01-18,900000,accrued_at_year_end,0
+IC-2025-104,Third-Party HoldCo,Helios Ireland,Dublin R&D Facility Sublease & Lab Equip,2025-01-15,2025-02-14,1250000,paid_in_full,0
+IC-2025-105,Helios Canada,Helios US,Cost-Plus-5% Marketing Services,2025-12-15,2026-01-14,210000,settled_clean,0
+IC-2025-106,Helios UK,Helios US,Cost-Plus-5% Marketing Services,2025-12-15,2026-01-14,290000,settled_clean,0

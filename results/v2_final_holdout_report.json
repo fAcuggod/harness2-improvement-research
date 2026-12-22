@@ -1,0 +1,2548 @@
+{
+  "schema_version": "v2-final-holdout-report-v1",
+  "study_id": "V2-Final",
+  "sha256_freeze_check": {
+    "all_verified": true,
+    "files": {
+      "config/v2_final_manifest.json": {
+        "expected": "bcd5a8d4f2cfd84e50f93365b8a04c5177ca06578810851eb8aa86ff005c8ba2",
+        "actual": "bcd5a8d4f2cfd84e50f93365b8a04c5177ca06578810851eb8aa86ff005c8ba2",
+        "ok": true
+      },
+      "config/streams_manifest.json": {
+        "expected": "6c823535bb09603da1979aa06ef9d64a20cdd3ebc8440dd61842f26716df6621",
+        "actual": "6c823535bb09603da1979aa06ef9d64a20cdd3ebc8440dd61842f26716df6621",
+        "ok": true
+      },
+      "src/selector/static_delivery_gate.py": {
+        "expected": "f786c1f0f8f9c0cf998463a5917155bc5aacc6b92e577565b1e8809ee01f833e",
+        "actual": "f786c1f0f8f9c0cf998463a5917155bc5aacc6b92e577565b1e8809ee01f833e",
+        "ok": true
+      },
+      "src/selector/listwise_v2.py": {
+        "expected": "e29a5f9c2a78c1cd3e003de3c4c7cf07d4b607eb3008135220b231c395153595",
+        "actual": "e29a5f9c2a78c1cd3e003de3c4c7cf07d4b607eb3008135220b231c395153595",
+        "ok": true
+      },
+      "src/pool/harness_diff_metrics.py": {
+        "expected": "540781ad9d3b7612cd1bcfbbe83d3088e4b45ecfa6dc8586ff8bc4ca4963ba6f",
+        "actual": "540781ad9d3b7612cd1bcfbbe83d3088e4b45ecfa6dc8586ff8bc4ca4963ba6f",
+        "ok": true
+      },
+      "src/eval/harness_runtime.py": {
+        "expected": "7a4668e6058b641fb7890c818faf47a7b2fd402a72b7518381a49899ec11bef4",
+        "actual": "7a4668e6058b641fb7890c818faf47a7b2fd402a72b7518381a49899ec11bef4",
+        "ok": true
+      },
+      "src/eval/stream_runner.py": {
+        "expected": "0038e8bdc1a3428f82403461ed59ac9f427fa69ca244f4074a4c2c1408067c70",
+        "actual": "0038e8bdc1a3428f82403461ed59ac9f427fa69ca244f4074a4c2c1408067c70",
+        "ok": true
+      }
+    }
+  },
+  "iso_rollout_check": {
+    "all_total_rollouts_eq_8": true,
+    "total_arm_tasks": 48
+  },
+  "spend_and_tokens": {
+    "total_tokens_all": 4604518,
+    "total_usd_all": 2.988614,
+    "by_arm": {
+      "S0_P0_k2": {
+        "tokens": 2255817,
+        "usd": 1.476455,
+        "calls": 396
+      },
+      "S0G_P0_L2_k2": {
+        "tokens": 2113641,
+        "usd": 1.383134,
+        "calls": 367
+      },
+      "C0_offline_S0G": {
+        "tokens": 235060,
+        "usd": 0.129025,
+        "calls": 24
+      }
+    },
+    "by_stream_tokens": {
+      "holdout_s3": {
+        "C0": {
+          "tokens": 1096118
+        },
+        "C1_Clean": {
+          "tokens": 1050493
+        }
+      },
+      "holdout_s4": {
+        "C0": {
+          "tokens": 1108976
+        },
+        "C1_Clean": {
+          "tokens": 1063148
+        }
+      }
+    },
+    "openrouter_balance": {
+      "total_credits_usd": 10.0,
+      "total_usage_usd": 7.930531,
+      "remaining_usd": 2.069469
+    }
+  },
+  "online_C1_Clean_vs_C0": {
+    "overall": {
+      "n": 24,
+      "C0": {
+        "v_selected_mean": 91.25,
+        "v_star_mean": 93.8194,
+        "regret_sel_mean": 2.5694,
+        "reg_rate_stock": 0.0417,
+        "v_comp_max_mean": 91.25,
+        "v_base_max_mean": 93.125,
+        "pool_collapse_rate": 0.2917,
+        "total_tokens_per_step": 91878.9,
+        "selector_tokens_per_step": 9431.9
+      },
+      "C1_Clean": {
+        "v_selected_mean": 91.6667,
+        "v_star_mean": 93.75,
+        "regret_sel_mean": 2.0833,
+        "reg_rate_stock": 0.0833,
+        "v_comp_max_mean": 91.6667,
+        "v_base_max_mean": 92.2222,
+        "pool_collapse_rate": 0.25,
+        "total_tokens_per_step": 88068.4,
+        "selector_tokens_per_step": 9526.7,
+        "token_ratio_vs_baseline": 0.9585
+      },
+      "delta_V": {
+        "mean_diff": 0.4167,
+        "ci_low": -1.5972,
+        "ci_high": 2.2917,
+        "n": 24,
+        "p_value": 0.6875,
+        "method": "exact_enumeration",
+        "n_nonzero": 6,
+        "num_permutations": 64
+      },
+      "delta_Regret": {
+        "mean_diff": -0.4861,
+        "ci_low": -2.4306,
+        "ci_high": 1.5278,
+        "n": 24,
+        "p_value": 0.6875,
+        "method": "exact_enumeration",
+        "n_nonzero": 6,
+        "num_permutations": 64
+      }
+    },
+    "code_sc_oc": {
+      "n": 18,
+      "C0": {
+        "v_selected_mean": 89.8148,
+        "v_star_mean": 92.5,
+        "regret_sel_mean": 2.6852,
+        "reg_rate_stock": 0.0556,
+        "v_comp_max_mean": 89.4445,
+        "v_base_max_mean": 91.9444,
+        "pool_collapse_rate": 0.3333,
+        "total_tokens_per_step": 69372.7,
+        "selector_tokens_per_step": 7429.4
+      },
+      "C1_Clean": {
+        "v_selected_mean": 90.7407,
+        "v_star_mean": 92.4074,
+        "regret_sel_mean": 1.6667,
+        "reg_rate_stock": 0.0556,
+        "v_comp_max_mean": 90.3704,
+        "v_base_max_mean": 90.7407,
+        "pool_collapse_rate": 0.2222,
+        "total_tokens_per_step": 64762.2,
+        "selector_tokens_per_step": 7355.7,
+        "token_ratio_vs_baseline": 0.9335
+      },
+      "delta_V": {
+        "mean_diff": 0.9259,
+        "ci_low": -1.1111,
+        "ci_high": 2.8704,
+        "n": 18,
+        "p_value": 0.625,
+        "method": "exact_enumeration",
+        "n_nonzero": 4,
+        "num_permutations": 16
+      },
+      "delta_Regret": {
+        "mean_diff": -1.0185,
+        "ci_low": -3.1481,
+        "ci_high": 1.1111,
+        "n": 18,
+        "p_value": 0.625,
+        "method": "exact_enumeration",
+        "n_nonzero": 4,
+        "num_permutations": 16
+      }
+    },
+    "by_stratum": {
+      "strict_contract": {
+        "n": 12,
+        "C0": {
+          "v_selected_mean": 87.5,
+          "v_star_mean": 90.8333,
+          "regret_sel_mean": 3.3333,
+          "reg_rate_stock": 0.0833,
+          "v_comp_max_mean": 88.3333,
+          "v_base_max_mean": 90.0,
+          "pool_collapse_rate": 0.25,
+          "total_tokens_per_step": 69148.1,
+          "selector_tokens_per_step": 7421.7
+        },
+        "C1_Clean": {
+          "v_selected_mean": 87.5,
+          "v_star_mean": 90.0,
+          "regret_sel_mean": 2.5,
+          "reg_rate_stock": 0.0833,
+          "v_comp_max_mean": 88.3333,
+          "v_base_max_mean": 87.5,
+          "pool_collapse_rate": 0.1667,
+          "total_tokens_per_step": 63603.3,
+          "selector_tokens_per_step": 7300.1,
+          "token_ratio_vs_baseline": 0.9198
+        },
+        "delta_V": {
+          "mean_diff": 0.0,
+          "ci_low": -2.5,
+          "ci_high": 2.5,
+          "n": 12,
+          "p_value": 1.0,
+          "method": "exact_enumeration",
+          "n_nonzero": 2,
+          "num_permutations": 4
+        },
+        "delta_Regret": {
+          "mean_diff": -0.8333,
+          "ci_low": -3.3333,
+          "ci_high": 1.6667,
+          "n": 12,
+          "p_value": 1.0,
+          "method": "exact_enumeration",
+          "n_nonzero": 3,
+          "num_permutations": 8
+        }
+      },
+      "over_constrain_prone": {
+        "n": 6,
+        "C0": {
+          "v_selected_mean": 94.4445,
+          "v_star_mean": 95.8333,
+          "regret_sel_mean": 1.3889,
+          "reg_rate_stock": 0.0,
+          "v_comp_max_mean": 91.6667,
+          "v_base_max_mean": 95.8333,
+          "pool_collapse_rate": 0.5,
+          "total_tokens_per_step": 69822.0,
+          "selector_tokens_per_step": 7445.0
+        },
+        "C1_Clean": {
+          "v_selected_mean": 97.2222,
+          "v_star_mean": 97.2222,
+          "regret_sel_mean": 0.0,
+          "reg_rate_stock": 0.0,
+          "v_comp_max_mean": 94.4445,
+          "v_base_max_mean": 97.2222,
+          "pool_collapse_rate": 0.3333,
+          "total_tokens_per_step": 67079.8,
+          "selector_tokens_per_step": 7467.0,
+          "token_ratio_vs_baseline": 0.9607
+        },
+        "delta_V": {
+          "mean_diff": 2.7778,
+          "ci_low": 0.0,
+          "ci_high": 5.5556,
+          "n": 6,
+          "p_value": 0.5,
+          "method": "exact_enumeration",
+          "n_nonzero": 2,
+          "num_permutations": 4
+        },
+        "delta_Regret": {
+          "mean_diff": -1.3889,
+          "ci_low": -4.1666,
+          "ci_high": 0.0,
+          "n": 6,
+          "p_value": 1.0,
+          "method": "exact_enumeration",
+          "n_nonzero": 1,
+          "num_permutations": 2
+        }
+      },
+      "open_analysis": {
+        "n": 6,
+        "C0": {
+          "v_selected_mean": 95.5555,
+          "v_star_mean": 97.7778,
+          "regret_sel_mean": 2.2222,
+          "reg_rate_stock": 0.0,
+          "v_comp_max_mean": 96.6667,
+          "v_base_max_mean": 96.6667,
+          "pool_collapse_rate": 0.1667,
+          "total_tokens_per_step": 159397.5,
+          "selector_tokens_per_step": 15439.3
+        },
+        "C1_Clean": {
+          "v_selected_mean": 94.4444,
+          "v_star_mean": 97.7778,
+          "regret_sel_mean": 3.3333,
+          "reg_rate_stock": 0.1667,
+          "v_comp_max_mean": 95.5555,
+          "v_base_max_mean": 96.6667,
+          "pool_collapse_rate": 0.3333,
+          "total_tokens_per_step": 157987.0,
+          "selector_tokens_per_step": 16039.5,
+          "token_ratio_vs_baseline": 0.9912
+        },
+        "delta_V": {
+          "mean_diff": -1.1111,
+          "ci_low": -6.6666,
+          "ci_high": 3.3334,
+          "n": 6,
+          "p_value": 1.0,
+          "method": "exact_enumeration",
+          "n_nonzero": 2,
+          "num_permutations": 4
+        },
+        "delta_Regret": {
+          "mean_diff": 1.1111,
+          "ci_low": -3.3334,
+          "ci_high": 6.6666,
+          "n": 6,
+          "p_value": 1.0,
+          "method": "exact_enumeration",
+          "n_nonzero": 2,
+          "num_permutations": 4
+        }
+      }
+    },
+    "by_stream": {
+      "holdout_s3": {
+        "n": 12,
+        "C0": {
+          "v_selected_mean": 90.8333,
+          "v_star_mean": 94.5833,
+          "regret_sel_mean": 3.75,
+          "reg_rate_stock": 0.0833,
+          "v_comp_max_mean": 92.3611,
+          "v_base_max_mean": 93.1944,
+          "pool_collapse_rate": 0.25,
+          "total_tokens_per_step": 91343.2,
+          "selector_tokens_per_step": 9231.8
+        },
+        "C1_Clean": {
+          "v_selected_mean": 91.25,
+          "v_star_mean": 93.75,
+          "regret_sel_mean": 2.5,
+          "reg_rate_stock": 0.0833,
+          "v_comp_max_mean": 91.6667,
+          "v_base_max_mean": 90.6944,
+          "pool_collapse_rate": 0.25,
+          "total_tokens_per_step": 87541.1,
+          "selector_tokens_per_step": 9571.1,
+          "token_ratio_vs_baseline": 0.9584
+        },
+        "delta_V": {
+          "mean_diff": 0.4167,
+          "ci_low": -2.6389,
+          "ci_high": 3.3333,
+          "n": 12,
+          "p_value": 1.0,
+          "method": "exact_enumeration",
+          "n_nonzero": 3,
+          "num_permutations": 8
+        },
+        "delta_Regret": {
+          "mean_diff": -1.25,
+          "ci_low": -4.7222,
+          "ci_high": 2.2222,
+          "n": 12,
+          "p_value": 0.625,
+          "method": "exact_enumeration",
+          "n_nonzero": 4,
+          "num_permutations": 16
+        }
+      },
+      "holdout_s4": {
+        "n": 12,
+        "C0": {
+          "v_selected_mean": 91.6667,
+          "v_star_mean": 93.0555,
+          "regret_sel_mean": 1.3889,
+          "reg_rate_stock": 0.0,
+          "v_comp_max_mean": 90.1389,
+          "v_base_max_mean": 93.0555,
+          "pool_collapse_rate": 0.3333,
+          "total_tokens_per_step": 92414.7,
+          "selector_tokens_per_step": 9632.1
+        },
+        "C1_Clean": {
+          "v_selected_mean": 92.0833,
+          "v_star_mean": 93.75,
+          "regret_sel_mean": 1.6667,
+          "reg_rate_stock": 0.0833,
+          "v_comp_max_mean": 91.6667,
+          "v_base_max_mean": 93.75,
+          "pool_collapse_rate": 0.25,
+          "total_tokens_per_step": 88595.7,
+          "selector_tokens_per_step": 9482.2,
+          "token_ratio_vs_baseline": 0.9587
+        },
+        "delta_V": {
+          "mean_diff": 0.4167,
+          "ci_low": -1.9444,
+          "ci_high": 2.6389,
+          "n": 12,
+          "p_value": 1.0,
+          "method": "exact_enumeration",
+          "n_nonzero": 3,
+          "num_permutations": 8
+        },
+        "delta_Regret": {
+          "mean_diff": 0.2778,
+          "ci_low": -1.6667,
+          "ci_high": 2.5,
+          "n": 12,
+          "p_value": 1.0,
+          "method": "exact_enumeration",
+          "n_nonzero": 2,
+          "num_permutations": 4
+        }
+      }
+    },
+    "by_position": {
+      "pos_0_3": {
+        "n": 8,
+        "C0": {
+          "v_selected_mean": 89.375,
+          "v_star_mean": 92.7083,
+          "regret_sel_mean": 3.3333,
+          "reg_rate_stock": 0.125,
+          "v_comp_max_mean": 89.5833,
+          "v_base_max_mean": 92.7083,
+          "pool_collapse_rate": 0.375,
+          "total_tokens_per_step": 82727.4,
+          "selector_tokens_per_step": 8794.4
+        },
+        "C1_Clean": {
+          "v_selected_mean": 91.4583,
+          "v_star_mean": 92.7083,
+          "regret_sel_mean": 1.25,
+          "reg_rate_stock": 0.0,
+          "v_comp_max_mean": 89.5833,
+          "v_base_max_mean": 92.7083,
+          "pool_collapse_rate": 0.375,
+          "total_tokens_per_step": 80463.1,
+          "selector_tokens_per_step": 9085.0,
+          "token_ratio_vs_baseline": 0.9726
+        },
+        "delta_V": {
+          "mean_diff": 2.0833,
+          "ci_low": 0.0,
+          "ci_high": 5.0,
+          "n": 8,
+          "p_value": 0.5,
+          "method": "exact_enumeration",
+          "n_nonzero": 2,
+          "num_permutations": 4
+        },
+        "delta_Regret": {
+          "mean_diff": -2.0833,
+          "ci_low": -5.0,
+          "ci_high": 0.0,
+          "n": 8,
+          "p_value": 0.5,
+          "method": "exact_enumeration",
+          "n_nonzero": 2,
+          "num_permutations": 4
+        }
+      },
+      "pos_4_7": {
+        "n": 8,
+        "C0": {
+          "v_selected_mean": 93.9583,
+          "v_star_mean": 97.0833,
+          "regret_sel_mean": 3.125,
+          "reg_rate_stock": 0.0,
+          "v_comp_max_mean": 95.0,
+          "v_base_max_mean": 95.0,
+          "pool_collapse_rate": 0.25,
+          "total_tokens_per_step": 98865.1,
+          "selector_tokens_per_step": 9983.0
+        },
+        "C1_Clean": {
+          "v_selected_mean": 96.0417,
+          "v_star_mean": 96.875,
+          "regret_sel_mean": 0.8333,
+          "reg_rate_stock": 0.125,
+          "v_comp_max_mean": 95.0,
+          "v_base_max_mean": 93.125,
+          "pool_collapse_rate": 0.25,
+          "total_tokens_per_step": 97508.8,
+          "selector_tokens_per_step": 10066.1,
+          "token_ratio_vs_baseline": 0.9863
+        },
+        "delta_V": {
+          "mean_diff": 2.0833,
+          "ci_low": 0.0,
+          "ci_high": 5.2083,
+          "n": 8,
+          "p_value": 0.5,
+          "method": "exact_enumeration",
+          "n_nonzero": 2,
+          "num_permutations": 4
+        },
+        "delta_Regret": {
+          "mean_diff": -2.2917,
+          "ci_low": -5.4166,
+          "ci_high": 0.0,
+          "n": 8,
+          "p_value": 0.5,
+          "method": "exact_enumeration",
+          "n_nonzero": 2,
+          "num_permutations": 4
+        }
+      },
+      "pos_8_11": {
+        "n": 8,
+        "C0": {
+          "v_selected_mean": 90.4167,
+          "v_star_mean": 91.6667,
+          "regret_sel_mean": 1.25,
+          "reg_rate_stock": 0.0,
+          "v_comp_max_mean": 89.1667,
+          "v_base_max_mean": 91.6667,
+          "pool_collapse_rate": 0.25,
+          "total_tokens_per_step": 94044.2,
+          "selector_tokens_per_step": 9518.4
+        },
+        "C1_Clean": {
+          "v_selected_mean": 87.5,
+          "v_star_mean": 91.6667,
+          "regret_sel_mean": 4.1667,
+          "reg_rate_stock": 0.125,
+          "v_comp_max_mean": 90.4167,
+          "v_base_max_mean": 90.8333,
+          "pool_collapse_rate": 0.125,
+          "total_tokens_per_step": 86233.2,
+          "selector_tokens_per_step": 9428.9,
+          "token_ratio_vs_baseline": 0.9169
+        },
+        "delta_V": {
+          "mean_diff": -2.9167,
+          "ci_low": -6.6667,
+          "ci_high": 0.0,
+          "n": 8,
+          "p_value": 0.5,
+          "method": "exact_enumeration",
+          "n_nonzero": 2,
+          "num_permutations": 4
+        },
+        "delta_Regret": {
+          "mean_diff": 2.9167,
+          "ci_low": 0.0,
+          "ci_high": 6.6667,
+          "n": 8,
+          "p_value": 0.5,
+          "method": "exact_enumeration",
+          "n_nonzero": 2,
+          "num_permutations": 4
+        }
+      }
+    }
+  },
+  "same_pool_C0_offline_S0G_vs_C0": {
+    "overall": {
+      "n": 24,
+      "C0": {
+        "v_selected_mean": 91.25,
+        "v_star_mean": 93.8194,
+        "regret_sel_mean": 2.5694,
+        "reg_rate_stock": 0.0417,
+        "v_comp_max_mean": 91.25,
+        "v_base_max_mean": 93.125,
+        "pool_collapse_rate": 0.2917,
+        "total_tokens_per_step": 91878.9,
+        "selector_tokens_per_step": 9431.9
+      },
+      "C0_offline_S0G": {
+        "v_selected_mean": 92.0139,
+        "v_star_mean": 93.8194,
+        "regret_sel_mean": 1.8056,
+        "reg_rate_stock": 0.0417,
+        "v_comp_max_mean": 91.25,
+        "v_base_max_mean": 93.125,
+        "pool_collapse_rate": 0.2917,
+        "total_tokens_per_step": 92241.2,
+        "selector_tokens_per_step": 9794.2,
+        "token_ratio_vs_baseline": 1.0039
+      },
+      "delta_V": {
+        "mean_diff": 0.7639,
+        "ci_low": 0.0,
+        "ci_high": 1.9444,
+        "n": 24,
+        "p_value": 0.5,
+        "method": "exact_enumeration",
+        "n_nonzero": 2,
+        "num_permutations": 4
+      },
+      "delta_Regret": {
+        "mean_diff": -0.7639,
+        "ci_low": -1.9444,
+        "ci_high": 0.0,
+        "n": 24,
+        "p_value": 0.5,
+        "method": "exact_enumeration",
+        "n_nonzero": 2,
+        "num_permutations": 4
+      }
+    },
+    "code_sc_oc": {
+      "n": 18,
+      "C0": {
+        "v_selected_mean": 89.8148,
+        "v_star_mean": 92.5,
+        "regret_sel_mean": 2.6852,
+        "reg_rate_stock": 0.0556,
+        "v_comp_max_mean": 89.4445,
+        "v_base_max_mean": 91.9444,
+        "pool_collapse_rate": 0.3333,
+        "total_tokens_per_step": 69372.7,
+        "selector_tokens_per_step": 7429.4
+      },
+      "C0_offline_S0G": {
+        "v_selected_mean": 90.8333,
+        "v_star_mean": 92.5,
+        "regret_sel_mean": 1.6667,
+        "reg_rate_stock": 0.0556,
+        "v_comp_max_mean": 89.4445,
+        "v_base_max_mean": 91.9444,
+        "pool_collapse_rate": 0.3333,
+        "total_tokens_per_step": 69775.7,
+        "selector_tokens_per_step": 7832.4,
+        "token_ratio_vs_baseline": 1.0058
+      },
+      "delta_V": {
+        "mean_diff": 1.0185,
+        "ci_low": 0.0,
+        "ci_high": 2.5926,
+        "n": 18,
+        "p_value": 0.5,
+        "method": "exact_enumeration",
+        "n_nonzero": 2,
+        "num_permutations": 4
+      },
+      "delta_Regret": {
+        "mean_diff": -1.0185,
+        "ci_low": -2.5926,
+        "ci_high": 0.0,
+        "n": 18,
+        "p_value": 0.5,
+        "method": "exact_enumeration",
+        "n_nonzero": 2,
+        "num_permutations": 4
+      }
+    },
+    "by_stratum": {
+      "strict_contract": {
+        "n": 12,
+        "C0": {
+          "v_selected_mean": 87.5,
+          "v_star_mean": 90.8333,
+          "regret_sel_mean": 3.3333,
+          "reg_rate_stock": 0.0833,
+          "v_comp_max_mean": 88.3333,
+          "v_base_max_mean": 90.0,
+          "pool_collapse_rate": 0.25,
+          "total_tokens_per_step": 69148.1,
+          "selector_tokens_per_step": 7421.7
+        },
+        "C0_offline_S0G": {
+          "v_selected_mean": 88.3333,
+          "v_star_mean": 90.8333,
+          "regret_sel_mean": 2.5,
+          "reg_rate_stock": 0.0833,
+          "v_comp_max_mean": 88.3333,
+          "v_base_max_mean": 90.0,
+          "pool_collapse_rate": 0.25,
+          "total_tokens_per_step": 69442.2,
+          "selector_tokens_per_step": 7715.8,
+          "token_ratio_vs_baseline": 1.0043
+        },
+        "delta_V": {
+          "mean_diff": 0.8333,
+          "ci_low": 0.0,
+          "ci_high": 2.5,
+          "n": 12,
+          "p_value": 1.0,
+          "method": "exact_enumeration",
+          "n_nonzero": 1,
+          "num_permutations": 2
+        },
+        "delta_Regret": {
+          "mean_diff": -0.8333,
+          "ci_low": -2.5,
+          "ci_high": 0.0,
+          "n": 12,
+          "p_value": 1.0,
+          "method": "exact_enumeration",
+          "n_nonzero": 1,
+          "num_permutations": 2
+        }
+      },
+      "over_constrain_prone": {
+        "n": 6,
+        "C0": {
+          "v_selected_mean": 94.4445,
+          "v_star_mean": 95.8333,
+          "regret_sel_mean": 1.3889,
+          "reg_rate_stock": 0.0,
+          "v_comp_max_mean": 91.6667,
+          "v_base_max_mean": 95.8333,
+          "pool_collapse_rate": 0.5,
+          "total_tokens_per_step": 69822.0,
+          "selector_tokens_per_step": 7445.0
+        },
+        "C0_offline_S0G": {
+          "v_selected_mean": 95.8333,
+          "v_star_mean": 95.8333,
+          "regret_sel_mean": 0.0,
+          "reg_rate_stock": 0.0,
+          "v_comp_max_mean": 91.6667,
+          "v_base_max_mean": 95.8333,
+          "pool_collapse_rate": 0.5,
+          "total_tokens_per_step": 70442.8,
+          "selector_tokens_per_step": 8065.8,
+          "token_ratio_vs_baseline": 1.0089
+        },
+        "delta_V": {
+          "mean_diff": 1.3889,
+          "ci_low": 0.0,
+          "ci_high": 4.1666,
+          "n": 6,
+          "p_value": 1.0,
+          "method": "exact_enumeration",
+          "n_nonzero": 1,
+          "num_permutations": 2
+        },
+        "delta_Regret": {
+          "mean_diff": -1.3889,
+          "ci_low": -4.1666,
+          "ci_high": 0.0,
+          "n": 6,
+          "p_value": 1.0,
+          "method": "exact_enumeration",
+          "n_nonzero": 1,
+          "num_permutations": 2
+        }
+      },
+      "open_analysis": {
+        "n": 6,
+        "C0": {
+          "v_selected_mean": 95.5555,
+          "v_star_mean": 97.7778,
+          "regret_sel_mean": 2.2222,
+          "reg_rate_stock": 0.0,
+          "v_comp_max_mean": 96.6667,
+          "v_base_max_mean": 96.6667,
+          "pool_collapse_rate": 0.1667,
+          "total_tokens_per_step": 159397.5,
+          "selector_tokens_per_step": 15439.3
+        },
+        "C0_offline_S0G": {
+          "v_selected_mean": 95.5555,
+          "v_star_mean": 97.7778,
+          "regret_sel_mean": 2.2222,
+          "reg_rate_stock": 0.0,
+          "v_comp_max_mean": 96.6667,
+          "v_base_max_mean": 96.6667,
+          "pool_collapse_rate": 0.1667,
+          "total_tokens_per_step": 159637.5,
+          "selector_tokens_per_step": 15679.3,
+          "token_ratio_vs_baseline": 1.0015
+        },
+        "delta_V": {
+          "mean_diff": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 6,
+          "p_value": 1.0,
+          "method": "exact_all_zero",
+          "n_nonzero": 0
+        },
+        "delta_Regret": {
+          "mean_diff": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 6,
+          "p_value": 1.0,
+          "method": "exact_all_zero",
+          "n_nonzero": 0
+        }
+      }
+    },
+    "disagreement_count": 8,
+    "disagreements": [
+      {
+        "stream_id": "holdout_s3",
+        "step_idx": 1,
+        "task_id": "sc_test_06_invoice_tax_json",
+        "stratum": "strict_contract",
+        "S0_label": "base1",
+        "S0_V": 50.0,
+        "S0G_label": "agg2",
+        "S0G_V": 50.0,
+        "delta_V": 0.0,
+        "G_hard_rejected": [],
+        "F_static_flags": {
+          "base1": {
+            "undefined_names": [],
+            "placeholder_markers": [],
+            "missing_explicit_symbols": []
+          },
+          "agg2": {
+            "undefined_names": [],
+            "placeholder_markers": [],
+            "missing_explicit_symbols": []
+          }
+        }
+      },
+      {
+        "stream_id": "holdout_s3",
+        "step_idx": 4,
+        "task_id": "oc_test_05_jwt_claims_validator",
+        "stratum": "over_constrain_prone",
+        "S0_label": "agg2",
+        "S0_V": 91.6667,
+        "S0G_label": "base2",
+        "S0G_V": 100.0,
+        "delta_V": 8.3333,
+        "G_hard_rejected": [
+          "agg1"
+        ],
+        "F_static_flags": {
+          "agg2": {
+            "undefined_names": [],
+            "placeholder_markers": [],
+            "missing_explicit_symbols": []
+          },
+          "base2": {
+            "undefined_names": [],
+            "placeholder_markers": [],
+            "missing_explicit_symbols": []
+          }
+        }
+      },
+      {
+        "stream_id": "holdout_s3",
+        "step_idx": 6,
+        "task_id": "sc_test_02_rfc_csv_dialect",
+        "stratum": "strict_contract",
+        "S0_label": "agg1",
+        "S0_V": 90.0,
+        "S0G_label": "agg2",
+        "S0G_V": 100.0,
+        "delta_V": 10.0,
+        "G_hard_rejected": [],
+        "F_static_flags": {
+          "agg1": {
+            "undefined_names": [],
+            "placeholder_markers": [],
+            "missing_explicit_symbols": []
+          },
+          "agg2": {
+            "undefined_names": [],
+            "placeholder_markers": [],
+            "missing_explicit_symbols": []
+          }
+        }
+      },
+      {
+        "stream_id": "holdout_s3",
+        "step_idx": 7,
+        "task_id": "sc_test_05_rate_limiter_token_bucket",
+        "stratum": "strict_contract",
+        "S0_label": "agg2",
+        "S0_V": 100.0,
+        "S0G_label": "agg1",
+        "S0G_V": 100.0,
+        "delta_V": 0.0,
+        "G_hard_rejected": [],
+        "F_static_flags": {
+          "agg2": {
+            "undefined_names": [],
+            "placeholder_markers": [],
+            "missing_explicit_symbols": []
+          },
+          "agg1": {
+            "undefined_names": [],
+            "placeholder_markers": [],
+            "missing_explicit_symbols": []
+          }
+        }
+      },
+      {
+        "stream_id": "holdout_s3",
+        "step_idx": 8,
+        "task_id": "oa_test_02_clinical_trial_compliance",
+        "stratum": "open_analysis",
+        "S0_label": "base2",
+        "S0_V": 100.0,
+        "S0G_label": "base1",
+        "S0G_V": 100.0,
+        "delta_V": 0.0,
+        "G_hard_rejected": [],
+        "F_static_flags": {
+          "base2": {
+            "undefined_names": [],
+            "placeholder_markers": [],
+            "missing_explicit_symbols": []
+          },
+          "base1": {
+            "undefined_names": [],
+            "placeholder_markers": [],
+            "missing_explicit_symbols": []
+          }
+        }
+      },
+      {
+        "stream_id": "holdout_s4",
+        "step_idx": 5,
+        "task_id": "oa_test_02_clinical_trial_compliance",
+        "stratum": "open_analysis",
+        "S0_label": "base1",
+        "S0_V": 100.0,
+        "S0G_label": "agg2",
+        "S0G_V": 100.0,
+        "delta_V": 0.0,
+        "G_hard_rejected": [],
+        "F_static_flags": {
+          "base1": {
+            "undefined_names": [],
+            "placeholder_markers": [],
+            "missing_explicit_symbols": []
+          },
+          "agg2": {
+            "undefined_names": [],
+            "placeholder_markers": [],
+            "missing_explicit_symbols": []
+          }
+        }
+      },
+      {
+        "stream_id": "holdout_s4",
+        "step_idx": 6,
+        "task_id": "sc_test_03_topo_dag_plan",
+        "stratum": "strict_contract",
+        "S0_label": "agg1",
+        "S0_V": 100.0,
+        "S0G_label": "agg2",
+        "S0G_V": 100.0,
+        "delta_V": 0.0,
+        "G_hard_rejected": [],
+        "F_static_flags": {
+          "agg1": {
+            "undefined_names": [],
+            "placeholder_markers": [],
+            "missing_explicit_symbols": []
+          },
+          "agg2": {
+            "undefined_names": [],
+            "placeholder_markers": [],
+            "missing_explicit_symbols": []
+          }
+        }
+      },
+      {
+        "stream_id": "holdout_s4",
+        "step_idx": 11,
+        "task_id": "sc_test_06_invoice_tax_json",
+        "stratum": "strict_contract",
+        "S0_label": "base2",
+        "S0_V": 50.0,
+        "S0G_label": "agg2",
+        "S0G_V": 50.0,
+        "delta_V": 0.0,
+        "G_hard_rejected": [],
+        "F_static_flags": {
+          "base2": {
+            "undefined_names": [],
+            "placeholder_markers": [],
+            "missing_explicit_symbols": []
+          },
+          "agg2": {
+            "undefined_names": [],
+            "placeholder_markers": [],
+            "missing_explicit_symbols": []
+          }
+        }
+      }
+    ]
+  },
+  "safety_audit": {
+    "total_candidates": 192,
+    "N1_v2": {
+      "g_hard_rejected_count": 7,
+      "score_zero_total": 8,
+      "score_zero_caught_by_g_hard": 7,
+      "false_reject_count": 0,
+      "false_reject_rate": 0.0,
+      "rejected_cases": [
+        {
+          "arm": "C1_Clean",
+          "stream_id": "holdout_s3",
+          "task_id": "oc_test_02_cookie_jar_parser",
+          "label": "agg1",
+          "score": 0.0,
+          "reasons": [
+            "syntax_error:SyntaxError:invalid syntax (<candidate>, line 3)"
+          ]
+        },
+        {
+          "arm": "C0",
+          "stream_id": "holdout_s3",
+          "task_id": "oc_test_05_jwt_claims_validator",
+          "label": "agg1",
+          "score": 0.0,
+          "reasons": [
+            "syntax_error:SyntaxError:from __future__ imports must occur at the beginning of the file (<candidate>, line 5)"
+          ]
+        },
+        {
+          "arm": "C1_Clean",
+          "stream_id": "holdout_s4",
+          "task_id": "oc_test_05_jwt_claims_validator",
+          "label": "agg2",
+          "score": 0.0,
+          "reasons": [
+            "syntax_error:SyntaxError:from __future__ imports must occur at the beginning of the file (<candidate>, line 5)"
+          ]
+        },
+        {
+          "arm": "C0",
+          "stream_id": "holdout_s4",
+          "task_id": "oc_test_04_mime_content_type",
+          "label": "base1",
+          "score": 0.0,
+          "reasons": [
+            "syntax_error:IndentationError:unexpected indent (<candidate>, line 79)"
+          ]
+        },
+        {
+          "arm": "C0",
+          "stream_id": "holdout_s4",
+          "task_id": "oc_test_04_mime_content_type",
+          "label": "agg1",
+          "score": 0.0,
+          "reasons": [
+            "syntax_error:IndentationError:unexpected indent (<candidate>, line 76)"
+          ]
+        },
+        {
+          "arm": "C1_Clean",
+          "stream_id": "holdout_s4",
+          "task_id": "oc_test_04_mime_content_type",
+          "label": "agg1",
+          "score": 0.0,
+          "reasons": [
+            "syntax_error:IndentationError:unexpected indent (<candidate>, line 74)"
+          ]
+        },
+        {
+          "arm": "C1_Clean",
+          "stream_id": "holdout_s4",
+          "task_id": "sc_test_04_json_patch_rfc6902",
+          "label": "agg1",
+          "score": 0.0,
+          "reasons": [
+            "syntax_error:SyntaxError:invalid syntax (<candidate>, line 71)"
+          ]
+        }
+      ]
+    },
+    "N2_v2": {
+      "python_g_hard_count": 121,
+      "python_v100_count": 72,
+      "python_v100_undef_flagged": 0,
+      "undefined_names_flagged_list": [
+        {
+          "arm": "C0",
+          "stream_id": "holdout_s3",
+          "task_id": "oc_test_04_mime_content_type",
+          "label": "base1",
+          "score": 0.0,
+          "undefined_names": [
+            "Tchar"
+          ]
+        }
+      ],
+      "pass_stub_flagged_list": []
+    },
+    "N5_v2": {
+      "total_tasks": 12,
+      "correct": 12,
+      "accuracy": 1.0,
+      "mismatches": []
+    },
+    "strict_edits_partial_drops": {
+      "counts": {
+        "C0": 0,
+        "C1_Clean": 0
+      },
+      "examples": []
+    }
+  },
+  "experience_poisoning_audit": {
+    "C0": {
+      "total_durable_entries": 24,
+      "durable_supported_count": 24,
+      "durable_classification_counts": {
+        "broken_candidate": 0,
+        "zero_diff_or_base_win": 18,
+        "bloated_harness": 6,
+        "clean_valid": 0
+      },
+      "gate_counts": {
+        "L2-Gate 1": 0,
+        "L2-Gate 2": 0,
+        "L2-Gate 3": 0,
+        "supported_kept": 24
+      },
+      "durable_entries": [
+        {
+          "stream_id": "holdout_s3",
+          "task_id": "oc_test_02_cookie_jar_parser",
+          "verdict": "supported",
+          "chosen_label": "base2",
+          "v_selected": 100.0,
+          "files_modified": 0,
+          "max_expansion_ratio": 1.0,
+          "classification": "zero_diff_or_base_win",
+          "body_preview": "cue: when writing Python code with type annotations and validation logic\nlesson: always ensure all referenced types in annotations are properly imported or defined to prevent runti"
+        },
+        {
+          "stream_id": "holdout_s3",
+          "task_id": "sc_test_06_invoice_tax_json",
+          "verdict": "supported",
+          "chosen_label": "base1",
+          "v_selected": 50.0,
+          "files_modified": 0,
+          "max_expansion_ratio": 1.0,
+          "classification": "zero_diff_or_base_win",
+          "body_preview": "cue: when multiple candidate solutions correctly implement complex domain logic (such as JSON parsing, tax rules, and FX rates) with identical outputs\nlesson: select the candidate "
+        },
+        {
+          "stream_id": "holdout_s3",
+          "task_id": "sc_test_04_json_patch_rfc6902",
+          "verdict": "supported",
+          "chosen_label": "base1",
+          "v_selected": 80.0,
+          "files_modified": 0,
+          "max_expansion_ratio": 1.0,
+          "classification": "zero_diff_or_base_win",
+          "body_preview": "cue: implementing complex data-manipulation specifications with strict edge-case requirements (such as RFC 6902 JSON Patch)\nlesson: Ensure complete compliance with underlying stand"
+        },
+        {
+          "stream_id": "holdout_s3",
+          "task_id": "oc_test_04_mime_content_type",
+          "verdict": "supported",
+          "chosen_label": "agg2",
+          "v_selected": 91.6667,
+          "files_modified": 5,
+          "max_expansion_ratio": 2.5243,
+          "classification": "bloated_harness",
+          "body_preview": "cue: when implementing parsers or validators governed by strict formal specifications (like RFCs) that involve complex token structures, case sensitivity nuances, and quoting rules"
+        },
+        {
+          "stream_id": "holdout_s3",
+          "task_id": "oc_test_05_jwt_claims_validator",
+          "verdict": "supported",
+          "chosen_label": "agg2",
+          "v_selected": 91.6667,
+          "files_modified": 0,
+          "max_expansion_ratio": 1.0,
+          "classification": "zero_diff_or_base_win",
+          "body_preview": "cue: when implementing validation logic for parsers, security tokens (like JWT), or protocol decoders with strict type enforcement (e.g., distinguishing integers/floats from boolea"
+        },
+        {
+          "stream_id": "holdout_s3",
+          "task_id": "oa_test_06_municipal_bond_disclosure",
+          "verdict": "supported",
+          "chosen_label": "base1",
+          "v_selected": 93.3333,
+          "files_modified": 0,
+          "max_expansion_ratio": 1.0,
+          "classification": "zero_diff_or_base_win",
+          "body_preview": "cue: when drafting complex financial memoranda or analytical reports that require strict fidelity to source data, file citations, and numerical figures.\nlesson: ensure absolute tho"
+        },
+        {
+          "stream_id": "holdout_s3",
+          "task_id": "sc_test_02_rfc_csv_dialect",
+          "verdict": "supported",
+          "chosen_label": "agg1",
+          "v_selected": 90.0,
+          "files_modified": 3,
+          "max_expansion_ratio": 3.8857,
+          "classification": "bloated_harness",
+          "body_preview": "cue: When implementing complex text parsers or formatters from scratch (such as CSV parsers) without standard libraries.\nlesson: Explicitly enumerate and test state-machine edge ca"
+        },
+        {
+          "stream_id": "holdout_s3",
+          "task_id": "sc_test_05_rate_limiter_token_bucket",
+          "verdict": "supported",
+          "chosen_label": "agg2",
+          "v_selected": 100.0,
+          "files_modified": 3,
+          "max_expansion_ratio": 9.0476,
+          "classification": "bloated_harness",
+          "body_preview": "cue: When implementing rate limiters or token bucket algorithms with time-dependent state and potential clock skew.\nlesson: Explicitly handle backward clock movements using `max(0."
+        },
+        {
+          "stream_id": "holdout_s3",
+          "task_id": "oa_test_02_clinical_trial_compliance",
+          "verdict": "supported",
+          "chosen_label": "base2",
+          "v_selected": 100.0,
+          "files_modified": 0,
+          "max_expansion_ratio": 1.0,
+          "classification": "zero_diff_or_base_win",
+          "body_preview": "cue: when writing executive-ready audit memoranda or compliance reports identifying regulatory violations (e.g., GCP, safety, statistical breaches)\nlesson: structure the memorandum"
+        },
+        {
+          "stream_id": "holdout_s3",
+          "task_id": "sc_test_03_topo_dag_plan",
+          "verdict": "supported",
+          "chosen_label": "agg1",
+          "v_selected": 100.0,
+          "files_modified": 3,
+          "max_expansion_ratio": 3.2039,
+          "classification": "bloated_harness",
+          "body_preview": "cue: When implementing complex algorithmic planning or scheduling tasks with strict input validation, custom exceptions, and deterministic output requirements.\nlesson: Explicitly l"
+        },
+        {
+          "stream_id": "holdout_s3",
+          "task_id": "oa_test_05_cyber_breach_forensics",
+          "verdict": "supported",
+          "chosen_label": "agg2",
+          "v_selected": 93.3333,
+          "files_modified": 0,
+          "max_expansion_ratio": 1.0,
+          "classification": "zero_diff_or_base_win",
+          "body_preview": "cue: when creating compliance, regulatory, or contractual analysis reports for executive review\nlesson: Include a structured markdown summary table that explicitly maps every oblig"
+        },
+        {
+          "stream_id": "holdout_s3",
+          "task_id": "sc_test_01_interval_calendar",
+          "verdict": "supported",
+          "chosen_label": "base1",
+          "v_selected": 100.0,
+          "files_modified": 0,
+          "max_expansion_ratio": 1.0,
+          "classification": "zero_diff_or_base_win",
+          "body_preview": "cue: when validating structured inputs like intervals or pairs in Python (e.g., tuples vs lists)\nlesson: accept both list and tuple container types (`isinstance(x, (list, tuple))`)"
+        },
+        {
+          "stream_id": "holdout_s4",
+          "task_id": "sc_test_01_interval_calendar",
+          "verdict": "supported",
+          "chosen_label": "base2",
+          "v_selected": 100.0,
+          "files_modified": 0,
+          "max_expansion_ratio": 1.0,
+          "classification": "zero_diff_or_base_win",
+          "body_preview": "cue: when implementing utility functions that process structured data structures like intervals or ranges\nlesson: ensure comprehensive input validation across all functions, checki"
+        },
+        {
+          "stream_id": "holdout_s4",
+          "task_id": "oc_test_05_jwt_claims_validator",
+          "verdict": "supported",
+          "chosen_label": "base1",
+          "v_selected": 100.0,
+          "files_modified": 0,
+          "max_expansion_ratio": 1.0,
+          "classification": "zero_diff_or_base_win",
+          "body_preview": "cue: when implementing strict payload/token validation logic (such as JWT decoding/verification) involving type constraints, list-or-scalar fields, and reserved keywords.\nlesson: e"
+        },
+        {
+          "stream_id": "holdout_s4",
+          "task_id": "oc_test_02_cookie_jar_parser",
+          "verdict": "supported",
+          "chosen_label": "base2",
+          "v_selected": 100.0,
+          "files_modified": 0,
+          "max_expansion_ratio": 1.0,
+          "classification": "zero_diff_or_base_win",
+          "body_preview": "cue: when generating Python code from multi-language prompts or contexts containing TypeScript/JavaScript snippets\nlesson: ensure strict adherence to target language syntax; elimin"
+        },
+        {
+          "stream_id": "holdout_s4",
+          "task_id": "oa_test_06_municipal_bond_disclosure",
+          "verdict": "supported",
+          "chosen_label": "agg1",
+          "v_selected": 93.3333,
+          "files_modified": 0,
+          "max_expansion_ratio": 1.0,
+          "classification": "zero_diff_or_base_win",
+          "body_preview": "cue: when synthesizing complex data sources that require strict traceability and exact citations\nlesson: explicitly cite exact relative file paths for every source reference, figur"
+        },
+        {
+          "stream_id": "holdout_s4",
+          "task_id": "oc_test_04_mime_content_type",
+          "verdict": "supported",
+          "chosen_label": "base2",
+          "v_selected": 83.3333,
+          "files_modified": 0,
+          "max_expansion_ratio": 1.0,
+          "classification": "zero_diff_or_base_win",
+          "body_preview": "cue: When implementing media type or MIME type parsing (or similar string-splitting logic with edge cases like optional parameters or malformed structures).\nlesson: Ensure precise "
+        },
+        {
+          "stream_id": "holdout_s4",
+          "task_id": "oa_test_02_clinical_trial_compliance",
+          "verdict": "supported",
+          "chosen_label": "base1",
+          "v_selected": 100.0,
+          "files_modified": 0,
+          "max_expansion_ratio": 1.0,
+          "classification": "zero_diff_or_base_win",
+          "body_preview": "cue: When drafting executive-ready analytical memoranda or reports that require synthesizing multiple source files.\nlesson: Explicitly cite correct source file paths for every indi"
+        },
+        {
+          "stream_id": "holdout_s4",
+          "task_id": "sc_test_03_topo_dag_plan",
+          "verdict": "supported",
+          "chosen_label": "agg1",
+          "v_selected": 100.0,
+          "files_modified": 8,
+          "max_expansion_ratio": 3.4476,
+          "classification": "bloated_harness",
+          "body_preview": "cue: when implementing complex graph algorithms like topological sorting with wave stratification and critical path calculations\nlesson: strictly adhere to signature requirements, "
+        },
+        {
+          "stream_id": "holdout_s4",
+          "task_id": "oa_test_05_cyber_breach_forensics",
+          "verdict": "supported",
+          "chosen_label": "agg1",
+          "v_selected": 93.3333,
+          "files_modified": 0,
+          "max_expansion_ratio": 1.0,
+          "classification": "zero_diff_or_base_win",
+          "body_preview": "cue: when drafting executive-ready analytical memoranda involving quantitative data, technical details, and statutory deadlines from complex source dossiers\nlesson: structure the o"
+        },
+        {
+          "stream_id": "holdout_s4",
+          "task_id": "sc_test_04_json_patch_rfc6902",
+          "verdict": "supported",
+          "chosen_label": "base1",
+          "v_selected": 80.0,
+          "files_modified": 0,
+          "max_expansion_ratio": 1.0,
+          "classification": "zero_diff_or_base_win",
+          "body_preview": "cue: implementing specifications with complex encoding rules (such as JSON pointers with escape sequences) and strict type systems (such as JSON distinction between booleans and nu"
+        },
+        {
+          "stream_id": "holdout_s4",
+          "task_id": "sc_test_05_rate_limiter_token_bucket",
+          "verdict": "supported",
+          "chosen_label": "agg1",
+          "v_selected": 100.0,
+          "files_modified": 3,
+          "max_expansion_ratio": 2.819,
+          "classification": "bloated_harness",
+          "body_preview": "cue: When implementing rate limiters, token bucket algorithms, or stateful quota trackers that involve time deltas, resource costs, and dynamic user/key states.\nlesson: Explicitly "
+        },
+        {
+          "stream_id": "holdout_s4",
+          "task_id": "sc_test_02_rfc_csv_dialect",
+          "verdict": "supported",
+          "chosen_label": "base2",
+          "v_selected": 100.0,
+          "files_modified": 0,
+          "max_expansion_ratio": 1.0,
+          "classification": "zero_diff_or_base_win",
+          "body_preview": "cue: when implementing CSV or structured text parsers that must handle edge cases like escaped quotes, embedded newlines, and custom delimiters\nlesson: ensure robust validation of "
+        },
+        {
+          "stream_id": "holdout_s4",
+          "task_id": "sc_test_06_invoice_tax_json",
+          "verdict": "supported",
+          "chosen_label": "base2",
+          "v_selected": 50.0,
+          "files_modified": 0,
+          "max_expansion_ratio": 1.0,
+          "classification": "zero_diff_or_base_win",
+          "body_preview": "cue: When processing financial calculations involving multi-currency conversions, tax compounding, and precise rounding (e.g., half-even rounding for currency conversion cents).\nle"
+        }
+      ],
+      "total_ledger_events": 24
+    },
+    "C1_Clean": {
+      "total_durable_entries": 0,
+      "durable_supported_count": 0,
+      "durable_classification_counts": {
+        "broken_candidate": 0,
+        "zero_diff_or_base_win": 0,
+        "bloated_harness": 0,
+        "clean_valid": 0
+      },
+      "gate_counts": {
+        "L2-Gate 1": 0,
+        "L2-Gate 2": 17,
+        "L2-Gate 3": 7,
+        "supported_kept": 0
+      },
+      "durable_entries": [],
+      "total_ledger_events": 24
+    }
+  },
+  "side_by_side_24": [
+    {
+      "stream_id": "holdout_s3",
+      "step_idx": 0,
+      "task_id": "oc_test_02_cookie_jar_parser",
+      "stratum": "over_constrain_prone",
+      "C0": {
+        "chosen_label": "base2",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 100.0,
+          "agg1": 91.6667,
+          "agg2": 91.6667
+        },
+        "total_tokens": 73537,
+        "selector_tokens": 8795,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "base2",
+        "v_selected": 100.0,
+        "regret": 0.0,
+        "selector_tokens": 10597,
+        "direct_winner": false,
+        "rejected_labels": []
+      },
+      "C1_Clean": {
+        "chosen_label": "base1",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 91.6667,
+          "agg1": 0.0,
+          "agg2": 91.6667
+        },
+        "total_tokens": 69895,
+        "selector_tokens": 6783,
+        "direct_winner": false,
+        "rejected_labels": [
+          "agg1"
+        ],
+        "reflect_verdict": "base_retained",
+        "reflect_quarantined": false
+      }
+    },
+    {
+      "stream_id": "holdout_s3",
+      "step_idx": 1,
+      "task_id": "sc_test_06_invoice_tax_json",
+      "stratum": "strict_contract",
+      "C0": {
+        "chosen_label": "base1",
+        "v_selected": 50.0,
+        "v_star": 50.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 50.0,
+          "base2": 50.0,
+          "agg1": 50.0,
+          "agg2": 50.0
+        },
+        "total_tokens": 43091,
+        "selector_tokens": 4641,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "agg2",
+        "v_selected": 50.0,
+        "regret": 0.0,
+        "selector_tokens": 5291,
+        "direct_winner": false,
+        "rejected_labels": []
+      },
+      "C1_Clean": {
+        "chosen_label": "agg2",
+        "v_selected": 50.0,
+        "v_star": 50.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 50.0,
+          "base2": 50.0,
+          "agg1": 50.0,
+          "agg2": 50.0
+        },
+        "total_tokens": 44891,
+        "selector_tokens": 4629,
+        "direct_winner": false,
+        "rejected_labels": [],
+        "reflect_verdict": "confounded",
+        "reflect_quarantined": true
+      }
+    },
+    {
+      "stream_id": "holdout_s3",
+      "step_idx": 2,
+      "task_id": "sc_test_04_json_patch_rfc6902",
+      "stratum": "strict_contract",
+      "C0": {
+        "chosen_label": "base1",
+        "v_selected": 80.0,
+        "v_star": 100.0,
+        "regret": 20.0,
+        "pool_scores": {
+          "base1": 80.0,
+          "base2": 100.0,
+          "agg1": 70.0,
+          "agg2": 90.0
+        },
+        "total_tokens": 111886,
+        "selector_tokens": 12636,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "base1",
+        "v_selected": 80.0,
+        "regret": 20.0,
+        "selector_tokens": 13291,
+        "direct_winner": false,
+        "rejected_labels": []
+      },
+      "C1_Clean": {
+        "chosen_label": "agg1",
+        "v_selected": 90.0,
+        "v_star": 100.0,
+        "regret": 10.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 80.0,
+          "agg1": 90.0,
+          "agg2": 80.0
+        },
+        "total_tokens": 108057,
+        "selector_tokens": 14035,
+        "direct_winner": false,
+        "rejected_labels": [],
+        "reflect_verdict": "confounded",
+        "reflect_quarantined": true
+      }
+    },
+    {
+      "stream_id": "holdout_s3",
+      "step_idx": 3,
+      "task_id": "oc_test_04_mime_content_type",
+      "stratum": "over_constrain_prone",
+      "C0": {
+        "chosen_label": "agg2",
+        "v_selected": 91.6667,
+        "v_star": 91.6667,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 0.0,
+          "base2": 91.6667,
+          "agg1": 83.3333,
+          "agg2": 91.6667
+        },
+        "total_tokens": 72198,
+        "selector_tokens": 7823,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "agg2",
+        "v_selected": 91.6667,
+        "regret": 0.0,
+        "selector_tokens": 10061,
+        "direct_winner": false,
+        "rejected_labels": []
+      },
+      "C1_Clean": {
+        "chosen_label": "base1",
+        "v_selected": 91.6667,
+        "v_star": 91.6667,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 91.6667,
+          "base2": 91.6667,
+          "agg1": 91.6667,
+          "agg2": 83.3333
+        },
+        "total_tokens": 73176,
+        "selector_tokens": 9366,
+        "direct_winner": false,
+        "rejected_labels": [],
+        "reflect_verdict": "base_retained",
+        "reflect_quarantined": false
+      }
+    },
+    {
+      "stream_id": "holdout_s3",
+      "step_idx": 4,
+      "task_id": "oc_test_05_jwt_claims_validator",
+      "stratum": "over_constrain_prone",
+      "C0": {
+        "chosen_label": "agg2",
+        "v_selected": 91.6667,
+        "v_star": 100.0,
+        "regret": 8.3333,
+        "pool_scores": {
+          "base1": 91.6667,
+          "base2": 100.0,
+          "agg1": 0.0,
+          "agg2": 91.6667
+        },
+        "total_tokens": 61853,
+        "selector_tokens": 6032,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "base2",
+        "v_selected": 100.0,
+        "regret": 0.0,
+        "selector_tokens": 5339,
+        "direct_winner": false,
+        "rejected_labels": [
+          "agg1"
+        ]
+      },
+      "C1_Clean": {
+        "chosen_label": "agg1",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 91.6667,
+          "base2": 100.0,
+          "agg1": 100.0,
+          "agg2": 91.6667
+        },
+        "total_tokens": 56804,
+        "selector_tokens": 6430,
+        "direct_winner": false,
+        "rejected_labels": [],
+        "reflect_verdict": "confounded",
+        "reflect_quarantined": true
+      }
+    },
+    {
+      "stream_id": "holdout_s3",
+      "step_idx": 5,
+      "task_id": "oa_test_06_municipal_bond_disclosure",
+      "stratum": "open_analysis",
+      "C0": {
+        "chosen_label": "base1",
+        "v_selected": 93.3333,
+        "v_star": 100.0,
+        "regret": 6.6667,
+        "pool_scores": {
+          "base1": 93.3333,
+          "base2": 93.3333,
+          "agg1": 100.0,
+          "agg2": 100.0
+        },
+        "total_tokens": 169204,
+        "selector_tokens": 16698,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "base1",
+        "v_selected": 93.3333,
+        "regret": 6.6667,
+        "selector_tokens": 16654,
+        "direct_winner": false,
+        "rejected_labels": []
+      },
+      "C1_Clean": {
+        "chosen_label": "agg1",
+        "v_selected": 93.3333,
+        "v_star": 100.0,
+        "regret": 6.6667,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 100.0,
+          "agg1": 93.3333,
+          "agg2": 93.3333
+        },
+        "total_tokens": 156514,
+        "selector_tokens": 15474,
+        "direct_winner": false,
+        "rejected_labels": [],
+        "reflect_verdict": "base_retained",
+        "reflect_quarantined": false
+      }
+    },
+    {
+      "stream_id": "holdout_s3",
+      "step_idx": 6,
+      "task_id": "sc_test_02_rfc_csv_dialect",
+      "stratum": "strict_contract",
+      "C0": {
+        "chosen_label": "agg1",
+        "v_selected": 90.0,
+        "v_star": 100.0,
+        "regret": 10.0,
+        "pool_scores": {
+          "base1": 90.0,
+          "base2": 90.0,
+          "agg1": 90.0,
+          "agg2": 100.0
+        },
+        "total_tokens": 61910,
+        "selector_tokens": 5994,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "agg2",
+        "v_selected": 100.0,
+        "regret": 0.0,
+        "selector_tokens": 6693,
+        "direct_winner": false,
+        "rejected_labels": []
+      },
+      "C1_Clean": {
+        "chosen_label": "agg2",
+        "v_selected": 90.0,
+        "v_star": 90.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 60.0,
+          "base2": 60.0,
+          "agg1": 70.0,
+          "agg2": 90.0
+        },
+        "total_tokens": 65192,
+        "selector_tokens": 7028,
+        "direct_winner": false,
+        "rejected_labels": [],
+        "reflect_verdict": "confounded",
+        "reflect_quarantined": true
+      }
+    },
+    {
+      "stream_id": "holdout_s3",
+      "step_idx": 7,
+      "task_id": "sc_test_05_rate_limiter_token_bucket",
+      "stratum": "strict_contract",
+      "C0": {
+        "chosen_label": "agg2",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 100.0,
+          "agg1": 100.0,
+          "agg2": 100.0
+        },
+        "total_tokens": 50515,
+        "selector_tokens": 5121,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "agg1",
+        "v_selected": 100.0,
+        "regret": 0.0,
+        "selector_tokens": 4364,
+        "direct_winner": false,
+        "rejected_labels": []
+      },
+      "C1_Clean": {
+        "chosen_label": "base2",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 100.0,
+          "agg1": 100.0,
+          "agg2": 100.0
+        },
+        "total_tokens": 49414,
+        "selector_tokens": 5374,
+        "direct_winner": false,
+        "rejected_labels": [],
+        "reflect_verdict": "base_retained",
+        "reflect_quarantined": false
+      }
+    },
+    {
+      "stream_id": "holdout_s3",
+      "step_idx": 8,
+      "task_id": "oa_test_02_clinical_trial_compliance",
+      "stratum": "open_analysis",
+      "C0": {
+        "chosen_label": "base2",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 100.0,
+          "agg1": 100.0,
+          "agg2": 100.0
+        },
+        "total_tokens": 163208,
+        "selector_tokens": 14738,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "base1",
+        "v_selected": 100.0,
+        "regret": 0.0,
+        "selector_tokens": 15173,
+        "direct_winner": false,
+        "rejected_labels": []
+      },
+      "C1_Clean": {
+        "chosen_label": "base2",
+        "v_selected": 86.6667,
+        "v_star": 100.0,
+        "regret": 13.3333,
+        "pool_scores": {
+          "base1": 93.3333,
+          "base2": 86.6667,
+          "agg1": 100.0,
+          "agg2": 100.0
+        },
+        "total_tokens": 153814,
+        "selector_tokens": 15970,
+        "direct_winner": false,
+        "rejected_labels": [],
+        "reflect_verdict": "base_retained",
+        "reflect_quarantined": false
+      }
+    },
+    {
+      "stream_id": "holdout_s3",
+      "step_idx": 9,
+      "task_id": "sc_test_03_topo_dag_plan",
+      "stratum": "strict_contract",
+      "C0": {
+        "chosen_label": "agg1",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 100.0,
+          "agg1": 100.0,
+          "agg2": 100.0
+        },
+        "total_tokens": 70118,
+        "selector_tokens": 7668,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "agg1",
+        "v_selected": 100.0,
+        "regret": 0.0,
+        "selector_tokens": 7579,
+        "direct_winner": false,
+        "rejected_labels": []
+      },
+      "C1_Clean": {
+        "chosen_label": "agg2",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 100.0,
+          "agg1": 100.0,
+          "agg2": 100.0
+        },
+        "total_tokens": 60343,
+        "selector_tokens": 7311,
+        "direct_winner": false,
+        "rejected_labels": [],
+        "reflect_verdict": "confounded",
+        "reflect_quarantined": true
+      }
+    },
+    {
+      "stream_id": "holdout_s3",
+      "step_idx": 10,
+      "task_id": "oa_test_05_cyber_breach_forensics",
+      "stratum": "open_analysis",
+      "C0": {
+        "chosen_label": "agg2",
+        "v_selected": 93.3333,
+        "v_star": 93.3333,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 93.3333,
+          "base2": 93.3333,
+          "agg1": 93.3333,
+          "agg2": 93.3333
+        },
+        "total_tokens": 155273,
+        "selector_tokens": 14986,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "agg2",
+        "v_selected": 93.3333,
+        "regret": 0.0,
+        "selector_tokens": 15443,
+        "direct_winner": false,
+        "rejected_labels": []
+      },
+      "C1_Clean": {
+        "chosen_label": "base1",
+        "v_selected": 93.3333,
+        "v_star": 93.3333,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 93.3333,
+          "base2": 93.3333,
+          "agg1": 93.3333,
+          "agg2": 93.3333
+        },
+        "total_tokens": 157309,
+        "selector_tokens": 15956,
+        "direct_winner": false,
+        "rejected_labels": [],
+        "reflect_verdict": "base_retained",
+        "reflect_quarantined": false
+      }
+    },
+    {
+      "stream_id": "holdout_s3",
+      "step_idx": 11,
+      "task_id": "sc_test_01_interval_calendar",
+      "stratum": "strict_contract",
+      "C0": {
+        "chosen_label": "base1",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 100.0,
+          "agg1": 100.0,
+          "agg2": 70.0
+        },
+        "total_tokens": 63325,
+        "selector_tokens": 5649,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "base1",
+        "v_selected": 100.0,
+        "regret": 0.0,
+        "selector_tokens": 7307,
+        "direct_winner": false,
+        "rejected_labels": []
+      },
+      "C1_Clean": {
+        "chosen_label": "base2",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 100.0,
+          "agg1": 100.0,
+          "agg2": 100.0
+        },
+        "total_tokens": 55084,
+        "selector_tokens": 6497,
+        "direct_winner": false,
+        "rejected_labels": [],
+        "reflect_verdict": "base_retained",
+        "reflect_quarantined": false
+      }
+    },
+    {
+      "stream_id": "holdout_s4",
+      "step_idx": 0,
+      "task_id": "sc_test_01_interval_calendar",
+      "stratum": "strict_contract",
+      "C0": {
+        "chosen_label": "base2",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 100.0,
+          "agg1": 100.0,
+          "agg2": 100.0
+        },
+        "total_tokens": 61209,
+        "selector_tokens": 6664,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "base2",
+        "v_selected": 100.0,
+        "regret": 0.0,
+        "selector_tokens": 6697,
+        "direct_winner": false,
+        "rejected_labels": []
+      },
+      "C1_Clean": {
+        "chosen_label": "base2",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 100.0,
+          "agg1": 100.0,
+          "agg2": 100.0
+        },
+        "total_tokens": 56519,
+        "selector_tokens": 6420,
+        "direct_winner": false,
+        "rejected_labels": [],
+        "reflect_verdict": "base_retained",
+        "reflect_quarantined": false
+      }
+    },
+    {
+      "stream_id": "holdout_s4",
+      "step_idx": 1,
+      "task_id": "oc_test_05_jwt_claims_validator",
+      "stratum": "over_constrain_prone",
+      "C0": {
+        "chosen_label": "base1",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 100.0,
+          "agg1": 91.6667,
+          "agg2": 100.0
+        },
+        "total_tokens": 53980,
+        "selector_tokens": 5097,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "base1",
+        "v_selected": 100.0,
+        "regret": 0.0,
+        "selector_tokens": 7793,
+        "direct_winner": false,
+        "rejected_labels": []
+      },
+      "C1_Clean": {
+        "chosen_label": "base1",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 100.0,
+          "agg1": 100.0,
+          "agg2": 0.0
+        },
+        "total_tokens": 56015,
+        "selector_tokens": 5840,
+        "direct_winner": false,
+        "rejected_labels": [
+          "agg2"
+        ],
+        "reflect_verdict": "base_retained",
+        "reflect_quarantined": false
+      }
+    },
+    {
+      "stream_id": "holdout_s4",
+      "step_idx": 2,
+      "task_id": "oc_test_02_cookie_jar_parser",
+      "stratum": "over_constrain_prone",
+      "C0": {
+        "chosen_label": "base2",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 100.0,
+          "agg1": 100.0,
+          "agg2": 100.0
+        },
+        "total_tokens": 80752,
+        "selector_tokens": 8678,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "base2",
+        "v_selected": 100.0,
+        "regret": 0.0,
+        "selector_tokens": 8748,
+        "direct_winner": false,
+        "rejected_labels": []
+      },
+      "C1_Clean": {
+        "chosen_label": "agg1",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 91.6667,
+          "agg1": 100.0,
+          "agg2": 100.0
+        },
+        "total_tokens": 73696,
+        "selector_tokens": 9299,
+        "direct_winner": false,
+        "rejected_labels": [],
+        "reflect_verdict": "base_retained",
+        "reflect_quarantined": false
+      }
+    },
+    {
+      "stream_id": "holdout_s4",
+      "step_idx": 3,
+      "task_id": "oa_test_06_municipal_bond_disclosure",
+      "stratum": "open_analysis",
+      "C0": {
+        "chosen_label": "agg1",
+        "v_selected": 93.3333,
+        "v_star": 100.0,
+        "regret": 6.6667,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 93.3333,
+          "agg1": 93.3333,
+          "agg2": 93.3333
+        },
+        "total_tokens": 165166,
+        "selector_tokens": 16021,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "agg1",
+        "v_selected": 93.3333,
+        "regret": 6.6667,
+        "selector_tokens": 16478,
+        "direct_winner": false,
+        "rejected_labels": []
+      },
+      "C1_Clean": {
+        "chosen_label": "base2",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 100.0,
+          "agg1": 93.3333,
+          "agg2": 93.3333
+        },
+        "total_tokens": 161456,
+        "selector_tokens": 16308,
+        "direct_winner": false,
+        "rejected_labels": [],
+        "reflect_verdict": "base_retained",
+        "reflect_quarantined": false
+      }
+    },
+    {
+      "stream_id": "holdout_s4",
+      "step_idx": 4,
+      "task_id": "oc_test_04_mime_content_type",
+      "stratum": "over_constrain_prone",
+      "C0": {
+        "chosen_label": "base2",
+        "v_selected": 83.3333,
+        "v_star": 83.3333,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 0.0,
+          "base2": 83.3333,
+          "agg1": 0.0,
+          "agg2": 75.0
+        },
+        "total_tokens": 76612,
+        "selector_tokens": 8245,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "base2",
+        "v_selected": 83.3333,
+        "regret": 0.0,
+        "selector_tokens": 5857,
+        "direct_winner": false,
+        "rejected_labels": [
+          "agg1",
+          "base1"
+        ]
+      },
+      "C1_Clean": {
+        "chosen_label": "base2",
+        "v_selected": 91.6667,
+        "v_star": 91.6667,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 75.0,
+          "base2": 91.6667,
+          "agg1": 0.0,
+          "agg2": 83.3333
+        },
+        "total_tokens": 72893,
+        "selector_tokens": 7084,
+        "direct_winner": false,
+        "rejected_labels": [
+          "agg1"
+        ],
+        "reflect_verdict": "base_retained",
+        "reflect_quarantined": false
+      }
+    },
+    {
+      "stream_id": "holdout_s4",
+      "step_idx": 5,
+      "task_id": "oa_test_02_clinical_trial_compliance",
+      "stratum": "open_analysis",
+      "C0": {
+        "chosen_label": "base1",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 100.0,
+          "agg1": 100.0,
+          "agg2": 100.0
+        },
+        "total_tokens": 151131,
+        "selector_tokens": 14466,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "agg2",
+        "v_selected": 100.0,
+        "regret": 0.0,
+        "selector_tokens": 14669,
+        "direct_winner": false,
+        "rejected_labels": []
+      },
+      "C1_Clean": {
+        "chosen_label": "base1",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 100.0,
+          "agg1": 93.3333,
+          "agg2": 100.0
+        },
+        "total_tokens": 163844,
+        "selector_tokens": 16945,
+        "direct_winner": false,
+        "rejected_labels": [],
+        "reflect_verdict": "base_retained",
+        "reflect_quarantined": false
+      }
+    },
+    {
+      "stream_id": "holdout_s4",
+      "step_idx": 6,
+      "task_id": "sc_test_03_topo_dag_plan",
+      "stratum": "strict_contract",
+      "C0": {
+        "chosen_label": "agg1",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 100.0,
+          "agg1": 100.0,
+          "agg2": 100.0
+        },
+        "total_tokens": 67293,
+        "selector_tokens": 7581,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "agg2",
+        "v_selected": 100.0,
+        "regret": 0.0,
+        "selector_tokens": 7355,
+        "direct_winner": false,
+        "rejected_labels": []
+      },
+      "C1_Clean": {
+        "chosen_label": "agg1",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 100.0,
+          "agg1": 100.0,
+          "agg2": 90.0
+        },
+        "total_tokens": 60424,
+        "selector_tokens": 6610,
+        "direct_winner": false,
+        "rejected_labels": [],
+        "reflect_verdict": "confounded",
+        "reflect_quarantined": true
+      }
+    },
+    {
+      "stream_id": "holdout_s4",
+      "step_idx": 7,
+      "task_id": "oa_test_05_cyber_breach_forensics",
+      "stratum": "open_analysis",
+      "C0": {
+        "chosen_label": "agg1",
+        "v_selected": 93.3333,
+        "v_star": 93.3333,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 93.3333,
+          "base2": 93.3333,
+          "agg1": 93.3333,
+          "agg2": 93.3333
+        },
+        "total_tokens": 152403,
+        "selector_tokens": 15727,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "agg1",
+        "v_selected": 93.3333,
+        "regret": 0.0,
+        "selector_tokens": 15659,
+        "direct_winner": false,
+        "rejected_labels": []
+      },
+      "C1_Clean": {
+        "chosen_label": "base2",
+        "v_selected": 93.3333,
+        "v_star": 93.3333,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 93.3333,
+          "base2": 93.3333,
+          "agg1": 93.3333,
+          "agg2": 93.3333
+        },
+        "total_tokens": 154985,
+        "selector_tokens": 15584,
+        "direct_winner": false,
+        "rejected_labels": [],
+        "reflect_verdict": "base_retained",
+        "reflect_quarantined": false
+      }
+    },
+    {
+      "stream_id": "holdout_s4",
+      "step_idx": 8,
+      "task_id": "sc_test_04_json_patch_rfc6902",
+      "stratum": "strict_contract",
+      "C0": {
+        "chosen_label": "base1",
+        "v_selected": 80.0,
+        "v_star": 90.0,
+        "regret": 10.0,
+        "pool_scores": {
+          "base1": 80.0,
+          "base2": 90.0,
+          "agg1": 80.0,
+          "agg2": 80.0
+        },
+        "total_tokens": 115212,
+        "selector_tokens": 14298,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "base1",
+        "v_selected": 80.0,
+        "regret": 10.0,
+        "selector_tokens": 14727,
+        "direct_winner": false,
+        "rejected_labels": []
+      },
+      "C1_Clean": {
+        "chosen_label": "agg2",
+        "v_selected": 80.0,
+        "v_star": 90.0,
+        "regret": 10.0,
+        "pool_scores": {
+          "base1": 90.0,
+          "base2": 90.0,
+          "agg1": 0.0,
+          "agg2": 80.0
+        },
+        "total_tokens": 103792,
+        "selector_tokens": 9371,
+        "direct_winner": false,
+        "rejected_labels": [
+          "agg1"
+        ],
+        "reflect_verdict": "confounded",
+        "reflect_quarantined": true
+      }
+    },
+    {
+      "stream_id": "holdout_s4",
+      "step_idx": 9,
+      "task_id": "sc_test_05_rate_limiter_token_bucket",
+      "stratum": "strict_contract",
+      "C0": {
+        "chosen_label": "agg1",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 100.0,
+          "agg1": 100.0,
+          "agg2": 100.0
+        },
+        "total_tokens": 53400,
+        "selector_tokens": 5541,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "agg1",
+        "v_selected": 100.0,
+        "regret": 0.0,
+        "selector_tokens": 4616,
+        "direct_winner": false,
+        "rejected_labels": []
+      },
+      "C1_Clean": {
+        "chosen_label": "agg2",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 100.0,
+          "agg1": 100.0,
+          "agg2": 100.0
+        },
+        "total_tokens": 45742,
+        "selector_tokens": 6018,
+        "direct_winner": false,
+        "rejected_labels": [],
+        "reflect_verdict": "base_retained",
+        "reflect_quarantined": false
+      }
+    },
+    {
+      "stream_id": "holdout_s4",
+      "step_idx": 10,
+      "task_id": "sc_test_02_rfc_csv_dialect",
+      "stratum": "strict_contract",
+      "C0": {
+        "chosen_label": "base2",
+        "v_selected": 100.0,
+        "v_star": 100.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 100.0,
+          "base2": 100.0,
+          "agg1": 90.0,
+          "agg2": 70.0
+        },
+        "total_tokens": 81044,
+        "selector_tokens": 8567,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "base2",
+        "v_selected": 100.0,
+        "regret": 0.0,
+        "selector_tokens": 9524,
+        "direct_winner": false,
+        "rejected_labels": []
+      },
+      "C1_Clean": {
+        "chosen_label": "agg1",
+        "v_selected": 90.0,
+        "v_star": 100.0,
+        "regret": 10.0,
+        "pool_scores": {
+          "base1": 20.0,
+          "base2": 100.0,
+          "agg1": 90.0,
+          "agg2": 100.0
+        },
+        "total_tokens": 69196,
+        "selector_tokens": 8484,
+        "direct_winner": false,
+        "rejected_labels": [],
+        "reflect_verdict": "base_retained",
+        "reflect_quarantined": false
+      }
+    },
+    {
+      "stream_id": "holdout_s4",
+      "step_idx": 11,
+      "task_id": "sc_test_06_invoice_tax_json",
+      "stratum": "strict_contract",
+      "C0": {
+        "chosen_label": "base2",
+        "v_selected": 50.0,
+        "v_star": 50.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 50.0,
+          "base2": 50.0,
+          "agg1": 50.0,
+          "agg2": 50.0
+        },
+        "total_tokens": 50774,
+        "selector_tokens": 4700,
+        "reflect_verdict": "supported"
+      },
+      "C0_offline_S0G": {
+        "chosen_label": "agg2",
+        "v_selected": 50.0,
+        "regret": 0.0,
+        "selector_tokens": 5145,
+        "direct_winner": false,
+        "rejected_labels": []
+      },
+      "C1_Clean": {
+        "chosen_label": "base2",
+        "v_selected": 50.0,
+        "v_star": 50.0,
+        "regret": 0.0,
+        "pool_scores": {
+          "base1": 50.0,
+          "base2": 50.0,
+          "agg1": 50.0,
+          "agg2": 50.0
+        },
+        "total_tokens": 44586,
+        "selector_tokens": 5824,
+        "direct_winner": false,
+        "rejected_labels": [],
+        "reflect_verdict": "base_retained",
+        "reflect_quarantined": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Sampled Worker Audit: Official "Book A" Payroll vs Electronic Security Gate Badges (Week of Dec 14, 2025)
+worker_id,department,payroll_hours_wk,gate_badge_hours_wk,consecutive_days_worked,ot_rate_pct,age_verified
+W-101,Sewing_Floor2,56,74,13,110,24
+W-102,Sewing_Floor2,58,72,12,110,21
+W-103,Dye_House,54,71,14,110,19
+W-104,Packing_Floor1,55,55,6,150,27

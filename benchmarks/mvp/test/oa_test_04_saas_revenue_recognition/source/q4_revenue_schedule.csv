@@ -1,0 +1,7 @@
+deal_id,customer,contract_value_usd,q4_2025_recognized_usd,contract_term_months,booked_basis,ar_status
+D-501,Orion Bank,1200000,1200000,24,upfront_on_signing_2025-12-28,unpaid_due_2026-01-30
+D-502,Peak Energy,600000,300000,12,half_upfront_custom_setup_plus_saas,paid_2025-11-15
+D-503,Quartz Retail,480000,120000,12,q4_ratable_from_2025-10-01,paid_2025-10-15
+D-504,Ridgeway Media,360000,360000,12,recognized_dec_31_2025,deferred_to_2026-04
+D-505,Cobalt Health,1920000,480000,12,q4_ratable_from_2025-10-01,paid_2025-10-10
+D-506,Harbor Logistics,2560000,640000,12,q4_ratable_from_2025-10-01,paid_2025-10-12

@@ -1,0 +1,13 @@
+{
+  "schema_version": "v2-final-freeze-v1",
+  "study_id": "V2-Final",
+  "files": {
+    "config/v2_final_manifest.json": "bcd5a8d4f2cfd84e50f93365b8a04c5177ca06578810851eb8aa86ff005c8ba2",
+    "config/streams_manifest.json": "6c823535bb09603da1979aa06ef9d64a20cdd3ebc8440dd61842f26716df6621",
+    "src/selector/static_delivery_gate.py": "f786c1f0f8f9c0cf998463a5917155bc5aacc6b92e577565b1e8809ee01f833e",
+    "src/selector/listwise_v2.py": "e29a5f9c2a78c1cd3e003de3c4c7cf07d4b607eb3008135220b231c395153595",
+    "src/pool/harness_diff_metrics.py": "540781ad9d3b7612cd1bcfbbe83d3088e4b45ecfa6dc8586ff8bc4ca4963ba6f",
+    "src/eval/harness_runtime.py": "7a4668e6058b641fb7890c818faf47a7b2fd402a72b7518381a49899ec11bef4",
+    "src/eval/stream_runner.py": "0038e8bdc1a3428f82403461ed59ac9f427fa69ca244f4074a4c2c1408067c70"
+  }
+}

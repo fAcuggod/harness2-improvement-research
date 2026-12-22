@@ -1,0 +1,4 @@
+{
+  "empty": "",
+  "gold": "```json\n{\n  \"schema_version\": \"reconcile-v1\",\n  \"matched\": [\n    {\n      \"bank_id\": \"BK-001\",\n      \"erp_id\": \"ERP-101\",\n      \"match_type\": \"exact\",\n      \"fee_cents\": 0\n    },\n    {\n      \"bank_id\": \"BK-002\",\n      \"erp_id\": \"ERP-102\",\n      \"match_type\": \"fee_adjusted\",\n      \"fee_cents\": 2500\n    },\n    {\n      \"bank_id\": \"BK-003\",\n      \"erp_id\": \"ERP-103\",\n      \"match_type\": \"exact\",\n      \"fee_cents\": 0\n    },\n    {\n      \"bank_id\": \"BK-004\",\n      \"erp_id\": \"ERP-105\",\n      \"match_type\": \"exact\",\n      \"fee_cents\": 0\n    }\n  ],\n  \"unmatched_bank\": [\n    \"BK-005\",\n    \"BK-006\"\n  ],\n  \"unmatched_erp\": [\n    \"ERP-104\",\n    \"ERP-106\"\n  ],\n  \"summary\": {\n    \"matched_count\": 4,\n    \"total_fee_cents\": 2500,\n    \"net_bank_cents\": 531000,\n    \"net_erp_cents\": 601000\n  }\n}\n```"
+}

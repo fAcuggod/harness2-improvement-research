@@ -1,0 +1,9 @@
+# FY2027 Base Case vs Post-Cascade Sensitivity Model (USD)
+line_item,pos_base_case_usd,variable_om_saved_on_closure_usd,post_cascade_adjusted_usd,notes
+Gross_Water_Revenue_Total,11720000,0,8320000,Remaining base = $8.32M after Cascade exit
+Cascade_Paper_Mill_Rev,3400000,-3400000,0,29.0% of gross rev; closes Sept 2026
+Operating_and_Maint_OM,5240000,-800000,4440000,Saves $0.80M variable chemical/pumping O&M
+Net_Revenues_Available_DS,6480000,-2600000,3880000,$2.60M net revenue loss post-Cascade
+Existing_Senior_Debt_2019,1900000,0,1900000,Erroneously omitted from POS 1.62x calc
+Proposed_Series_2026_DS,4000000,0,4000000,$85M new issue debt service
+Total_Annual_Debt_Service,5900000,0,5900000,Requires 1.25x DSCR = $7.375M Net Rev

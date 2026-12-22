@@ -1,0 +1,4 @@
+{
+  "empty": "",
+  "gold": "```json\n{\n  \"schema_version\": \"tax-ledger-v1\",\n  \"invoices\": [\n    {\n      \"invoice_id\": \"INV-201\",\n      \"currency\": \"USD\",\n      \"subtotal_cents\": 29899,\n      \"tax_cents\": 2654,\n      \"total_cents\": 32553,\n      \"total_usd_cents\": 32553\n    },\n    {\n      \"invoice_id\": \"INV-202\",\n      \"currency\": \"CAD\",\n      \"subtotal_cents\": 13005,\n      \"tax_cents\": 1548,\n      \"total_cents\": 14553,\n      \"total_usd_cents\": 10769\n    },\n    {\n      \"invoice_id\": \"INV-203\",\n      \"currency\": \"EUR\",\n      \"subtotal_cents\": 40000,\n      \"tax_cents\": 7600,\n      \"total_cents\": 47600,\n      \"total_usd_cents\": 51408\n    }\n  ],\n  \"grand_total_usd_cents\": 94730\n}\n```"
+}

@@ -1,0 +1,15 @@
+.env
+runs/
+upstream/
+2610.14224v1.pdf
+__pycache__/
+*.pyc
+.pytest_cache/
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+.DS_Store

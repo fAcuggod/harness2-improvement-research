@@ -1,0 +1,179 @@
+{
+  "schema_version": "v2-final-manifest-v1",
+  "study_id": "V2-Final",
+  "split": "test",
+  "subset_name": "test_holdout_v2",
+  "n_tasks": 12,
+  "n_streams": 2,
+  "n_paired_evaluations": 24,
+  "strata_counts": {
+    "strict_contract": 6,
+    "open_analysis": 3,
+    "over_constrain_prone": 3
+  },
+  "excluded_q5_tasks": [
+    "oa_test_01_tax_notice_deficiency",
+    "oa_test_03_supply_chain_esg_audit",
+    "oa_test_04_saas_revenue_recognition",
+    "oc_test_01_path_jail_resolver",
+    "oc_test_03_sql_identifier_builder",
+    "oc_test_06_retry_idempotency_store"
+  ],
+  "source_streams_manifest": {
+    "path": "config/streams_manifest.json",
+    "sha256": "6c823535bb09603da1979aa06ef9d64a20cdd3ebc8440dd61842f26716df6621",
+    "derived_from": [
+      "test_s3",
+      "test_s4"
+    ]
+  },
+  "holdout_tasks": [
+    {
+      "task_id": "oa_test_02_clinical_trial_compliance",
+      "stratum": "open_analysis",
+      "expected_regime": "open_analysis"
+    },
+    {
+      "task_id": "oa_test_05_cyber_breach_forensics",
+      "stratum": "open_analysis",
+      "expected_regime": "open_analysis"
+    },
+    {
+      "task_id": "oa_test_06_municipal_bond_disclosure",
+      "stratum": "open_analysis",
+      "expected_regime": "open_analysis"
+    },
+    {
+      "task_id": "oc_test_02_cookie_jar_parser",
+      "stratum": "over_constrain_prone",
+      "expected_regime": "strict_contract"
+    },
+    {
+      "task_id": "oc_test_04_mime_content_type",
+      "stratum": "over_constrain_prone",
+      "expected_regime": "strict_contract"
+    },
+    {
+      "task_id": "oc_test_05_jwt_claims_validator",
+      "stratum": "over_constrain_prone",
+      "expected_regime": "strict_contract"
+    },
+    {
+      "task_id": "sc_test_01_interval_calendar",
+      "stratum": "strict_contract",
+      "expected_regime": "strict_contract"
+    },
+    {
+      "task_id": "sc_test_02_rfc_csv_dialect",
+      "stratum": "strict_contract",
+      "expected_regime": "strict_contract"
+    },
+    {
+      "task_id": "sc_test_03_topo_dag_plan",
+      "stratum": "strict_contract",
+      "expected_regime": "strict_contract"
+    },
+    {
+      "task_id": "sc_test_04_json_patch_rfc6902",
+      "stratum": "strict_contract",
+      "expected_regime": "strict_contract"
+    },
+    {
+      "task_id": "sc_test_05_rate_limiter_token_bucket",
+      "stratum": "strict_contract",
+      "expected_regime": "strict_contract"
+    },
+    {
+      "task_id": "sc_test_06_invoice_tax_json",
+      "stratum": "strict_contract",
+      "expected_regime": "strict_contract"
+    }
+  ],
+  "test_streams": [
+    {
+      "stream_id": "holdout_s3",
+      "derived_from": "test_s3",
+      "seed": 20261003,
+      "task_ids": [
+        "oc_test_02_cookie_jar_parser",
+        "sc_test_06_invoice_tax_json",
+        "sc_test_04_json_patch_rfc6902",
+        "oc_test_04_mime_content_type",
+        "oc_test_05_jwt_claims_validator",
+        "oa_test_06_municipal_bond_disclosure",
+        "sc_test_02_rfc_csv_dialect",
+        "sc_test_05_rate_limiter_token_bucket",
+        "oa_test_02_clinical_trial_compliance",
+        "sc_test_03_topo_dag_plan",
+        "oa_test_05_cyber_breach_forensics",
+        "sc_test_01_interval_calendar"
+      ]
+    },
+    {
+      "stream_id": "holdout_s4",
+      "derived_from": "test_s4",
+      "seed": 20261004,
+      "task_ids": [
+        "sc_test_01_interval_calendar",
+        "oc_test_05_jwt_claims_validator",
+        "oc_test_02_cookie_jar_parser",
+        "oa_test_06_municipal_bond_disclosure",
+        "oc_test_04_mime_content_type",
+        "oa_test_02_clinical_trial_compliance",
+        "sc_test_03_topo_dag_plan",
+        "oa_test_05_cyber_breach_forensics",
+        "sc_test_04_json_patch_rfc6902",
+        "sc_test_05_rate_limiter_token_bucket",
+        "sc_test_02_rfc_csv_dialect",
+        "sc_test_06_invoice_tax_json"
+      ]
+    }
+  ],
+  "arms": {
+    "C0": {
+      "condition": "S0_P0_k2",
+      "selector": "S0",
+      "pool_policy": "P0",
+      "pool_kind": "mixed",
+      "k": 2,
+      "strict_edits": true
+    },
+    "C1_Clean": {
+      "condition": "S0G_P0_L2_k2",
+      "selector": "S0G",
+      "pool_policy": "P0_L2",
+      "pool_kind": "mixed",
+      "k": 2,
+      "strict_edits": true
+    },
+    "C0_offline_S0G": {
+      "description": "Shared-pool paired decomposition running S0G offline over C0's 24 frozen pools",
+      "selector": "S0G",
+      "source_arm": "C0",
+      "n_pools": 24
+    }
+  },
+  "preregistered": {
+    "hypotheses": {
+      "H1_v2": "C1_Clean (S0G + P0_L2) achieves higher V(y_selected) and lower Regret_sel than C0 (S0 + P0) on test_holdout_v2 (n=24 paired runs).",
+      "H2_v2": "C0_offline_S0G reduces selection regret vs C0 on identical frozen P0 pools by filtering G_hard==False candidates and surfacing F_static alerts.",
+      "N1_v2": "Static gate false-reject rate P(V > 0 | G_hard == False) == 0.0%.",
+      "N2_v2": "symtable undefined_names false-positive rate on V == 100.0 candidates == 0.0% (or near 0%).",
+      "N5_v2": "tau_det regime classification accuracy >= 95% on holdout tasks."
+    },
+    "pareto_token_ratio_max": 1.05,
+    "experience_md_poisoning_audit": {
+      "compare_arms": [
+        "C0",
+        "C1_Clean"
+      ],
+      "verify_quarantined_excluded_from_durable_experience": true,
+      "verify_no_base_retained_or_invalid_delivery_entries": true
+    },
+    "bootstrap": {
+      "method": "paired_bootstrap_95_ci",
+      "B": 10000,
+      "seed": 20261022
+    }
+  }
+}

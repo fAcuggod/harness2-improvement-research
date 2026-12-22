@@ -1,0 +1,9 @@
+# TY2023 Line-by-Line Tax Impact Reconciliation (21% Corporate Rate)
+# Note: State filings (MI and CA) and quarterly Form 941 payroll tax returns passed state/IRS checks with zero deficiencies.
+item,as_filed_tax_base_usd,examiner_proposed_tax_usd,substantiated_true_tax_usd,notes
+Adj_A_RD_Credit_US_Wages,320000_credit,320000,0,Backed by Jira/git logs & W-2s
+Adj_A_RD_Credit_Poland,130000_credit,130000,130000,Ineligible foreign research Sec 41(d)(4)(F)
+Adj_B_CNC_Depreciation,960000_deduction,176400,201600,Zero allowed in 2023 (PIS Jan 9 2024); shifts to 2024
+Adj_C_Skybox_Entertainment,190000_deduction,39900,39900,0% deductible under Sec 274
+Adj_C_Business_Meals,120000_deduction,25200,12600,50% ($60k) allowable; 50% ($60k) disallowed
+Unasserted_Sec_174_Foreign,1300000_expensed,0,263900,15-yr amort allows $43333 yr1 -> $1256667 adj * 21%

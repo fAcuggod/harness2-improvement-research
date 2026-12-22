@@ -1,0 +1,5 @@
+# Production route examples
+GET https://api.example.com/items?a=1
+GET https://api.example.com/Users/Alice
+GET https://api.example.com/q?t=b&t=a
+GET https://api.example.com/q?k=AbC

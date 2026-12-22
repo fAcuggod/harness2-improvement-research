@@ -1,0 +1,22 @@
+{
+  "US-NY": {
+    "mode": "additive",
+    "rates": [
+      "0.04",
+      "0.04875"
+    ]
+  },
+  "CA-QC": {
+    "mode": "compound",
+    "rates": [
+      "0.05",
+      "0.09975"
+    ]
+  },
+  "EU-DE": {
+    "mode": "additive",
+    "rates": [
+      "0.19"
+    ]
+  }
+}

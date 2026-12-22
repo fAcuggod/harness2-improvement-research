@@ -1,0 +1,5 @@
+customer,fy2025_rev_usd,contract_expiry,change_of_control_clause,notice_status,sla_target_otd_pct
+Atlas Retail,4560000,2026-08-31,termination_for_convenience_on_coc,non_renewal_email_received_2026-02-10,95.0
+Beacon Freight,1800000,2027-06-30,none,active,97.0
+Crestline Mfg,1440000,2026-12-31,consent_required,active,95.0
+Other 42 Accounts,4200000,various,none,active,95.0

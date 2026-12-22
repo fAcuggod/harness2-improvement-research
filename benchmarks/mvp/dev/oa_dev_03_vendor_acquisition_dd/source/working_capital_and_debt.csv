@@ -1,0 +1,10 @@
+# Quality of Earnings (QoE) & Debt-Like / Off-Balance-Sheet Schedule
+# Note: Standard NWC peg ($1.15M) covers routine AR/AP timing and prepaid insurance; items QOE-01..04 and Beacon SLA credit ($480k) were omitted by Seller.
+item_id,category,description,amount_usd,included_in_seller_nwc_peg,verification_source
+QOE-01,Tax Liability,Unrecorded TX/CA sales tax nexus exposure,620000,no,board_and_hr_notes.md
+QOE-02,Transaction Comp,CTO L. Chen single-trigger CoC cash payout,1800000,no,board_and_hr_notes.md
+QOE-03,Deferred CapEx,Overdue fleet telematics & dock-leveler replacement,850000,no,fleet_inspection_log
+QOE-04,HR Accrual,Unaccrued FY2025 sales commission & PTO liability,410000,no,payroll_ledger
+QOE-05,Clean AR,Routine accounts receivable >90 days (fully reserved),95000,yes,ar_aging_report
+QOE-06,Clean Working Cap,Prepaid commercial insurance & annual software licenses,142000,yes,prepaids_schedule
+QOE-07,Clean Debt,Existing working capital equipment line (paid off at close),120000,yes,bank_payoff_letter

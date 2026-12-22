@@ -1,0 +1,53 @@
+[
+  {
+    "invoice_id": "INV-202",
+    "region": "CA-QC",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "SW-PRO",
+        "qty": 3,
+        "unit_price": "33.35",
+        "tax_exempt": false
+      },
+      {
+        "sku": "EDU-BOOK",
+        "qty": 2,
+        "unit_price": "15.00",
+        "tax_exempt": true
+      }
+    ]
+  },
+  {
+    "invoice_id": "INV-201",
+    "region": "US-NY",
+    "currency": "USD",
+    "lines": [
+      {
+        "sku": "HW-NODE",
+        "qty": 1,
+        "unit_price": "199.99",
+        "tax_exempt": false
+      },
+      {
+        "sku": "SUP-PLAN",
+        "qty": 2,
+        "unit_price": "49.50",
+        "tax_exempt": false
+      }
+    ]
+  },
+  {
+    "invoice_id": "INV-203",
+    "region": "EU-DE",
+    "currency": "EUR",
+    "lines": [
+      {
+        "sku": "SW-ENT",
+        "qty": 1,
+        "unit_price": "400.00",
+        "tax_exempt": false
+      }
+    ]
+  }
+]

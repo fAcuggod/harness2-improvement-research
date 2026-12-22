@@ -1,0 +1,38 @@
+[
+  {
+    "erp_id": "ERP-101",
+    "date": "2026-04-01",
+    "amount_cents": 150000,
+    "counterparty": "Acme Corp"
+  },
+  {
+    "erp_id": "ERP-102",
+    "date": "2026-04-02",
+    "amount_cents": 250000,
+    "counterparty": "Beacon LLC"
+  },
+  {
+    "erp_id": "ERP-103",
+    "date": "2026-04-05",
+    "amount_cents": -42000,
+    "counterparty": "CloudHost Inc"
+  },
+  {
+    "erp_id": "ERP-104",
+    "date": "2026-04-03",
+    "amount_cents": 80000,
+    "counterparty": "Echo Labs"
+  },
+  {
+    "erp_id": "ERP-105",
+    "date": "2026-04-06",
+    "amount_cents": 99000,
+    "counterparty": "Delta Co"
+  },
+  {
+    "erp_id": "ERP-106",
+    "date": "2026-04-08",
+    "amount_cents": 64000,
+    "counterparty": "Foxtrot GmbH"
+  }
+]

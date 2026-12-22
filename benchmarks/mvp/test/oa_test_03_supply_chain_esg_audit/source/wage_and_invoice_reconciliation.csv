@@ -1,0 +1,5 @@
+# Q4 2025 Monthly Shipment & Capacity Reconciliation (Vertex Apparel Ltd.)
+month,audited_capacity_units,invoiced_units,invoice_total_usd,in_house_headcount,status
+2025-10,40000,38500,679412,120,clean_within_capacity
+2025-11,40000,39200,691765,120,clean_within_capacity
+2025-12,40000,68000,1200000,120,exceeds_capacity_by_28000_units
