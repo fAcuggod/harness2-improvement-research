@@ -176,7 +176,7 @@ def make_fig1_experience_contamination(v2_report: dict) -> tuple[Path, Path]:
     ax2.text(
         0.5, -0.22,
         "Honest Trade-off Note: P0_L2 leaves Level-1 unconstrained; L2-Gate 2 & 3\n"
-        "blocked all 24 entries (0/24 admission) until L1 parsimony is enforced.",
+        "blocked all 24 entries (0/24 admissions) until L1 parsimony is enforced.",
         transform=ax2.transAxes,
         ha="center", va="top", fontsize=8.2, color=PALETTE["slate"],
         bbox=dict(boxstyle="round,pad=0.38", facecolor="#F8FAFC", edgecolor="#CBD5E1"),
@@ -229,7 +229,7 @@ def make_fig2_stream_token_ratio(v2_report: dict) -> tuple[Path, Path]:
         )
 
     ax.annotate(
-        "No poisoned EXPERIENCE.md\nprompt bloat late in stream",
+        "No poisoned EXPERIENCE.md\nprompt bloat late in the stream",
         xy=(1.78, ratios[2]), xytext=(1.05, 0.896),
         arrowprops=dict(arrowstyle="->", color=PALETTE["dark"], lw=1.15),
         fontsize=8.5, fontweight="bold", color=PALETTE["dark"],

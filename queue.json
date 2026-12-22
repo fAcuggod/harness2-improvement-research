@@ -10,12 +10,12 @@
   "items": [
     {
       "id": "Q0",
-      "title": "Formalizar protocolo experimental (protocol.md) y arquitectura (ARCHITECTURE.md)",
+      "title": "Formalize experimental protocol (protocol.md) and architecture (ARCHITECTURE.md)",
       "status": "done",
       "depends_on": [],
       "owner_model": "inherit",
       "requires_human_checkpoint": true,
-      "checkpoint_reason": "Validar diseño de Δ(q_t, S_t), SKEP, métricas H1-H3 y reglas de inviolabilidad antes de clonar e instrumentar código.",
+      "checkpoint_reason": "Validate the design of Δ(q_t, S_t), SKEP, metrics H1-H3, and inviolability rules before cloning and instrumenting code.",
       "artifacts": [
         "protocol.md",
         "ARCHITECTURE.md",
@@ -24,30 +24,30 @@
     },
     {
       "id": "Q1",
-      "title": "Clonar google-research/harness2 e inspeccionar core/selection.py y prompts de Propose/Compose/Reflect",
+      "title": "Clone google-research/harness2 and inspect core/selection.py plus Propose/Compose/Reflect prompts",
       "status": "done",
       "depends_on": ["Q0"],
       "owner_model": "flash",
       "requires_human_checkpoint": false,
-      "estimated_llm_api_cost": "0 USD (solo lectura/código local)",
+      "estimated_llm_api_cost": "0 USD (local read/code inspection only)",
       "upstream_commit_sha": "6868817518876de8fd170c6a8354daca273b6191",
       "artifacts": [
         "upstream/harness2/",
         "docs/upstream_map.md"
       ],
       "tasks": [
-        "Clonar github.com/google-research/harness2 en upstream/harness2/ y fijar commit SHA exacto.",
-        "Mapear estructura de core/selection.py, prompts (Prompt 1-6), manejo de context/, y runner de Propose/Compose/Reflect.",
-        "Emitir docs/upstream_map.md (<=120 líneas con archivo:línea) para reutilizar sin re-escanear."
+        "Clone github.com/google-research/harness2 into upstream/harness2/ and pin exact commit SHA.",
+        "Map the structure of core/selection.py, prompts (Prompt 1-6), context/ handling, and Propose/Compose/Reflect runner.",
+        "Emit docs/upstream_map.md (<=120 lines with file:line) for reuse without re-scanning."
       ],
       "acceptance_criteria": [
-        "upstream/harness2/ clonado con SHA registrado",
-        "docs/upstream_map.md documenta interfaz exacta de selection.py, compose y reflect"
+        "upstream/harness2/ cloned with recorded SHA",
+        "docs/upstream_map.md documents exact interfaces of selection.py, compose, and reflect"
       ]
     },
     {
       "id": "Q2",
-      "title": "Implementar módulos src/ (Delta, Eval-MC, Aggregator, SKEP, Anti-Leakage Guard, Token Ledger) + tests unitarios",
+      "title": "Implement src/ modules (Delta, Eval-MC, Aggregator, SKEP, Anti-Leakage Guard, Token Ledger) + unit tests",
       "status": "done",
       "depends_on": ["Q1"],
       "owner_model": "inherit",
@@ -67,23 +67,23 @@
         "src/pool/patch_hooks.py",
         "tests/test_research_modules.py"
       ],
-      "checkpoint_reason": "Revisar el código de los adaptadores, verificar que anti_leakage_guard.py bloquea cualquier fuga y confirmar tests antes de construir/ejecutar tareas con LLM.",
-      "estimated_llm_api_cost": "0 USD (tests con mocks deterministas)",
+      "checkpoint_reason": "Review adapter code, verify that anti_leakage_guard.py blocks all leakage paths, and confirm unit tests pass before building/running LLM tasks.",
+      "estimated_llm_api_cost": "0 USD (deterministic mock tests)",
       "tasks": [
-        "Implementar src/guards/anti_leakage_guard.py y src/guards/token_ledger.py.",
-        "Implementar src/selector/{delta_precommit.py, eval_multicriteria.py, aggregator.py}.",
-        "Implementar src/pool/{extract_shared_constraints.py, skep_prompts.py, patch_hooks.py}.",
-        "Escribir y pasar suite pytest -q (incluyendo tests adversarios de anti-leakage y parser compatibility)."
+        "Implement src/guards/anti_leakage_guard.py and src/guards/token_ledger.py.",
+        "Implement src/selector/{delta_precommit.py, eval_multicriteria.py, aggregator.py}.",
+        "Implement src/pool/{extract_shared_constraints.py, skep_prompts.py, patch_hooks.py}.",
+        "Write and pass test suite (including adversarial anti-leakage and parser compatibility tests)."
       ],
       "acceptance_criteria": [
-        "100% tests unitarios en verde con mocks",
-        "Test explícito verifica que Δ(q_t, S_t) falla si candidates/ existe en su workspace",
-        "Salida de aggregator.py pasa el parser nativo de core/selection.py"
+        "100% unit tests passing with mocks",
+        "Explicit test verifies that Δ(q_t, S_t) fails if candidates/ exists in its workspace",
+        "aggregator.py output passes the native parser in core/selection.py"
       ]
     },
     {
       "id": "Q3",
-      "title": "Construir micro-benchmark MVP estratificado (dev: 9 tareas, test: 18 tareas) con evaluadores ocultos",
+      "title": "Build stratified MVP micro-benchmark (dev: 9 tasks, test: 18 tasks) with hidden evaluators",
       "status": "done",
       "depends_on": ["Q2"],
       "owner_model": "inherit",
@@ -94,8 +94,8 @@
         "k_budget": 2,
         "pool_kind": "mixed"
       },
-      "checkpoint_reason": "Aprobar representatividad de los 3 estratos, verificar que los evaluadores ocultos viven fuera de context/ y confirmar presupuesto de API para Q4.",
-      "estimated_llm_api_cost": "0 USD en Q3 (18/18 tests deterministas con mocks); Q4 estimado ~$4.50-$6.00 USD en gemini-2.5-flash (k=4, 27 tareas)",
+      "checkpoint_reason": "Approve representativeness of the 3 strata, verify hidden evaluators live outside context/, and confirm API budget for Q4.",
+      "estimated_llm_api_cost": "0 USD in Q3 (18/18 deterministic mock tests); Q4 estimated ~$4.50-$6.00 USD on gemini-2.5-flash (k=4, 27 tasks)",
       "streams_manifest_sha256": "6c823535bb09603da1979aa06ef9d64a20cdd3ebc8440dd61842f26716df6621",
       "artifacts": [
         "src/llm/client.py",
@@ -113,18 +113,18 @@
         "tests/test_q3_benchmark_and_eval.py"
       ],
       "tasks": [
-        "Crear 3 estratos balanceados (contrato estricto, análisis/cobertura con fuente, propenso a over-constraining).",
-        "Separar físicamente dev/ (9 tareas) y test/ (18 tareas) con evaluadores deterministas/objetivos en eval_hidden/.",
-        "Generar config/streams_manifest.json con M=5 permutaciones fijas."
+        "Create 3 balanced strata (strict contract, source-grounded analysis/coverage, over-constraining-prone).",
+        "Physically separate dev/ (9 tasks) and test/ (18 tasks) with deterministic/objective evaluators in eval_hidden/.",
+        "Generate config/streams_manifest.json with M=5 fixed permutations."
       ],
       "acceptance_criteria": [
-        "27 tareas totales verificadas con evaluador reproducible (0..100)",
-        "Cero referencias a eval_hidden/ dentro de task.md o source/"
+        "27 total tasks verified with reproducible evaluator (0..100)",
+        "Zero references to eval_hidden/ inside task.md or source/"
       ]
     },
     {
       "id": "Q4",
-      "title": "Fase Offline (Dev calibración + congelamiento SHA-256 + Test blind H1 sobre pools congelados)",
+      "title": "Offline Phase (Dev calibration + SHA-256 freeze + Blind H1 test on frozen pools)",
       "status": "done",
       "depends_on": ["Q3"],
       "owner_model": "flash",
@@ -145,20 +145,20 @@
         "q4_test_summary": "18/18 test pools frozen ($1.99 USD). H1 offline NO-GO (mixed S0=90.65 vs S1=S2=90.09, CI [-1.81,+0.74]; finals S0=89.54 vs S2=89.26, N1_len_bias -37.5pp; N2_acc=100%; collapse_rate=33.3% on over_constrain_prone, 16.7% global; mixed vs finals +1.30 V*)"
       },
       "requires_human_checkpoint": true,
-      "checkpoint_reason": "Inspeccionar resultados offline de H1 (S0 vs S1 vs S2), auditoría N1/N2/N4 y decidir Go/No-Go antes de gastar presupuesto online en Q5.",
+      "checkpoint_reason": "Inspect offline H1 results (S0 vs S1 vs S2), N1/N2/N4 audit, and make Go/No-Go decision before spending online budget in Q5.",
       "tasks": [
-        "Generar y congelar pools P0 en runs/frozen_pools/ (dev y test).",
-        "Calibrar prompts/pesos solo en dev/ y congelar config/frozen_selector_params.json con SHA-256.",
-        "Correr S0, S1, S2 en test/ sobre los mismos pools congelados (con permutaciones de orden de candidatos)."
+        "Generate and freeze P0 pools in runs/frozen_pools/ (dev and test).",
+        "Calibrate prompts/weights on dev/ only and freeze config/frozen_selector_params.json with SHA-256.",
+        "Run S0, S1, S2 on test/ over the exact same frozen pools (with candidate-order permutations)."
       ],
       "acceptance_criteria": [
-        "SHA-256 de parámetros congelados registrado antes de tocar test/",
-        "Reporte de Regret_sel, CVaR-10%, length-bias (N1), confusión de tau (N2) y estabilidad de Delta (N4)"
+        "SHA-256 of frozen parameters recorded before touching test/",
+        "Report of Regret_sel, CVaR-10%, length-bias (N1), tau confusion (N2), and Delta stability (N4)"
       ]
     },
     {
       "id": "Q5",
-      "title": "Fase Online Focalizada H2 + Cuarentena Nivel 2 (P0 vs P1 bajo S0 en estratos con colapso)",
+      "title": "Focused Online Phase H2 + Level-2 Quarantine (P0 vs P1 under S0 on collapsing strata)",
       "status": "done",
       "depends_on": ["Q4"],
       "owner_model": "flash",
@@ -188,20 +188,20 @@
         "report_artifact": "results/q5_h2_report.json",
         "q5_verdict": "NO-GO on current regex-gated k=2 P1 (V* P1-P0=0.00 CI [-2.50,+2.50]; CollapseRate P0-P1=0.00 [25% vs 25%] CI [-0.33,+0.33]; V_sel P1-P0=+6.67 CI [-7.08,+26.11] noise driven by S0 selecting 0.0/33.3 uncompilable/buggy composed runs; shared_constraints=0, skep=0/12, quarantined=0/12)"
       },
-      "checkpoint_reason": "Evaluar criterios formales de Go/No-Go antes de escalar a benchmarks completos (WorkBuddyBench / JobBench / LAB).",
+      "checkpoint_reason": "Evaluate formal Go/No-Go criteria before scaling to full benchmarks (WorkBuddyBench / JobBench / LAB).",
       "tasks": [
-        "Ejecutar {S0, S2} x {P0, P1} (más S1 sobre matrices guardadas) en k=4 y sensibilidad k=2.",
-        "Correr M=3..5 shuffled streams con reinicio de R_0=∅ por permutación.",
-        "Ejecutar src/eval/stats_pareto.py (paired bootstrap 10k, frontera de Pareto, CollapseRate, N1-N4)."
+        "Run {S0, S2} x {P0, P1} (plus S1 on saved matrices) at k=4 and k=2 sensitivity.",
+        "Run M=3..5 shuffled streams resetting R_0=∅ per permutation.",
+        "Run src/eval/stats_pareto.py (10k paired bootstrap, Pareto frontier, CollapseRate, N1-N4)."
       ],
       "acceptance_criteria": [
-        "Logs append-only completos y auditados por token_ledger.py",
-        "Reporte final con decisión explícita Go/No-Go según Sección 6 de protocol.md"
+        "Complete append-only logs audited by token_ledger.py",
+        "Final report with explicit Go/No-Go decision per Section 6 of protocol.md"
       ]
     },
     {
       "id": "V2-Final",
-      "title": "Rediseño V2 (G_hard, F_static, tau_det, S0G, P0_L2 L2-Gates 1/2/3) & Blind Holdout Confirmation",
+      "title": "V2 Redesign (G_hard, F_static, tau_det, S0G, P0_L2 L2-Gates 1/2/3) & Blind Holdout Confirmation",
       "status": "COMPLETED",
       "depends_on": ["Q5"],
       "owner_model": "inherit",

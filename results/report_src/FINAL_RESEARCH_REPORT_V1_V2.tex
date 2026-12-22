@@ -58,7 +58,7 @@
 
 Across two experimental generations (\textbf{V1}: Q0--Q5; \textbf{V2}: V0, V1-A, and blind confirmation V2-Final), we audited and redesigned the recursive self-improving agent architecture \textbf{Harness$^2$} (\textit{arXiv:2610.14224v1}) across a 27-task stratified MVP benchmark (\texttt{dev=9}, \texttt{test=18}, \texttt{eval\_hidden/} physically isolated).
 
-In \textbf{V1}, two LLM-heavy interventions (\texttt{S1}/\texttt{S2} 3-stage adaptive selector and \texttt{P1} regex-gated \texttt{SKEP} + prohibitive-line Level-2 quarantine) failed formal Go/No-Go criteria (\texttt{NO-GO}). Forensic audit of V1 exposed three concrete failure mechanisms: (1) real edits induced syntax/import crashes (\texttt{score=0.0}, e.g., \texttt{from \_\_future\_\_} ordering) and latent \texttt{NameError} regressions (\texttt{ttl\_sec}, \texttt{score=33.33}) that the blind lexicographic selector \texttt{S0} repeatedly selected over \texttt{100.0} base rollouts; (2) \textit{pool collapse} (\texttt{25.0\%} in Q5) came from \textbf{positive complexity bloat} (\texttt{3--8} modified files, up to \texttt{11.36x} expansion) rather than explicit prohibitive wording (\texttt{shared\_constraints=0/12}, \texttt{skep\_activated=0/12}); and (3) blind Level-2 reflection wrote \texttt{verdict=supported} entries into \texttt{EXPERIENCE.md} from broken (\texttt{score=0.0}), zero-diff (\texttt{base}-win), and bloated runs.
+In \textbf{V1}, two LLM-heavy interventions (\texttt{S1}/\texttt{S2} 3-stage adaptive selector and \texttt{P1} regex-gated \texttt{SKEP} + prohibitive-line Level-2 quarantine) failed formal Go/No-Go criteria (\texttt{NO-GO}). A forensic audit of V1 exposed three concrete failure mechanisms: (1) real edits induced syntax/import crashes (\texttt{score=0.0}, e.g., \texttt{from \_\_future\_\_} ordering) and latent \texttt{NameError} regressions (\texttt{ttl\_sec}, \texttt{score=33.33}) that the blind lexicographic selector \texttt{S0} repeatedly selected over \texttt{100.0} base rollouts; (2) \textit{pool collapse} (\texttt{25.0\%} in Q5) came from \textbf{positive complexity bloat} (\texttt{3--8} modified files, up to \texttt{11.36x} expansion) rather than explicit prohibitive wording (\texttt{shared\_constraints=0/12}, \texttt{skep\_activated=0/12}); and (3) blind Level-2 reflection wrote \texttt{verdict=supported} entries into \texttt{EXPERIENCE.md} from broken (\texttt{score=0.0}), zero-diff (\texttt{base}-win), and bloated runs.
 
 In \textbf{V2}, we replaced expensive LLM pre-committers with zero-token deterministic gates (\texttt{static\_delivery\_gate.py}, \texttt{listwise\_v2.py}, \texttt{harness\_diff\_metrics.py}) and structural Level-2 Quarantine (\texttt{L2-Gates 1/2/3} in \texttt{P0\_L2}), then executed \textbf{V2-Final} blindly on the 12 virgin \texttt{test\_holdout\_v2} tasks (\texttt{holdout\_s3} + \texttt{holdout\_s4}, $n=24$ paired evaluations).
 
@@ -72,8 +72,8 @@ In \textbf{V2}, we replaced expensive LLM pre-committers with zero-token determi
 \midrule
 \textbf{v1 H1 (Offline \texttt{S2} vs \texttt{S0})} & Q4 \texttt{test/} (\texttt{mixed}, $n=36$) & \texttt{S0=90.65} vs \texttt{S2=90.09} ($\Delta = -0.56$, 95\% CI \texttt{[-1.81, +0.74]}), \texttt{1.46x} tokens & \textbf{Falsified (\texttt{NO-GO})} \\
 \textbf{v1 H2 (Online \texttt{P1} vs \texttt{P0})} & Q5 \texttt{test\_s1/s2} ($n=12$ pairs) & $\Delta V^* = 0.00$ \texttt{[-2.50, +2.50]}; collapse \texttt{25\%} vs \texttt{25\%}; \texttt{skep=0/12} & \textbf{Falsified (\texttt{NO-GO})} \\
-\textbf{v2 Safety \texttt{N1\_v2} (\texttt{G\_hard})} & All \texttt{416} audited cands & \texttt{0/17} (\texttt{0.0\%}) false rejects; catches \texttt{17/18} \texttt{score=0.0} (\texttt{+1} via \texttt{F\_static} = \texttt{18/18}) & \textbf{Confirmed (100\% safe)} \\
-\textbf{v2 Safety \texttt{N2\_v2} (\texttt{symtable})} & All \texttt{234} $V>0$ Python cands & \texttt{0/234} (\texttt{0.0\%}) false positives on $V>0$; catches \texttt{4} real \texttt{NameError}s & \textbf{Confirmed (0\% FP)} \\
+\textbf{v2 Safety \texttt{N1\_v2} (\texttt{G\_hard})} & All \texttt{416} audited candidates & \texttt{0/17} (\texttt{0.0\%}) false rejects; catches \texttt{17/18} \texttt{score=0.0} (\texttt{+1} via \texttt{F\_static} = \texttt{18/18}) & \textbf{Confirmed (100\% safe)} \\
+\textbf{v2 Safety \texttt{N2\_v2} (\texttt{symtable})} & All \texttt{234} $V>0$ Python candidates & \texttt{0/234} (\texttt{0.0\%}) false positives on $V>0$; catches \texttt{4} real \texttt{NameError}s & \textbf{Confirmed (0\% FP)} \\
 \textbf{v2 Safety \texttt{N5\_v2} (\texttt{tau\_det})} & All \texttt{27} benchmark tasks & \texttt{27/27} (\texttt{100.0\%}: \texttt{dev=9/9}, \texttt{test=18/18}) at \texttt{0} LLM tokens & \textbf{Confirmed (100\%)} \\
 \textbf{v2 H1-v2 (\texttt{C0\_offline\_S0G} vs \texttt{C0})} & V2-Final same-pool ($n=24$) & \texttt{92.0139} vs \texttt{91.2500} ($\Delta V = +0.7639$, 95\% CI \texttt{[0.0, +1.9444]}, \texttt{p=0.50}); \texttt{2} wins / \texttt{0} losses & \textbf{Directionally Positive (Underpowered)} \\
 \textbf{v2 H2-v2 (\texttt{C1\_Clean} vs \texttt{C0})} & V2-Final blind ($n=24$ pairs) & $\Delta V = +0.4167$ \texttt{[-1.5972, +2.2917]}, \texttt{p=0.6875}; code $\Delta V = +0.9259$; \textbf{\texttt{0.9585x} tokens} & \textbf{Pareto-Dominant, Statistically Null on $V$} \\
@@ -96,7 +96,7 @@ In \textbf{V2}, we replaced expensive LLM pre-committers with zero-token determi
 \item \textbf{V1-A Dev Pilot (\texttt{results/v2\_v1a\_dev3\_report.json}, \$0.4323 USD):}
   \begin{itemize}[leftmargin=1.4em,itemsep=2pt]
   \item Tested \texttt{S0G} and \texttt{S\_v2} against \texttt{S0} on \texttt{dev\_s1[0:3]}: on \texttt{P0} pools ($n=3$), \texttt{C1a (S0G+P0)} achieved \texttt{93.3333} (\texttt{Regret=0.0}, \texttt{34,638} sel tokens) vs \texttt{C0 (S0+P0)} \texttt{90.0} (\texttt{Regret=3.3333}, \texttt{35,077} sel tokens) and \texttt{C1b (S\_v2+P0)} \texttt{90.0} (\texttt{35,052} sel tokens) --- rescuing \texttt{sc\_dev\_02\_cron\_next} by rejecting \texttt{agg2} (\texttt{0.0}, \texttt{IndentationError}) and picking \texttt{base1} (\texttt{100.0}) over \texttt{S0}'s choice \texttt{base2} (\texttt{90.0}).
-  \item Identified two engineering flaws fixed prior to V2-Final: (i) benign \texttt{except ValueError: pass  \# ...} triggered regex \texttt{pass\_comment} (replaced by AST \texttt{pass\_stub}); (ii) \texttt{--strict-edits} aborted on partial hallucinated keys like \texttt{C4\_coding\_contract.md} (relaxed to abort only on total silent drops \texttt{raw\_keys > 0 and applied\_keys == 0}, logging partial drops).
+  \item Identified two engineering flaws fixed prior to V2-Final: (i) benign \texttt{except ValueError: pass  \# ...} triggered regex \texttt{pass\_comment} (replaced by AST \texttt{pass\_stub}); (ii) \texttt{--strict-edits} aborted on hallucinated keys such as \texttt{C4\_coding\_contract.md} (relaxed to abort only on total silent drops \texttt{raw\_keys > 0 and applied\_keys == 0}, logging partial drops).
   \item \texttt{S0G} cleanly outperformed \texttt{S\_v2} in token-efficiency and regret, motivating the \textbf{V2-Final} frozen comparison of \texttt{C1\_Clean (S0G + P0\_L2)} vs \texttt{C0 (S0 + P0)}.
   \end{itemize}
 \end{enumerate}
@@ -167,7 +167,7 @@ Position \texttt{8..11} & 8 & \textbf{90.4167} & 87.5000 & -2.9167 \texttt{[-6.6
 \end{table}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=3pt]
-\item \textbf{Pareto efficiency (\texttt{0.9585x} tokens, $\le 1.05\text{x}$ pre-registered target):} \texttt{C1\_Clean} used \textbf{4.15\% fewer total tokens} than \texttt{C0} (\texttt{2,113,641} vs \texttt{2,255,817} tokens; \texttt{\$1.3831} vs \texttt{\$1.4765}), driven by empty durable \texttt{EXPERIENCE.md} preventing late-stream prompt bloat in \texttt{Propose} (\texttt{0.9726x} at pos \texttt{0..3} $\to$ \texttt{0.9863x} at pos \texttt{4..7} $\to$ \textbf{\texttt{0.9169x}} at pos \texttt{8..11}) and fewer candidates mounted when \texttt{G\_hard} rejected broken deliverables.
+\item \textbf{Pareto efficiency (\texttt{0.9585x} tokens, $\le 1.05\text{x}$ pre-registered target):} \texttt{C1\_Clean} used \textbf{4.15\% fewer total tokens} than \texttt{C0} (\texttt{2,113,641} vs \texttt{2,255,817} tokens; \texttt{\$1.3831} vs \texttt{\$1.4765}), driven by an empty durable \texttt{EXPERIENCE.md} preventing late-stream prompt bloat in \texttt{Propose} (\texttt{0.9726x} at pos \texttt{0..3} $\to$ \texttt{0.9863x} at pos \texttt{4..7} $\to$ \textbf{\texttt{0.9169x}} at pos \texttt{8..11}) and fewer candidates mounted when \texttt{G\_hard} rejected broken deliverables.
 \item \textbf{Pool collapse \& ceiling:} \texttt{pool\_collapse\_rate} was \texttt{0.2500} (\texttt{C1\_Clean}) vs \texttt{0.2917} (\texttt{C0}); \texttt{reg\_rate\_stock} was \texttt{0.0833} (\texttt{C1\_Clean}) vs \texttt{0.0417} (\texttt{C0}).
 \end{itemize}
 
@@ -255,7 +255,7 @@ Position \texttt{8..11} & 8 & \textbf{90.4167} & 87.5000 & -2.9167 \texttt{[-6.6
 
 \section{Level-2 \texttt{EXPERIENCE.md} Contamination Audit (\texttt{C0} vs \texttt{C1\_Clean})}
 
-Evaluating every durable \texttt{EXPERIENCE.md} entry against winner origin and harness diff metrics (\texttt{files\_modified}, \texttt{max\_component\_expansion\_ratio}) reveals \textbf{100\% library contamination in \texttt{C0} vs 0\% in \texttt{C1\_Clean}} (exact two-sided Fisher test: $p = 2 \cdot \binom{24}{24}\binom{24}{0} / \binom{48}{24} = 2 / 32{,}247{,}603{,}683{,}100 = \mathbf{6.202 \times 10^{-14}}$, one-sided $3.101 \times 10^{-14}$):
+Evaluating every durable \texttt{EXPERIENCE.md} entry against ground-truth winner origin and diff metrics (\texttt{files\_modified}, \texttt{max\_component\_expansion\_ratio}) reveals \textbf{100\% library contamination in \texttt{C0} vs 0\% in \texttt{C1\_Clean}} (exact two-sided Fisher test: $p = 2 \cdot \binom{24}{24}\binom{24}{0} / \binom{48}{24} = 2 / 32{,}247{,}603{,}683{,}100 = \mathbf{6.202 \times 10^{-14}}$, one-sided $3.101 \times 10^{-14}$):
 
 \begin{table}[H]
 \centering
@@ -299,7 +299,7 @@ Evaluating every durable \texttt{EXPERIENCE.md} entry against winner origin and 
 
 \begin{tcolorbox}[colback=BoxBg,colframe=BoxBorder,title={\textbf{Honest Trade-off Note}},fonttitle=\small,boxrule=0.7pt]
 \small
-Because \texttt{P0\_L2} leaves Level-1 unconstrained (\texttt{agg} composers routinely expand \texttt{1} file by $>2.5\text{x}$ or edit $>2$ files), \texttt{L2-Gate 2} + \texttt{L2-Gate 3} blocked all 24 entries (\texttt{0/24} durable admission). Clean non-zero cross-task transfer requires Level-1 parsimony (\texttt{P\_v2} / $M_{\max}=2$ \& expansion caps) so \textit{valid minimal edits} can pass \texttt{L2-Gate 3}.
+Because \texttt{P0\_L2} leaves Level-1 unconstrained (\texttt{agg} composers routinely expand \texttt{1} file by $>2.5\text{x}$ or edit $>2$ files), \texttt{L2-Gate 2} + \texttt{L2-Gate 3} blocked all 24 entries (\texttt{0/24} durable admissions). Clean non-zero cross-task transfer requires Level-1 parsimony (\texttt{P\_v2} / $M_{\max}=2$ \& expansion caps) so \textit{valid minimal edits} can pass \texttt{L2-Gate 3}.
 \end{tcolorbox}
 
 \begin{figure}[H]

@@ -15,7 +15,7 @@
 
 ## Abstract
 
-We audited and redesigned the recursive self-improving agent architecture **Harness²** ([`google-research/harness2`](https://github.com/google-research/harness2), `arXiv:2610.14224v1`) across a 27-task stratified MVP benchmark (`dev=9`, `test=18`, `eval_hidden/` physically isolated) using a frozen executor (`google/gemini-3.5-flash-lite`, `reasoning_effort=low`, `k=2`, `4k=8` rollouts/task).
+We audited and redesigned the recursive self-improving agent architecture **Harness²** ([`google-research/harness2`](https://github.com/google-research/harness2), `arXiv:2610.14224v1`) across a 27-task stratified MVP benchmark (`dev=9`, `test=18`, with `eval_hidden/` physically isolated) using a frozen executor (`google/gemini-3.5-flash-lite`, `reasoning_effort=low`, `k=2`, `4k=8` rollouts/task).
 
 In **V1**, two LLM-heavy interventions (`S1`/`S2` 3-stage adaptive selector and `P1` regex-gated `SKEP` + prohibitive-line Level-2 quarantine) failed pre-registered Go/No-Go gates (`NO-GO`) while revealing three failure modes: (1) uncompilable syntax/import crashes (`score=0.0`) and `NameError` regressions (`score=33.33`) selected by the blind lexicographic selector `S0` over `100.0` base rollouts; (2) *pool collapse* (`25.0%` in Q5) driven by positive complexity bloat (`3–8` modified files, up to `11.36x` expansion) rather than prohibitive wording (`skep_activated=0/12`); and (3) blind Level-2 reflection writing `verdict=supported` entries into `EXPERIENCE.md` from broken, zero-diff, and bloated runs.
 
@@ -27,7 +27,7 @@ In **V2**, we replaced expensive LLM pre-committers with **zero-token determinis
 
 | Arm / Cohort | Scope | Mean Score `V` | Mean Regret | Token Ratio vs `C0` | Durable `EXPERIENCE.md` Contamination | Verdict |
 |---|---|---:|---:|---:|---:|---|
-| **`C0` (`S0 + P0`)** | Holdout (`n=24`) | 91.2500 | 2.5694 | `1.0000x` (`91,879`/step) | **24 / 24** (`18` 0-diff, `6` bloated) | Baseline |
+| **`C0` (`S0 + P0`)** | Holdout (`n=24`) | 91.2500 | 2.5694 | `1.0000x` (`91,879`/step) | **24 / 24** (`18` zero-diff, `6` bloated) | Baseline |
 | **`C0_offline_S0G`** | Same-pool (`n=24`) | **92.0139** | **1.8056** | `1.0039x` (`92,241`/step) | — | `+0.7639` (`2` wins / `0` losses, `p=0.50`) |
 | **`C1_Clean` (`S0G + P0_L2`)** | Holdout (`n=24`) | **91.6667** | **2.0833** | **`0.9585x`** (**`0.9335x`** code) | **0 / 24** (`17` L2-G2, `7` L2-G3; Fisher `p=6.202e-14`) | **Pareto-Dominant, Null on `V` (`p=0.6875`)** |
 | **Safety Audit (`G_hard` + `F_static`)** | `416` cands (`V0+V1A+V2`) | — | — | `0` LLM tokens | `18/18` (`100%`) `V=0` caught; `0/17` FR; `0/234` `symtable` FP | **100% Safe & Zero-FP** |
@@ -46,7 +46,7 @@ In **V2**, we replaced expensive LLM pre-committers with **zero-token determinis
 ├── LICENSE                          # MIT License
 ├── protocol.md                      # Pre-registered experimental protocol (H1-H3, N1-N5)
 ├── queue.json                       # Autonomous experiment queue & verified run ledger
-├── requirements.txt                 # matplotlib & numpy (core src/ and tests/ are stdlib-only)
+├── requirements.txt                 # matplotlib & numpy (core src/ and tests/ use stdlib only)
 ├── .env.example                     # API key template (OPENROUTER_API_KEY, GEMINI_API_KEY)
 ├── benchmarks/mvp/                  # 27-task stratified benchmark (dev=9, test=18)
 ├── eval_hidden/                     # Physically isolated evaluators & reference probes

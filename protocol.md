@@ -1,64 +1,64 @@
-# Protocolo Experimental: Selección Multicriterio Adaptativa y Disenso Estructurado en Harness²
+# Experimental Protocol: Adaptive Multi-Criteria Selection and Structured Dissent in Harness²
 
-**Base teórica:** *Harness²: Recursive Agent Harnessing for an Open World* (`arXiv:2610.14224v1`, Oct 2026; `github.com/google-research/harness2`).  
-**Versión del protocolo:** `v1.0-pre-registration` (congelar antes de correr el split de test).  
-**Principio rector:** Cero *ground truth*, cero acceso a rúbricas/tests ocultos (*anti-leakage guard* estricto), control estricto de presupuesto total de tokens (frontera de Pareto) e hipótesis explícitamente falsables.
-
----
-
-## 1. Problema y Alineación Exacta con Harness²
-
-En Harness², un agente con pesos congelados $M$ se parametriza como $A(\cdot; M, H)$ sobre $K=8$ componentes editables (C1–C8). En el Nivel 1 (*task-level*), el paso contrastivo $\Phi(q_t, H, E; R_t) = \text{Propose (INV + DOM)} \to \text{Probe} \to \text{Compose}$ se escala por presupuesto $k$ en paralelo (Ec. 2) o en secuencia (Ec. 3). Para $k > 1$, un **Selector ciego** (Prompt 5, Apéndice H) elige un único entregable $y_{\text{sel}} \in \mathcal{C}_t$ entre los $n$ resultados anonimizados (que ya incluyen corridas del harness base $H_0$ y los sucesores $H_j'$). En el Nivel 2 (*harnessing-level*), $R_{t+1} = \text{Update}(R_t, H_t^\star, D_t)$ (Prompt 6) actualiza la biblioteca de experiencia (`EXPERIENCE.md` + árbol ejecutable).
-
-Este protocolo ataca dos modos de falla documentados en el **Apéndice E (p. 25–26)** del paper original:
-
-1. **Modo de falla A — Selector Mismatch (rigidez lexicográfica):** Prompt 5 aplica un orden lexicográfico estricto `DELIVERY > CONFORMANCE > FIDELITY > INTERNAL CONSISTENCY > OPERATIONAL FITNESS > FINISH`. Cuando una tarea premia cobertura sustantiva, el selector penaliza desvíos menores de forma o precisión conservadora por encima de diferencias masivas de cobertura (ej. `LAB tax · transfer pricing`: $54 \to 26$, $-28$; `WB-CODE python_port · blog_tags`: $96 \to 55$, $-41$; `WB-WEB ui-state-rebuild`: $100 \to 70$, $-30$).
-2. **Modo de falla B — Pool Poisoning / Over-Constraining Edits:** Una premisa falsa o prohibición rígida introducida en las ediciones (ej. `WB-CODE security · header injection`: *"keep key = name storage; it must not be 'fixed'"*, $50 \to 42$, $-8$, mientras una corrida stock sacó $83$; `WB-CODE performance · validator cache`: $75 \to 64$, $-11$) se propaga a la intersección de todos los candidatos editados, comprimiendo el techo del pool por debajo del harness base.
+**Theoretical basis:** *Harness²: Recursive Agent Harnessing for an Open World* (`arXiv:2610.14224v1`, Oct 2026; `github.com/google-research/harness2`).  
+**Protocol version:** `v1.0-pre-registration` (frozen prior to running the test split).  
+**Guiding principle:** Zero ground truth, zero access to hidden rubrics or tests (strict anti-leakage guard), strict control of total token budget (Pareto frontier), and explicitly falsifiable hypotheses.
 
 ---
 
-## 2. Mejora 1: Selector Adaptativo Multicriterio con Compromiso Previo (`S1` / `S2`)
+## 1. Problem Statement and Exact Alignment with Harness²
 
-### 2.1 Arquitectura en 2 Etapas + Agregación Determinista
+In Harness², an agent with frozen weights $M$ is parameterized as $A(\cdot; M, H)$ over $K=8$ editable components (C1–C8). At Level 1 (*task-level*), the contrastive step $\Phi(q_t, H, E; R_t) = \text{Propose (INV + DOM)} \to \text{Probe} \to \text{Compose}$ scales by budget $k$ in parallel (Eq. 2) or sequentially (Eq. 3). For $k > 1$, a **blind Selector** (Prompt 5, Appendix H) chooses a single deliverable $y_{\text{sel}} \in \mathcal{C}_t$ among $n$ anonymized outputs (which already include runs of the base harness $H_0$ and successors $H_j'$). At Level 2 (*harnessing-level*), $R_{t+1} = \text{Update}(R_t, H_t^\star, D_t)$ (Prompt 6) updates the experience library (`EXPERIENCE.md` + executable tree).
 
-Para evitar la **asimetría de verificación** y el sesgo de anclaje (*plausibility anchoring*) documentados en jueces LLM sin referencia, separamos la selección en **dos etapas físicamente aisladas** seguidas de una **regla de decisión determinista en Python**:
+This protocol targets two failure modes documented in **Appendix E (pp. 25–26)** of the original paper:
+
+1. **Failure Mode A — Selector Mismatch (lexicographic rigidity):** Prompt 5 enforces a strict lexicographic ordering `DELIVERY > CONFORMANCE > FIDELITY > INTERNAL CONSISTENCY > OPERATIONAL FITNESS > FINISH`. When a task rewards substantive coverage, the selector penalizes minor formatting deviations or conservative precision above massive coverage gaps (e.g., `LAB tax · transfer pricing`: $54 \to 26$, $-28$; `WB-CODE python_port · blog_tags`: $96 \to 55$, $-41$; `WB-WEB ui-state-rebuild`: $100 \to 70$, $-30$).
+2. **Failure Mode B — Pool Poisoning / Over-Constraining Edits:** A false premise or rigid prohibition introduced in edits (e.g., `WB-CODE security · header injection`: *"keep key = name storage; it must not be 'fixed'"*, $50 \to 42$, $-8$, whereas a stock run scored $83$; `WB-CODE performance · validator cache`: $75 \to 64$, $-11$) propagates to the intersection of all edited candidates, compressing the pool ceiling below the base harness.
+
+---
+
+## 2. Improvement 1: Adaptive Multi-Criteria Selector with Pre-Commitment (`S1` / `S2`)
+
+### 2.1 Two-Stage Architecture + Deterministic Aggregation
+
+To avoid **verification asymmetry** and **plausibility anchoring** bias documented in reference-free LLM judges, we split selection into **two physically isolated stages** followed by a **deterministic Python decision rule**:
 
 ```text
-[Etapa 1: Δ(q_t, S_t)]  (context/candidates/ NO MONTADO — aislamiento físico)
-  Entrada:  context/task.md + context/source/
-  Salida:   precommit_spec.json  (U_hard, U_cov, τ)
+[Stage 1: Δ(q_t, S_t)]  (context/candidates/ NOT MOUNTED — physical isolation)
+  Input:   context/task.md + context/source/
+  Output:  precommit_spec.json  (U_hard, U_cov, τ)
 
-[Etapa 2: Blind Multi-Criteria Evaluator]  (candidatos anonimizados y barajados)
-  Entrada:  context/task.md + context/source/ + precommit_spec.json + context/candidates/<id>.md
-  Salida:   scores_matrix.json   (vector s(y) y evidencia por candidato)
+[Stage 2: Blind Multi-Criteria Evaluator]  (anonymized & shuffled candidates)
+  Input:   context/task.md + context/source/ + precommit_spec.json + context/candidates/<id>.md
+  Output:  scores_matrix.json   (vector s(y) and per-candidate evidence)
 
-[Etapa 3: Deterministic Aggregator (Python, 0 tokens)]
-  Entrada:  precommit_spec.json + scores_matrix.json + modo {S1 | S2}
-  Salida:   <why>...</why> + ```choice\n<id>\n``` (100% compatible con core/selection.py)
+[Stage 3: Deterministic Aggregator (Python, 0 tokens)]
+  Input:   precommit_spec.json + scores_matrix.json + mode {S1 | S2}
+  Output:  <why>...</why> + ```choice\n<id>\n``` (100% compatible with core/selection.py)
 ```
 
-**Ventajas científicas de desacoplar la agregación en Python:**
-1. Elimina el sesgo aritmético o las anulaciones implícitas del LLM al combinar pesos.
-2. Permite auditar `S1` (pesos fijos) y `S2` (pesos adaptativos) con trazabilidad exacta y cero costo adicional de inferencia sobre la misma matriz evaluada.
-3. Mantiene la interfaz exacta de salida de Prompt 5 (`<why>` + bloque `choice`).
+**Scientific advantages of decoupling aggregation in Python:**
+1. Eliminates arithmetic errors or implicit weight overrides by the LLM when combining criteria.
+2. Enables exact, reproducible auditing of both `S1` (fixed weights) and `S2` (adaptive weights) over the same evaluated matrix at zero additional inference cost.
+3. Preserves the exact output interface of Prompt 5 (`<why>` + `choice` block).
 
 ---
 
-### 2.2 Algoritmo y Schema de Etapa 1: $\Delta(q_t, S_t)$
+### 2.2 Stage 1 Algorithm and Schema: $\Delta(q_t, S_t)$
 
-**Restricción de anti-sobre-descomposición (defensa contra Falla N4):**
-- $|U_{\text{hard}}| \le 10$ (solo restricciones explícitamente declaradas en `context/task.md`).
-- $3 \le |U_{\text{cov}}| \le 12$ (sub-requisitos sustantivos no redundantes, cada uno anclado a una cita textual de `task.md` o a un archivo de `context/source/`).
-- $\tau(q_t) \in \{0.0, 0.25, 0.5, 0.75, 1.0\}$ derivado únicamente de 4 indicadores observables binarios/ordinales del enunciado (para reducir varianza):
-  1. `has_exact_schema_or_api`: ¿exige nombres exactos de columnas, rutas, claves, firmas de función o formato máquina?
-  2. `has_deterministic_io`: ¿la corrección se define por una transformación/código verificable contra especificaciones exactas?
-  3. `has_open_multi_issue_analysis`: ¿pide identificar hallazgos, riesgos, recomendaciones o síntesis sobre un dossier amplio?
-  4. `has_source_breadth`: ¿`context/source/` contiene múltiples documentos/entidades que deben cubrirse exhaustivamente?
+**Anti-over-decomposition constraint (defense against Failure N4):**
+- $|U_{\text{hard}}| \le 10$ (only constraints explicitly stated in `context/task.md`).
+- $3 \le |U_{\text{cov}}| \le 12$ (non-redundant substantive sub-requirements, each anchored to an exact quote from `task.md` or a file in `context/source/`).
+- $\tau(q_t) \in \{0.0, 0.25, 0.5, 0.75, 1.0\}$ derived solely from 4 observable binary/ordinal indicators from the prompt (to minimize variance):
+  1. `has_exact_schema_or_api`: does it require exact column names, paths, keys, function signatures, or machine-parsed format?
+  2. `has_deterministic_io`: is correctness defined by a transformation/code artifact verifiable against exact specifications?
+  3. `has_open_multi_issue_analysis`: does it ask to identify findings, risks, recommendations, or synthesis over a broad dossier?
+  4. `has_source_breadth`: does `context/source/` contain multiple documents/entities that must be covered exhaustively?
 
-  Definición determinista de $\tau$ a partir de las 4 señales (calculada en Python o verificada contra el JSON de $\Delta$):
+  Deterministic definition of $\tau$ from the 4 signals (computed in Python or verified against the $\Delta$ JSON):
   $$\tau_{\text{raw}} = \frac{(1 - I_{\text{schema}}) + (1 - I_{\text{det}}) + I_{\text{open}} + I_{\text{breadth}}}{4} \in \{0.0, 0.25, 0.5, 0.75, 1.0\}$$
 
-#### Schema JSON obligatorio de `precommit_spec.json`
+#### Mandatory JSON Schema for `precommit_spec.json`
 
 ```json
 {
@@ -75,21 +75,21 @@ Para evitar la **asimetría de verificación** y el sesgo de anclaje (*plausibil
     {
       "id": "H1",
       "kind": "delivery | schema | interface",
-      "requirement": "Descripción concisa de la restricción dura",
-      "anchor": "task.md: cita breve exacta"
+      "requirement": "Concise description of the hard constraint",
+      "anchor": "task.md: exact short quote"
     }
   ],
   "U_cov": [
     {
       "id": "C1",
-      "requirement": "Sub-requisito sustantivo observable que debe cubrirse",
-      "anchor": "task.md o context/source/<archivo>"
+      "requirement": "Observable substantive sub-requirement that must be covered",
+      "anchor": "task.md or context/source/<file>"
     }
   ]
 }
 ```
 
-#### Prompt Exacto — Etapa 1: `PROMPT_DELTA`
+#### Exact Prompt — Stage 1: `PROMPT_DELTA`
 
 ```text
 You are preparing an objective, observable checklist BEFORE seeing any candidate answers.
@@ -121,48 +121,48 @@ Output ONLY a single valid ```json ... ``` block with keys:
 `schema_version` ("delta-v1"), `task_signals`, `U_hard`, `U_cov`.
 ```
 
-*(Nota: `tau` y `task_regime` se computan en Python desde `task_signals` para garantizar consistencia matemática exacta: `strict_contract` si $\tau \le 0.25$, `mixed` si $\tau = 0.5$, `open_analysis` si $\tau \ge 0.75$.)*
+*(Note: `tau` and `task_regime` are computed in Python from `task_signals` to guarantee exact mathematical consistency: `strict_contract` if $\tau \le 0.25$, `mixed` if $\tau = 0.5$, and `open_analysis` if $\tau \ge 0.75$.)*
 
 ---
 
-### 2.3 Algoritmo y Prompt de Etapa 2: Evaluador Ciego Multicriterio
+### 2.3 Stage 2 Algorithm and Prompt: Blind Multi-Criteria Evaluator
 
-Para cada candidato anonimizado $y \in \mathcal{C}_t$, el evaluador juzga sobre el `precommit_spec.json` congelado (sin saber si $y$ vino de $H_0$, $H_j'$ o $H_{\text{skep}}'$):
+For each anonymized candidate $y \in \mathcal{C}_t$, the evaluator scores against the frozen `precommit_spec.json` (without knowing whether $y$ came from $H_0$, $H_j'$, or $H_{\text{skep}}'$):
 
-- **Puerta de viabilidad mínima** $g(y) \in \{0, 1\}$:
-  - $g(y) = 1$ si y solo si los entregables solicitados existen en la forma básica utilizable (no está vacío, corrupto, ni ausente). Desvíos menores de columnas o acabado **no** apagan $g(y)$; se capturan en $s_{\text{conf}}(y)$ y $s_{\text{fit}}(y)$.
-- **Checklist de cobertura anclada a fuente** sobre cada $u_i \in U_{\text{cov}}$:
-  - `status` $\in \{\text{verified}, \text{partial}, \text{missing}, \text{contradicted}\}$, mapeado deterministamente a $\{1.0, 0.5, 0.0, 0.0\}$.
-  - Para marcar `verified`, el evaluador debe citar el respaldo en `context/source/` o la verificación observable en `y`.
+- **Minimum viability gate** $g(y) \in \{0, 1\}$:
+  - $g(y) = 1$ if and only if the requested deliverables exist in basic usable form (not empty, corrupted, or missing). Minor column or finishing deviations do **not** zero out $g(y)$; they are captured in $s_{\text{conf}}(y)$ and $s_{\text{fit}}(y)$.
+- **Source-anchored coverage checklist** over each $u_i \in U_{\text{cov}}$:
+  - `status` $\in \{\text{verified}, \text{partial}, \text{missing}, \text{contradicted}\}$, deterministically mapped to $\{1.0, 0.5, 0.0, 0.0\}$.
+  - To mark `verified`, the evaluator must cite supporting evidence in `context/source/` or observable verification in `y`.
   - $$s_{\text{cov}}(y) = \frac{1}{|U_{\text{cov}}|} \sum_{i=1}^{|U_{\text{cov}}|} c_i(y) \in [0, 1]$$
-- **Control explícito de Goodhart / alucinación / verbosity bias:**
-  - El evaluador cuenta $N_{\text{claims}}(y)$ (afirmaciones fácticas o técnicas específicas revisadas, al menos las asociadas a $U_{\text{cov}}$ y cifras/entidades clave) y $N_{\text{unsupported}}(y)$ (afirmaciones que contradicen `context/source/` o inventan datos concretos no respaldados):
+- **Explicit Goodhart / hallucination / verbosity-bias control:**
+  - The evaluator counts $N_{\text{claims}}(y)$ (specific factual or technical claims verified, at minimum those associated with $U_{\text{cov}}$ and key figures/entities) and $N_{\text{unsupported}}(y)$ (claims that contradict `context/source/` or fabricate unsupported specifics):
     $$p_{\text{halluc}}(y) = \frac{N_{\text{unsupported}}(y)}{\max(1, N_{\text{claims}}(y))} \in [0, 1]$$
-  - **Cobertura efectiva acoplada:**
+  - **Coupled effective coverage:**
     $$s_{\text{cov}}^{\text{eff}}(y) = s_{\text{cov}}(y) \cdot \max\!\big(0,\; 1 - \lambda_h \, p_{\text{halluc}}(y)\big)$$
-  - **Fidelidad** $s_{\text{fid}}(y) \in [0, 1]$ (precisión factual contra `context/source/`).
-  - **Conformidad** $s_{\text{conf}}(y) \in [0, 1]$ (adherencia a $U_{\text{hard}}$; penaliza desvíos explícitos de contrato/esquema, no penaliza estructura neutra donde `task.md` calla).
-  - **Consistencia interna** $s_{\text{cons}}(y) \in [0, 1]$ (coherencia de totales, referencias y código consigo mismo).
-  - **Aptitud operativa y acabado** $s_{\text{fit}}(y) \in [0, 1]$ (ausencia de placeholders/TODOs, utilizabilidad real por el consumidor final).
+  - **Fidelity** $s_{\text{fid}}(y) \in [0, 1]$ (factual accuracy against `context/source/`).
+  - **Conformance** $s_{\text{conf}}(y) \in [0, 1]$ (adherence to $U_{\text{hard}}$; penalizes explicit contract/schema violations, never penalizes neutral structure where `task.md` is silent).
+  - **Internal consistency** $s_{\text{cons}}(y) \in [0, 1]$ (self-consistency of totals, references, and code).
+  - **Operational fitness and finish** $s_{\text{fit}}(y) \in [0, 1]$ (absence of placeholders/TODOs, ready for immediate downstream use).
 
-#### Reglas de Decisión Deterministas (Etapa 3, Python)
+#### Deterministic Decision Rules (Stage 3, Python)
 
-Sea $\mathcal{C}_t^+ = \{y \in \mathcal{C}_t : g(y) = 1\}$ (si $\mathcal{C}_t^+ = \emptyset$, se evalúa sobre $\mathcal{C}_t$). Definimos $\mathbf{s}(y) = \big(s_{\text{conf}}(y),\, s_{\text{fid}}(y),\, s_{\text{cov}}^{\text{eff}}(y),\, s_{\text{cons}}(y),\, s_{\text{fit}}(y)\big)^\top$.
+Let $\mathcal{C}_t^+ = \{y \in \mathcal{C}_t : g(y) = 1\}$ (if $\mathcal{C}_t^+ = \emptyset$, evaluation falls back to $\mathcal{C}_t$). Define $\mathbf{s}(y) = \big(s_{\text{conf}}(y),\, s_{\text{fid}}(y),\, s_{\text{cov}}^{\text{eff}}(y),\, s_{\text{cons}}(y),\, s_{\text{fit}}(y)\big)^\top$.
 
-- **`S0` (Baseline):** Prompt 5 lexicográfico original (sin Etapa 1 ni Etapa 3).
-- **`S1` (Ponderado fijo):**
+- **`S0` (Baseline):** Original lexicographic Prompt 5 (no Stage 1 or Stage 3).
+- **`S1` (Fixed-weight):**
   $$J_{\text{S1}}(y) = \mathbf{w}_{\text{fixed}}^\top \mathbf{s}(y) - \gamma \, p_{\text{halluc}}(y)$$
-  Prior a priori antes del dev split: $\mathbf{w}_{\text{fixed}} = (0.25, 0.25, 0.30, 0.10, 0.10)$, $\lambda_h = 1.5$, $\gamma = 0.25$.
-- **`S2` (Adaptativo por $\tau(q_t)$):**
+  Pre-dev-split a priori prior: $\mathbf{w}_{\text{fixed}} = (0.25, 0.25, 0.30, 0.10, 0.10)$, $\lambda_h = 1.5$, $\gamma = 0.25$.
+- **`S2` ($\tau(q_t)$-adaptive):**
   $$\mathbf{w}(\tau) = (1 - \tau)\,\mathbf{w}_{\text{strict}} + \tau\,\mathbf{w}_{\text{open}}$$
   $$J_{\text{S2}}(y; q_t) = \mathbf{w}(\tau(q_t))^\top \mathbf{s}(y) - \gamma \, p_{\text{halluc}}(y)$$
-  Priors a priori (calibrables **únicamente** en el dev split de 8 tareas y luego congelados por SHA-256):
-  - $\mathbf{w}_{\text{strict}} = (0.35,\; 0.30,\; 0.15,\; 0.10,\; 0.10)$ (contratos/código/esquemas estrictos)
-  - $\mathbf{w}_{\text{open}}   = (0.10,\; 0.25,\; 0.45,\; 0.10,\; 0.10)$ (análisis/auditoría/cobertura abierta)
+  A priori priors (calibratable **only** on the dev split and then frozen by SHA-256):
+  - $\mathbf{w}_{\text{strict}} = (0.35,\; 0.30,\; 0.15,\; 0.10,\; 0.10)$ (strict contracts/code/schemas)
+  - $\mathbf{w}_{\text{open}}   = (0.10,\; 0.25,\; 0.45,\; 0.10,\; 0.10)$ (open analysis/audit/coverage)
   - $\lambda_h = 1.5$, $\gamma = 0.25$.
-  - **Desempate determinista:** si $|J(y_a) - J(y_b)| < 0.02$, preferir mayor $s_{\text{fid}}$, luego mayor $s_{\text{conf}}$, luego menor longitud en tokens (anti-verbosity tie-breaker).
+  - **Deterministic tie-breaker:** if $|J(y_a) - J(y_b)| < 0.02$, prefer higher $s_{\text{fid}}$, then higher $s_{\text{conf}}$, then shorter token/character length (anti-verbosity tie-breaker).
 
-#### Prompt Exacto — Etapa 2: `PROMPT_EVALUATOR_MC`
+#### Exact Prompt — Stage 2: `PROMPT_EVALUATOR_MC`
 
 ```text
 You are scoring n anonymized candidate deliverables against the request, source material, and a pre-committed observable checklist.
@@ -217,21 +217,21 @@ Output ONLY a single valid ```json ... ``` block:
 
 ---
 
-## 3. Mejora 2: Defensa contra Envenenamiento del Pool (`P1`: `SKEP` + Cuarentena Nivel 2)
+## 3. Improvement 2: Pool-Poisoning Defense (`P1`: `SKEP` + Level-2 Quarantine)
 
-### 3.1 Principio de Iso-Presupuesto (Cero Rollouts Extra)
+### 3.1 Iso-Budget Principle (Zero Extra Rollouts)
 
-En recursión paralela con presupuesto $k$ (Ec. 2), Harness² ejecuta $k$ rollouts base, $2k$ probes (`INV_1..k`, `DOM_1..k`) y $k$ sesiones `Compose_1..k` (cada una seguida de 1 ejecución). Total = $4k$ rollouts de agente.
+Under parallel recursion with budget $k$ (Eq. 2), Harness² executes $k$ base rollouts, $2k$ probes (`INV_1..k`, `DOM_1..k`), and $k$ `Compose_1..k` sessions (each followed by 1 rollout). Total = $4k$ agent rollouts.
 
-Para evitar cualquier ventaja artificial por mayor cómputo, **`P1` mantiene exactamente $4k$ rollouts** sustituyendo una fracción fija de slots por disenso estructurado:
-- **Para $k \ge 4$ (configuración principal, $k=4$):**
-  1. **En `Propose` (`DOM_k`, 1 de $k$ slots DOM):** corre en modo **Skeptical Library Proposer (`SKEP-PROPOSE`)**: se le oculta o marca en cuarentena toda regla prohibitiva/invariante heredada de `R_t` (`EXPERIENCE.md`), forzando al menos un candidato DOM que razone directamente desde $B_t$ y $(q_t, S_t)$ sin premisas heredadas.
-  2. **Extractor determinista de consenso restrictivo (Python, 0 tokens LLM):** antes de `Compose`, un script `extract_shared_constraints.py` hace `diff` de cada candidato en $\mathcal{P}_t$ contra `context/base_harness/`, detecta cláusulas prescriptivas/prohibitivas (patrones imperativos negativos: `must not`, `never`, `do not fix`, `do not change`, `keep ... unchanged`, `preserve literal`, `forbid`, etc.), calcula su frecuencia de aparición en $\mathcal{P}_t$, y genera `context/shared_constraints.json` con toda regla que aparezca en $\ge 50\%$ de los candidatos editados (o en $\ge 2$ candidatos de dimensiones distintas).
-  3. **En `Compose` (`Compose_k`, 1 de $k$ slots Compose):** corre en modo **Skeptical / Ablative Composer (`SKEP-COMPOSE`)** usando `PROMPT_SKEP_COMPOSE`. Su mandato es construir $H_k' = H_{\text{skep}}'$ **ablatando o relajando** las restricciones de alto consenso listadas en `shared_constraints.json`, especialmente aquellas que contradicen el comportamiento de alguna corrida base $b \in B_t$ que sí entregó un artefacto válido.
-- **Para $k = 2$ (punto de sensibilidad para medir Falla N3):** solo se activa `SKEP-COMPOSE` en `Compose_2` (si `shared_constraints.json` detecta al menos 1 restricción de alto consenso; si está vacío, cae de vuelta a Prompt 3 estándar para minimizar el costo de oportunidad).
-- **En recursión secuencial (Ec. 3):** si una restricción prohibitiva sobrevive 2 pasos consecutivos sin evidencia contrastiva de ganancia sobre $B_t$, el paso $r$ ejecuta un paso `SKEP` ablativo que la elimina y compara.
+To prevent any artificial compute advantage, **`P1` preserves exactly $4k$ rollouts** by replacing a fixed fraction of slots with structured dissent:
+- **For $k \ge 4$ (primary configuration, $k=4$):**
+  1. **In `Propose` (`DOM_k`, 1 of $k$ DOM slots):** runs in **Skeptical Library Proposer (`SKEP-PROPOSE`)** mode: any prohibitive/invariance rule inherited from `R_t` (`EXPERIENCE.md`) is hidden or quarantined, forcing at least one DOM candidate to reason directly from $B_t$ and $(q_t, S_t)$ without inherited premises.
+  2. **Deterministic restrictive-consensus extractor (Python, 0 LLM tokens):** prior to `Compose`, `extract_shared_constraints.py` diffs every candidate in $\mathcal{P}_t$ against `context/base_harness/`, detects prescriptive/prohibitive clauses (negative imperative patterns: `must not`, `never`, `do not fix`, `do not change`, `keep ... unchanged`, `preserve literal`, `forbid`, etc.), computes their appearance frequency in $\mathcal{P}_t$, and emits `context/shared_constraints.json` listing every rule appearing in $\ge 50\%$ of edited candidates (or in $\ge 2$ candidates across distinct dimensions).
+  3. **In `Compose` (`Compose_k`, 1 of $k$ Compose slots):** runs in **Skeptical / Ablative Composer (`SKEP-COMPOSE`)** mode using `PROMPT_SKEP_COMPOSE`. Its mandate is to construct $H_k' = H_{\text{skep}}'$ by **ablating or relaxing** high-consensus constraints listed in `shared_constraints.json`, especially those contradicting any base rollout $b \in B_t$ that delivered a valid artifact.
+- **For $k = 2$ (sensitivity point to measure Failure N3):** only `SKEP-COMPOSE` is activated in `Compose_2` (and only when `shared_constraints.json` detects at least 1 high-consensus constraint; if empty, it falls back to standard Prompt 3 to minimize opportunity cost).
+- **In sequential recursion (Eq. 3):** if a prohibitive constraint survives 2 consecutive steps without contrastive evidence of gain over $B_t$, step $r$ runs an ablative `SKEP` pass that removes it and compares.
 
-### 3.2 Prompt Exacto — `PROMPT_SKEP_COMPOSE`
+### 3.2 Exact Prompt — `PROMPT_SKEP_COMPOSE`
 
 ```text
 You are the SKEPTICAL / ABLATIVE Composer (slot k of k) for one piece of work.
@@ -261,9 +261,9 @@ In your single `<notes>` block, one line per decision:
 ablated|kept|revised|dropped -> <which edit or shared rule> -> <base-set pattern or trajectory contrast justifying why this rule was unverified or supported>
 ```
 
-### 3.3 Cuarentena de Reglas Prohibitivas en Nivel 2 (Extensión de Prompt 6)
+### 3.3 Level-2 Prohibitive-Rule Quarantine (Prompt 6 Extension)
 
-En `Update(R_t, H_t★, D_t)` (Prompt 6), se añade la siguiente **Puerta de Cuarentena** antes de escribir en `EXPERIENCE.md`:
+In `Update(R_t, H_t★, D_t)` (Prompt 6), the following **Quarantine Gate** is appended before writing to `EXPERIENCE.md`:
 
 ```text
 # PROHIBITIVE-RULE QUARANTINE GATE (MANDATORY)
@@ -274,51 +274,51 @@ Any edit that adds a prohibition, invariance lock, or anti-pattern ban ("must no
 
 ---
 
-## 4. Hipótesis Formales, Métricas y Criterios de Falsación
+## 4. Formal Hypotheses, Metrics, and Falsification Criteria
 
-Sea $V(y) \in [0, 100]$ el score offline real del evaluador del benchmark (**nunca visible al agente**).
+Let $V(y) \in [0, 100]$ be the true offline score from the benchmark evaluator (**never visible to the agent**).
 
-### 4.1 Hipótesis
-- **H1 (Selector Regret):** A presupuesto equivalente de tokens, `S2` reduce $\mathrm{Regret}_{\text{sel}}$ medio y mejora $\mathrm{CVaR}_{10\%}$ (cola de regresiones graves) respecto a `S0` en tareas abiertas/mixtas, con pérdida $\le 2.0$ pts en tareas de contrato estricto (margen de no-inferioridad). Además, `S2` supera a `S1` en el balance inter-estrato (validando el valor del router $\tau$).
-- **H2 (Anti-Poisoning):** A igual $k$, `P1` incrementa el techo del pool $V^*(\mathcal{C}_t) = \max_{y \in \mathcal{C}_t} V(y)$ en el estrato propenso a *over-constraining* y reduce `CollapseRate` respecto a `P0`, con costo de oportunidad neto $\ge 0$ en el conjunto completo.
-- **H3 (Sinergia en streams con Nivel 2):** En streams secuenciales mezclados con actualización de $R_t$, la ganancia de `(S2, P1)` respecto a `(S0, P0)` exhibe complementariedad positiva: `P1` evita el colapso del pool y la contaminación de $R_{t+1}$, y `S2` convierte ese techo mayor en mejor entregable final $V(y_{\text{sel}})$.
+### 4.1 Hypotheses
+- **H1 (Selector Regret):** At equivalent token budget, `S2` reduces mean $\mathrm{Regret}_{\text{sel}}$ and improves $\mathrm{CVaR}_{10\%}$ (tail of severe regressions) relative to `S0` on open/mixed tasks, with loss $\le 2.0$ pts on strict-contract tasks (non-inferiority margin). Furthermore, `S2` outperforms `S1` on cross-stratum balance (validating the $\tau$ router).
+- **H2 (Anti-Poisoning):** At equal $k$, `P1` raises the pool ceiling $V^*(\mathcal{C}_t) = \max_{y \in \mathcal{C}_t} V(y)$ on the over-constraining-prone stratum and lowers `CollapseRate` relative to `P0`, with net opportunity cost $\ge 0$ on the full set.
+- **H3 (Stream Synergy with Level 2):** In mixed sequential streams with $R_t$ updates, the gain of `(S2, P1)` over `(S0, P0)` exhibits positive complementarity: `P1` prevents pool collapse and $R_{t+1}$ contamination, and `S2` converts that higher ceiling into a better final deliverable $V(y_{\text{sel}})$.
 
-### 4.2 Definiciones de Métricas
+### 4.2 Metric Definitions
 1. **Oracle Pool Ceiling:** $V^*(\mathcal{C}_t) = \max_{y \in \mathcal{C}_t} V(y)$.
-2. **Selector Regret absoluto y normalizado:**
+2. **Absolute and Normalized Selector Regret:**
    $$\mathrm{Regret}_{\text{sel}}(t) = V^*(\mathcal{C}_t) - V(y_{\text{sel}}), \qquad \mathrm{Regret}_{\text{norm}}(t) = \frac{V^*(\mathcal{C}_t) - V(y_{\text{sel}})}{\max\!\big(10^{-6},\; V^*(\mathcal{C}_t) - \min_{y \in \mathcal{C}_t} V(y)\big)}$$
-3. **Tasa de Regresión vs. Stock y Riesgo de Cola:**
+3. **Regression Rate vs. Stock and Tail Risk:**
    $$\mathrm{RegRate}_{\text{stock}} = \frac{1}{T}\sum_{t=1}^T \mathbb{I}\!\big[V(y_{\text{sel}, t}) < \bar{V}(B_t) - 5\big], \qquad \mathrm{CVaR}_{10\%} = \mathbb{E}\!\big[\Delta_t \mid \Delta_t \le q_{0.10}(\Delta)\big]$$
-   donde $\Delta_t = V(y_{\text{sel}, t}) - \bar{V}(B_t)$.
-4. **Tasa de Pool Collapse:**
+   where $\Delta_t = V(y_{\text{sel}, t}) - \bar{V}(B_t)$.
+4. **Pool Collapse Rate:**
    $$\mathrm{CollapseRate} = \frac{1}{T}\sum_{t=1}^T \mathbb{I}\!\Big[\max_{j=1..k} V(H_{j,t}') < \max_{b \in B_t} V(b) - 5\Big]$$
-5. **Frontera de Pareto (Iso-Tokens):** $V(y_{\text{sel}})$ vs. $T_{\text{total}}(t) = T_{\text{base}} + T_{\text{propose/probe}} + T_{\text{compose}} + T_{\text{select}} + T_{\text{reflect}}$.
+5. **Pareto Frontier (Iso-Tokens):** $V(y_{\text{sel}})$ vs. $T_{\text{total}}(t) = T_{\text{base}} + T_{\text{propose/probe}} + T_{\text{compose}} + T_{\text{select}} + T_{\text{reflect}}$.
 
-### 4.3 Diagnóstico Obligatorio de Nuevos Modos de Falla (N1–N4)
-- **N1 (Goodhart / Verbosity / Hallucination):** (a) *Length-bias rate*: $\mathbb{P}(y_{\text{sel}} = y_{\text{longest}} \mid V(y_{\text{longest}}) < V^*(\mathcal{C}_t))$; (b) tasa de fallo de checks de esquema duro en estrato estricto; (c) auditoría de $p_{\text{halluc}}$ real en muestra aleatoria de 15% de selecciones.
-- **N2 (Error del router $\tau$):** matriz de confusión de `task_regime` contra etiquetas de tipo de tarea asignadas a priori leyendo solo `task.md`, más delta `S2 - S1` por estrato.
-- **N3 (Dilución de presupuesto en `P1`):** $\Delta V^*(\mathcal{C}_t)$ condicionado a tareas sin envenenamiento, comparando $k=2$ vs. $k=4$.
-- **N4 (Inestabilidad de $\Delta$):** acuerdo de cobertura entre 2 ejecuciones independientes de $\Delta(q_t, S_t)$ sobre el 25% de las tareas y correlación de Spearman $\rho(s_{\text{cov}}^{\text{eff}}, V)$ dentro de cada pool.
-
----
-
-## 5. Diseño de Ablación, Splits y Estadística
-
-- **Diseño factorial 2×2 + extensión 3×2:**
-  - Núcleo 2×2: `{(S0, P0), (S2, P0), (S0, P1), (S2, P1)}`.
-  - Extensión para aislar el router $\tau$: `(S1, P0)` y `(S1, P1)` (costo marginal $\approx 0$ porque reutiliza la Etapa 2 de `S2`!).
-- **Split Dev / Test estricto en MVP (24–30 tareas totales):**
-  - **Dev split (8–9 tareas, 3 por estrato):** único conjunto permitido para verificar prompts, revisar bugs de formato JSON y calibrar $(\mathbf{w}_{\text{strict}}, \mathbf{w}_{\text{open}}, \lambda_h, \gamma)$. Al cerrar dev, se congela `config/frozen_selector_params.json` con su hash SHA-256.
-  - **Test split (16–21 tareas, 5–7 por estrato):** evaluación blind una sola vez por configuración; prohibido re-ajustar hiperparámetros tras ver scores de test.
-- **Fase Offline (H1 con varianza mínima):** congelar los pools $\mathcal{C}_t$ generados por `P0` y correr `S0`, `S1`, `S2` sobre los mismos pools (múltiples semillas de orden de candidatos anonimizados para controlar *position bias*).
-- **Fase Online con Shuffled Streams (H2 + H3):** $M = 3\text{–}5$ permutaciones aleatorias fijas del stream de tareas (mismas semillas entre condiciones), reiniciando $R_0 = \emptyset$ al inicio de cada stream.
-- **Inferencia estadística:** diferencias pareadas con *paired bootstrap* (10,000 remuestras, IC 95%). Reportar tamaño de efecto, IC 95%, todos los estratos por separado y curva de Pareto de tokens.
+### 4.3 Mandatory New Failure-Mode Diagnostics (N1–N4)
+- **N1 (Goodhart / Verbosity / Hallucination):** (a) *Length-bias rate*: $\mathbb{P}(y_{\text{sel}} = y_{\text{longest}} \mid V(y_{\text{longest}}) < V^*(\mathcal{C}_t))$; (b) hard-schema check failure rate on the strict stratum; (c) audit of actual $p_{\text{halluc}}$ on a random 15% sample of selections.
+- **N2 ($\tau$ Router Error):** confusion matrix of `task_regime` against a priori task-type labels assigned by reading only `task.md`, plus per-stratum `S2 - S1` delta.
+- **N3 (`P1` Budget Dilution):** $\Delta V^*(\mathcal{C}_t)$ conditioned on non-poisoned tasks, comparing $k=2$ vs. $k=4$.
+- **N4 ($\Delta$ Instability):** coverage-item agreement between 2 independent $\Delta(q_t, S_t)$ runs on 25% of tasks, and Spearman correlation $\rho(s_{\text{cov}}^{\text{eff}}, V)$ within each pool.
 
 ---
 
-## 6. Criterios de Go / No-Go antes de Escalar a Benchmarks Completos
+## 5. Ablation Design, Splits, and Statistical Inference
 
-Avanzar de MVP a WorkBuddyBench / JobBench / LAB solo si en el **Test split** se cumplen simultáneamente:
-1. `S2` reduce $\mathrm{Regret}_{\text{sel}}$ respecto a `S0` con límite inferior del IC 95% bootstrap $> 0$, y no degrada el estrato de contrato estricto en más de $2.0$ pts.
-2. `P1` reduce `CollapseRate` y produce $\Delta V^*(\mathcal{C}_t) > 0$ sin empeorar la frontera de Pareto de tokens.
-3. Ningún nuevo modo de falla (N1–N4) excede umbrales de seguridad (ej. incremento de *length-bias* $> 10$ pp o tasa de fallo de contrato estricto $> 5$ pp).
+- **2×2 Factorial Design + 3×2 Extension:**
+  - 2×2 core: `{(S0, P0), (S2, P0), (S0, P1), (S2, P1)}`.
+  - Extension to isolate the $\tau$ router: `(S1, P0)` and `(S1, P1)` (marginal cost $\approx 0$ because it reuses Stage 2 from `S2`!).
+- **Strict Dev / Test Split in MVP (24–30 total tasks):**
+  - **Dev split (8–9 tasks, 3 per stratum):** the only set allowed for prompt verification, JSON formatting bugfixes, and calibration of $(\mathbf{w}_{\text{strict}}, \mathbf{w}_{\text{open}}, \lambda_h, \gamma)$. Upon closing dev, `config/frozen_selector_params.json` is frozen with its SHA-256 hash.
+  - **Test split (16–21 tasks, 5–7 per stratum):** single-pass blind evaluation per configuration; modifying hyperparameters after observing test scores is prohibited.
+- **Offline Phase (H1 with minimal variance):** freeze pools $\mathcal{C}_t$ generated by `P0` and run `S0`, `S1`, `S2` over the exact same pools (multiple anonymized candidate-order seeds to control *position bias*).
+- **Online Phase with Shuffled Streams (H2 + H3):** $M = 3\text{–}5$ fixed random task-stream permutations (identical seeds across conditions), resetting $R_0 = \emptyset$ at the start of each stream.
+- **Statistical inference:** paired differences via *paired bootstrap* (10,000 resamples, 95% CI). Report effect sizes, 95% CIs, all strata separately, and the token Pareto curve.
+
+---
+
+## 6. Go / No-Go Criteria Before Scaling to Full Benchmarks
+
+Advance from MVP to WorkBuddyBench / JobBench / LAB only if all three criteria hold simultaneously on the **Test split**:
+1. `S2` reduces $\mathrm{Regret}_{\text{sel}}$ relative to `S0` with 95% bootstrap CI lower bound $> 0$, and degrades the strict-contract stratum by at most $2.0$ pts.
+2. `P1` lowers `CollapseRate` and yields $\Delta V^*(\mathcal{C}_t) > 0$ without worsening the token Pareto frontier.
+3. No new failure mode (N1–N4) exceeds safety thresholds (e.g., *length-bias* increase $> 10$ pp or strict-contract hard-failure rate $> 5$ pp).

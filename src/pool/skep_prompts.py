@@ -150,7 +150,7 @@ def should_activate_skep(
 
     - k >= 4: active on DOM slot k (SKEP-PROPOSE) AND Compose slot k (SKEP-COMPOSE).
     - k == 3: active on Compose slot k (and DOM slot k).
-    - k == 2: never replaces DOM (to limit Falla N3); activates Compose slot 2 ONLY when
+    - k == 2: never replaces DOM (to limit Failure N3); activates Compose slot 2 ONLY when
       `shared_constraints` reports >= 1 high-consensus prohibitive rule.
     - k <= 1: never active.
     """
