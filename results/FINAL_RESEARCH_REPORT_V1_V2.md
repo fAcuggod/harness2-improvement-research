@@ -3,7 +3,7 @@
 **Date:** 2026-12-22  
 **Project:** `Harness2-Research-AdaptiveSelector-AntiPoisoning`  
 **Upstream Reference:** `github.com/google-research/harness2` (`SHA 6868817518876de8fd170c6a8354daca273b6191`, untouched)  
-**Frozen Executor Model ($M$):** `google/gemini-3.5-flash-lite` (`reasoning_effort=low`, `k=2`, `4k=8` rollouts/task, `pool_kind=mixed`)  
+**Frozen Executor Model** ($M$): `google/gemini-3.5-flash-lite` (`reasoning_effort=low`, `k=2`, `4k=8` rollouts/task, `pool_kind=mixed`)  
 **Primary Artifacts:** [v2_final_holdout_report.json](v2_final_holdout_report.json), [v2_final_manifest.json](../config/v2_final_manifest.json), [v2_final_freeze.json](../config/v2_final_freeze.json), [MVP_RESEARCH_REPORT.md](MVP_RESEARCH_REPORT.md)
 
 ---
@@ -24,7 +24,7 @@ In **V2**, we replaced expensive LLM pre-committers with zero-token deterministi
 | **v2 Safety `N2_v2` (`symtable`)** | All `234` `V>0` Python candidates | `0/234` (`0.0%`) false positives on `V>0`; catches `4` real `NameError`s | **Confirmed (`0%` FP)** |
 | **v2 Safety `N5_v2` (`tau_det`)** | All `27` benchmark tasks | `27/27` (`100.0%`: `dev=9/9`, `test=18/18`) at `0` LLM tokens | **Confirmed (`100%`)** |
 | **v2 H1-v2 (`C0_offline_S0G` vs `C0`)** | V2-Final same-pool ($n=24$) | `92.0139` vs `91.2500` ($\Delta V = +0.7639$, 95% CI `[0.0, +1.9444]`, `p=0.50`); `2` wins / `0` losses | **Directionally Positive (Underpowered)** |
-| **v2 H2-v2 (`C1_Clean` vs `C0` Online)** | V2-Final blind ($n=24$ pairs) | $\Delta V = +0.4167$ `[-1.5972, +2.2917]`, `p=0.6875`; code $\Delta V = +0.9259$; **`0.9585x` tokens** | **Pareto-Dominant, Statistically Null on $V$** |
+| **v2 H2-v2 (`C1_Clean` vs `C0` Online)** | V2-Final blind ($n=24$ pairs) | $\Delta V = +0.4167$ `[-1.5972, +2.2917]`, `p=0.6875`; code $\Delta V = +0.9259$; **`0.9585x` tokens** | **Pareto-Dominant, Statistically Null on** $V$ |
 | **v2 Level-2 Contamination (`C1_Clean` vs `C0`)** | V2-Final libraries ($n=24$ vs $24$) | `C0`: `24/24` contaminated (`18` zero-diff, `6` bloated) vs `C1_Clean`: `0/24` (Fisher `p=6.202e-14`) | **Confirmed (Zero-Admission Trade-off)** |
 
 ---
@@ -34,9 +34,9 @@ In **V2**, we replaced expensive LLM pre-committers with zero-token deterministi
 1. **Why V1 failed (`MVP_RESEARCH_REPORT.md`):**
    - **Q4 (`S2` vs `S0`):** Adding Stage-1 $\Delta$ + Stage-2 `Eval-MC` increased token cost by `+45.7%` (`14,557` vs `9,993` tokens/step) while slightly worsening selection (`90.09` vs `90.65`). A silent engineering confound in Q4 (`parse_harness_edits_reply` dropping path-prefixed keys) also left all 27 Q4 pools unedited (`0` diffs vs $H_0$), while revealing that `mixed` pools outperform `finals`-only pools by `+1.30` pts on $V^*$.
    - **Q5 (`P1` vs `P0`):** After fixing key canonicalization and enforcing symmetric JSON mode, real edits appeared (`87` probe edits in `P0`, `75` in `P1`), causing `S0` regret to spike $9\times$ (`1.76` → `15.69` pts, `29.17` in `over_constrain_prone`) because `S0` selected uncompilable `0.0` (`from __future__` line 5) and `NameError: ttl_sec` (`33.33`) candidates over `100.0` base rollouts. Meanwhile `P1`'s `SKEP` trigger starved (`0/12` activations) because real bloat was positive complexity expansion rather than prohibitive regexes.
-2. **V0 Audit (`results/v2_v0_deterministic_audit.json`, $0.00 USD):**
+2. **V0 Audit (`results/v2_v0_deterministic_audit.json`, `$0.00` USD):**
    - Audited all `204` existing V1 candidates (`36` `dev_q4`, `72` `test_q4`, `96` `q5_online`): `G_hard` rejected `9/9` `score=0.0` candidates with `0/9` (`0.0%`) false rejects. `symtable` flagged `3/103` `V>0` Python candidates (`name` in `oc_dev_01/agg2`, `curr_end` in `sc_test_01/base2`, `ttl_sec` in `oc_test_06/agg2`) — all `3` verified genuine runtime `NameError` bugs (`0` FPs). `tau_det` achieved `27/27` (`100%`) accuracy (`dev=9/9`, `test=18/18`).
-3. **V1-A Dev Pilot (`results/v2_v1a_dev3_report.json`, $0.4323 USD):**
+3. **V1-A Dev Pilot (`results/v2_v1a_dev3_report.json`, `$0.4323` USD):**
    - Tested `S0G` and `S_v2` against `S0` on `dev_s1[0:3]`: on `P0` pools ($n=3$), `C1a (S0G+P0)` achieved `93.3333` (`Regret=0.0`, `34,638` sel tokens) vs `C0 (S0+P0)` `90.0` (`Regret=3.3333`, `35,077` sel tokens) and `C1b (S_v2+P0)` `90.0` (`35,052` sel tokens) — rescuing `sc_dev_02_cron_next` by rejecting `agg2` (`0.0`, `IndentationError`) and picking `base1` (`100.0`) over `S0`'s choice `base2` (`90.0`).
    - Identified two engineering flaws fixed prior to V2-Final: (i) benign `except ValueError: pass  # ...` triggered regex `pass_comment` (replaced by AST `pass_stub`); (ii) `--strict-edits` aborted on hallucinated keys such as `C4_coding_contract.md` (relaxed to abort only on total silent drops `raw_keys > 0 and applied_keys == 0`, logging partial drops).
    - `S0G` cleanly outperformed `S_v2` in token-efficiency and regret, motivating the **V2-Final** frozen comparison of `C1_Clean (S0G + P0_L2)` vs `C0 (S0 + P0)`.
@@ -95,8 +95,8 @@ Combining all three experimental cohorts (**V0**: `204`, **V1-A**: `20`, **V2-Fi
 | `open_analysis` | 6 | 95.5555 | 95.5555 | `0.0000` `[0.0000, 0.0000]` | 1.0000 | 2.2222 | 2.2222 | — |
 
 **All 8 Disagreements (`C0_offline_S0G` vs `C0`, `0` regressions / `2` strict gains / `6` ties):**
-1. `holdout_s3` `oc_test_05_jwt_claims_validator`: `S0` picked `agg2` (`91.67`) → **`S0G` picked `base2` (`100.0`, $\Delta V = +8.33$)** after `G_hard` rejected `agg1` (`0.0`, `from __future__` `SyntaxError`).
-2. `holdout_s3` `sc_test_02_rfc_csv_dialect`: `S0` picked `agg1` (`90.0`) → **`S0G` picked `agg2` (`100.0`, $\Delta V = +10.0$)**.
+1. `holdout_s3` `oc_test_05_jwt_claims_validator`: `S0` picked `agg2` (`91.67`) → **`S0G` picked `base2`** (`100.0`, $\Delta V = +8.33$) after `G_hard` rejected `agg1` (`0.0`, `from __future__` `SyntaxError`).
+2. `holdout_s3` `sc_test_02_rfc_csv_dialect`: `S0` picked `agg1` (`90.0`) → **`S0G` picked `agg2`** (`100.0`, $\Delta V = +10.0$).
 3. Ties (`6` cases, $\Delta V = 0.0$): `holdout_s3` (`sc_test_06` `50→50`, `sc_test_05` `100→100`, `oa_test_02` `100→100`); `holdout_s4` (`oa_test_02` `100→100`, `sc_test_03` `100→100`, `sc_test_06` `50→50`).
 
 ![V2-Final Blind Holdout Comparison](figures/fig4_holdout_comparison.png)
@@ -200,6 +200,6 @@ Evaluating every durable `EXPERIENCE.md` entry against ground-truth winner origi
 
 ## 7. Honest Limitations & Open Future Work
 
-1. **Ceiling Effect & Statistical Power ($n=24$):** Both `C0` (`91.25`) and `C1_Clean` (`91.67`) sit near the benchmark ceiling (`V* = 93.82`), leaving only `6/24` non-zero online differences and `2/24` non-zero same-pool differences. A `+0.76` to `+0.93` pt quality improvement is indistinguishable from noise at $n=24$ ($p=0.50\text{–}0.69$), even though `S0G` is strictly non-regressing on identical pools (`2` wins / `0` losses) and `C1_Clean` saves `4.15%` tokens.
+1. **Ceiling Effect & Statistical Power** ($n=24$): Both `C0` (`91.25`) and `C1_Clean` (`91.67`) sit near the benchmark ceiling (`V* = 93.82`), leaving only `6/24` non-zero online differences and `2/24` non-zero same-pool differences. A `+0.76` to `+0.93` pt quality improvement is indistinguishable from noise at $n=24$ ($p=0.50\text{–}0.69$), even though `S0G` is strictly non-regressing on identical pools (`2` wins / `0` losses) and `C1_Clean` saves `4.15%` tokens.
 2. **Model-Capacity & Length Bias in `open_analysis`:** Neither `S0G` nor `S_v2` eliminated length/omission errors on long multi-document memos (`oa_dev_01`, `oa_test_02`: `100.0 → 86.7` in `C1_Clean` `holdout_s3`). With `google/gemini-3.5-flash-lite` (`reasoning_effort=low`), listwise reading across 6+ source documents still exhibits residual preference for surface polish/length.
 3. **Zero-Admission vs Parsimony Tension:** `P0_L2`'s `L2-Gate 3` reduced spurious `EXPERIENCE.md` entries from `24/24` to `0/24` ($p=6.202 \times 10^{-14}$), proving `EXPERIENCE.md` in `P0` was pure noise. However, without Level-1 parsimony constraints (`P_v2`), valid improvements never stay under `files_modified <= 2` and `ratio <= 2.5x`, preventing positive cross-task transfer. Testing `S0G + P_v2` on harder non-ceiling benchmarks with stronger proposers/executors remains open future work.

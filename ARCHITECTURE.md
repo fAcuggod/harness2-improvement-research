@@ -51,11 +51,11 @@ These rules take absolute precedence over any speed or convenience optimization.
 
 1. **Inviolability 1 — Anti-Leakage Guard (Physical + Programmatic):**
    - **Evaluation isolation:** Rubric files, hidden tests, and scoring scripts (`eval_hidden/`) reside **outside** the agent context directory and are never mounted into any session workspace (`Propose`, `Probe`, `Compose`, `Delta`, `Selector`, `Reflect`).
-   - **Stage-1 ($\Delta$) isolation:** The $\Delta(q_t, S_t)$ runner creates a temporary directory mounting **only** `context/task.md` and `context/source/`; `context/candidates/` does not exist on that filesystem.
+   - **Stage-1** ($\Delta$) **isolation:** The $\Delta(q_t, S_t)$ runner creates a temporary directory mounting **only** `context/task.md` and `context/source/`; `context/candidates/` does not exist on that filesystem.
    - **Pre-flight assertion (`anti_leakage_guard.py`):** Before every LLM invocation, a deterministic check inspects the mounted file tree and aborts with `LeakageViolationError` if it detects evaluation paths, candidates in Stage 1, or forbidden strings (`rubric`, `answer_key`, `ground_truth`, `hidden_tests`).
 
 2. **Inviolability 2 — Strict Dev / Test Hygiene:**
-   - All prompt calibration, `extract_shared_constraints.py` regex tuning, and weight tuning $(\mathbf{w}_{\text{strict}}, \mathbf{w}_{\text{open}}, \lambda_h, \gamma)$ occur **exclusively** on `benchmarks/mvp/dev/`.
+   - All prompt calibration, `extract_shared_constraints.py` regex tuning, and weight tuning $(\mathbf{w}\sb{\text{strict}}, \mathbf{w}\sb{\text{open}}, \lambda_h, \gamma)$ occur **exclusively** on `benchmarks/mvp/dev/`.
    - Before running any task in `benchmarks/mvp/test/`, `config/frozen_selector_params.json` is frozen and its SHA-256 hash is recorded in `runs/experiments/manifest.jsonl`. Modifying parameters after observing `test/` results is strictly prohibited.
 
 3. **Inviolability 3 — Iso-Token Accounting & Zero Cherry-Picking:**
@@ -78,7 +78,7 @@ We explicitly separate two independent layers so that personal workflow optimiza
 ### 3.1 Layer A — Personal Usage-Quota CPT (Antigravity Orchestration)
 Objective: conserve quota on the heavy primary model without sacrificing scientific rigor or depth.
 1. **Architect vs. Executor Separation:** The primary model (orchestrator) handles **only** contract/algorithm design, scientific analysis of results (H1–H3, N1–N4), adversarial diff audits, and checkpoint decisions.
-2. **Mandatory Delegation to `flash` / `flash_lite`:** All experimental script execution (Q4/Q5), mechanical editing, JSONL log parsing, table assembly, and test runs are delegated to subagents with `Model: "flash"` (or `"flash_lite"` for mechanical inspections), requiring **concise responses of $\le 15\text{–}20$ lines** with metrics and paths (`file:line`), without dumping full files or long logs into the primary context.
+2. **Mandatory Delegation to `flash` / `flash_lite`:** All experimental script execution (Q4/Q5), mechanical editing, JSONL log parsing, table assembly, and test runs are delegated to subagents with `Model: "flash"` (or `"flash_lite"` for mechanical inspections), requiring **concise responses of** $\le 15\text{–}20$ **lines** with metrics and paths (`file:line`), without dumping full files or long logs into the primary context.
 3. **Surgical Reading & Persistent Map:** Consult `docs/upstream_map.md` instead of re-scanning `upstream/harness2/`; read only targeted line ranges.
 4. **Incremental Tests & Milestone `/compact`:** Run tests with quiet flags (`unittest` / `pytest -q`) and persist all state in `queue.json` and disk reports so `/compact` can be executed after each phase.
 
