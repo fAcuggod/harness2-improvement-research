@@ -2,13 +2,14 @@
 
 **Zero-Token Structural Verification, Level-2 Anti-Poisoning Phase Transitions, and Budgeted Green-Zone Transfer**
 
-[![Tests](https://img.shields.io/badge/unittest-54%2F54%20passing-brightgreen)](#verification--reproducibility)
+[![Tests](https://img.shields.io/badge/unittest-64%2F64%20passing-brightgreen)](#verification--reproducibility)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Upstream Commit](https://img.shields.io/badge/upstream-6868817-lightgrey)](https://github.com/google-research/harness2)
 
-📄 **Full Technical Reports & Formal Theory:**
+📄 **Workshop Paper, Full Technical Reports & Formal Theory:**
+- **[2-Column Workshop Paper PDF (`paper/harness2_workshop_paper.pdf`)](paper/harness2_workshop_paper.pdf)** ([LaTeX source](paper/harness2_workshop_paper.tex), [BibTeX](paper/references.bib))
 - **[Unified V1 → V3 Markdown Report (`results/FINAL_RESEARCH_REPORT_V1_V3.md`)](results/FINAL_RESEARCH_REPORT_V1_V3.md)**
-- **[Compiled Academic PDF (`results/FINAL_RESEARCH_REPORT_V1_V3.pdf`)](results/FINAL_RESEARCH_REPORT_V1_V3.pdf)**
+- **[Compiled Full Technical Report PDF (`results/FINAL_RESEARCH_REPORT_V1_V3.pdf`)](results/FINAL_RESEARCH_REPORT_V1_V3.pdf)**
 - **[V3 Formal Proofs & Theorems 1–3 (`docs/V3_THEORY_AND_PROOFS.md`)](docs/V3_THEORY_AND_PROOFS.md)**
 - **[V1 MVP Diagnostic Archive (`results/MVP_RESEARCH_REPORT.md`)](results/MVP_RESEARCH_REPORT.md)**
 
@@ -33,6 +34,7 @@ In **V3**, we proved three formal theorems ([docs/V3_THEORY_AND_PROOFS.md](docs/
 | **`C0` (`S0 + P0`)** | `holdout_s3` (`n=12`) | 90.8333 | 3.7500 | `1.0000x` (`$0.7458`) | **12/12 poisoned** (`0` clean) | **Red Collapse** |
 | **`C1_Clean` (`S0G + P0_L2`)** | `holdout_s3` (`n=12`) | **91.2500** | **2.5000** | **`0.9584x`** (`$0.6933`) | **0/12 admitted** (`6` G2, `6` G3) | **Gray Starvation** |
 | **`V3_Green` (`S0G + P_budget + P0_L2`)** | `holdout_s3` (`n=12`) | 90.2778 | 3.4722 | **`0.9791x`** (`0.9316x` USD, `$0.6948`) | **6/12 structural** (`p=0.0137`), **5/12 oracle** (`p=0.0373`, `1/6` `p03` slip) | **Green Viable Zone** (Null on $V$) |
+| **`V3_Green` + Causal `L2-Gate 3b`** | Offline Replay (`s3`, `$0.00`) | *(counterfactual gate)* | — | `$0.00` (frozen `V3_Green` traces) | **`p03` quarantined; `5/5` clean preserved** (`0/5` oracle cont., `p=0.0373`) | **Phase-2 Fix Verified** |
 | **`C1_Clean` vs `C0` (`V2-Final`)** | `s3+s4` (`n=24` pairs) | **91.6667** vs 91.25 | **2.0833** vs 2.57 | **`0.9585x`** (`0.9335x` code) | `0/24` vs `24/24` poisoned (`p=6.202e-14`) | **Pareto-Dominant, Null on $V$** |
 | **`V3-E3` Selective (`theta=0.20`)** | Replay (`n=48`, `$0.00`) | `delta_V = 0.000` | `0` missed gains | `0.9229x` tok / `0.9284x` USD | Avoids `sc_test_02` correlated error (`d=0.276`) | **Zero-Miss Pareto Safe** |
 | **Safety Audit (`G_hard` + `F_static`)** | `416` cands (`V0+V1A+V2`) | — | — | `0` LLM tokens | `18/18` (`100%`) `V=0` caught; `0/17` FR; `0/234` `symtable` FP | **Clopper-Pearson `0.00750`** |
@@ -67,9 +69,13 @@ In **V3**, we proved three formal theorems ([docs/V3_THEORY_AND_PROOFS.md](docs/
 ├── docs/
 │   ├── upstream_map.md              # Interface map of pinned google-research/harness2
 │   └── V3_THEORY_AND_PROOFS.md      # Complete V3 proofs (Theorems 1–3, Corollaries, Power Law)
+├── paper/
+│   ├── harness2_workshop_paper.tex  # 2-column LaTeX workshop paper source
+│   ├── harness2_workshop_paper.pdf  # Compiled 10-page workshop paper PDF
+│   └── references.bib               # BibTeX bibliography
 ├── src/
 │   ├── selector/                    # static_delivery_gate.py (frozen), listwise_v2.py (frozen), selective_recursion.py, V1 selectors
-│   ├── pool/                        # harness_diff_metrics.py (frozen), budgeted_proposal.py (frozen), SKEP & patch hooks
+│   ├── pool/                        # harness_diff_metrics.py (frozen), budgeted_proposal.py (frozen), l2_causal_gate.py (Phase-2), SKEP & hooks
 │   ├── guards/                      # anti_leakage_guard.py, token_ledger.py
 │   ├── llm/                         # Provider-agnostic client & MockLLMClient
 │   ├── theory/                      # v3_simulator.py (calibrated Monte Carlo & power feasibility)
@@ -79,7 +85,9 @@ In **V3**, we proved three formal theorems ([docs/V3_THEORY_AND_PROOFS.md](docs/
 │   ├── v3_e0_calibrate_params.py    # Calibrates empirical V3 parameters from V1+V2 runs ($0.00)
 │   ├── run_v3_e2_simulation.py      # Runs E2 Monte Carlo & generates fig5..fig6 (.png + .pdf)
 │   ├── run_v3_e3_offline_replay.py  # Runs E3 counterfactual selective-recursion replay ($0.00)
+│   ├── verify_l2_causal_gate_replay.py # Offline causal L2-Gate 3b replay on frozen V3_Green traces ($0.00)
 │   ├── build_report_pdf.py          # Generates LaTeX source & compiles FINAL_RESEARCH_REPORT_V1_V3.pdf
+│   ├── build_workshop_paper.py      # Compiles paper/harness2_workshop_paper.pdf via pdflatex + bibtex
 │   └── verify_gfm_math.py           # Live GitHub GFM server + pdflatex math verification
 ├── results/
 │   ├── FINAL_RESEARCH_REPORT_V1_V3.md
@@ -87,8 +95,8 @@ In **V3**, we proved three formal theorems ([docs/V3_THEORY_AND_PROOFS.md](docs/
 │   ├── MVP_RESEARCH_REPORT.md
 │   ├── figures/                     # fig1..fig6 (.png @ 300 DPI + vector .pdf)
 │   ├── report_src/                  # Generated LaTeX source (.tex)
-│   └── *.json                       # Machine-readable reports (Q4, Q5, V0, V1-A, V2-Final, V3 E0/E2/E3, V3_Green)
-└── tests/                           # 54 offline deterministic unit, theory, & GFM math tests ($0.00)
+│   └── *.json                       # Machine-readable reports (Q4, Q5, V0, V1-A, V2-Final, V3 E0/E2/E3, V3_Green, L2-Gate 3b replay)
+└── tests/                           # 64 offline deterministic unit, theory, causal-gate, & GFM math tests ($0.00)
 ```
 
 ---
@@ -135,6 +143,7 @@ python3 scripts/generate_figures.py
 python3 scripts/run_v3_e2_simulation.py --figures-only
 python3 scripts/run_v3_e3_offline_replay.py
 python3 scripts/build_report_pdf.py
+python3 scripts/build_workshop_paper.py
 ```
 
 ### 5. Re-Run `V3_Green` Blind Confirmation Runner (Optional Live API)

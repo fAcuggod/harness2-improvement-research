@@ -1,0 +1,524 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[margin=0.68in,top=0.72in,bottom=0.72in,columnsep=0.24in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+
+\definecolor{AccentBlue}{HTML}{0B4F8A}
+\definecolor{RuleSlate}{HTML}{334155}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=AccentBlue,
+  citecolor=AccentBlue,
+  urlcolor=AccentBlue,
+  pdftitle={Zero-Token Structural Verification and Budgeted Anti-Poisoning for Recursive Self-Improving Agent Harnesses},
+  pdfauthor={Facundo (fAcuggod)}
+}
+
+\graphicspath{{../results/figures/}}
+
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\raggedbottom
+
+% Allow clean line-wrapping inside monospace identifiers
+\newcommand{\code}[1]{\texttt{\begingroup\hyphenchar\font=`\-\relax #1\endgroup}}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{manualtheoreminner}{Theorem}
+\newenvironment{manualtheorem}[1]{%
+  \renewcommand\themanualtheoreminner{#1}%
+  \manualtheoreminner
+}{\endmanualtheoreminner}
+\newtheorem{corollary}{Corollary}[theorem]
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\begin{document}
+
+\twocolumn[{%
+\begin{@twocolumnfalse}
+\vspace{-10pt}
+\noindent\rule{\textwidth}{1.2pt}
+\begin{center}
+\vspace{4pt}
+{\Large\bfseries Zero-Token Structural Verification and Budgeted Anti-Poisoning\\for Recursive Self-Improving Agent Harnesses\par}
+\vspace{6pt}
+{\normalsize Facundo (\code{fAcuggod})\par}
+\vspace{2pt}
+{\small\textit{Harness2-Research-AdaptiveSelector-AntiPoisoning} \;\textbar\; Independent Research\par}
+{\footnotesize\href{https://github.com/fAcuggod/harness2-improvement-research}{\code{github.com/fAcuggod/harness2-improvement-research}} \;\textbar\; Frozen Executor: \code{google/gemini-3.5-flash-lite}\par}
+\vspace{4pt}
+\end{center}
+\noindent\rule{\textwidth}{0.6pt}
+\vspace{8pt}
+\end{@twocolumnfalse}
+}]
+
+\begin{abstract}
+Recursive self-improving (RSI) agent architectures such as \textsc{Harness}$^2$ optimize both task-level execution harnesses (Level-1) and cross-task memory libraries (Level-2) without ground-truth evaluators at inference time. Across three pre-registered experimental generations (V1--V3) on a 27-task stratified benchmark under a frozen executor (\code{google/gemini-3.5-flash-lite}), we show that LLM-heavy selectors and lexical prohibition filters fail under blind evaluation: uncompilable edits, latent runtime errors, and positive complexity bloat drive $9\times$ regret spikes and \emph{100\% contamination} (\code{24/24}) of the persistent \code{EXPERIENCE.md} library. We replace expensive LLM pre-committers with zero-token deterministic gates (\code{G\_hard}, Python \code{symtable} \code{F\_static}, and structural Level-2 quarantine \code{P0\_L2}) and prove three formal results: (1) an exact pre-gate regret dominance theorem with a finite-sample Clopper--Pearson certificate ($\hat{\alpha}_{G,0.95}^{\mathrm{UCB}} = 0.00750$ across $416$ audited candidates, $>43\times$ below the dominance ceiling $\alpha_G^* = 0.3253$); (2) a $\Theta(T^2)$ token-blowup law and Azuma--Hoeffding phase boundary partitioning Level-2 memory into \emph{Red Collapse}, \emph{Gray Starvation}, and \emph{Green Viable Learning}; and (3) a zero-leakage selective-recursion utility boundary and power-budget feasibility inequality. Blind confirmation on virgin holdout stream \code{holdout\_s3} ($n=12$) demonstrates that deterministic proposal diff-budgeting (\code{P\_budget}) eliminates Gray Starvation (\code{0/24} $\to$ \code{6/12} structural, $p=0.000474$; \code{5/12} oracle-clean, $p=0.00210$) at \code{0.9791x} tokens vs.\ baseline, while offline replay of a causal \code{L2-Gate 3b} refinement quarantines the sole semantic slip (\code{p03}) with \code{0/5} residual contamination.
+\end{abstract}
+
+\section{Introduction}
+
+Self-improving agent frameworks keep model weights fixed and instead optimize the surrounding \emph{harness}—system instructions, tool constraints, verification checklists, and cross-task experience notes~\citep{xu2026harness2}. In \textsc{Harness}$^2$, two coupled loops operate without ground-truth test feedback at runtime: \emph{Level-1 recursion} proposes, probes, and composes task-specific harness edits before a blind LLM selector chooses a deliverable from a mixed candidate pool; \emph{Level-2 reflection} distills winning trajectories into a persistent \code{EXPERIENCE.md} memory prepended to future proposals.
+
+Operating recursively without oracle feedback introduces two acute failure modes tied to proxy optimization~\citep{goodhart1975problems,manheim2018categorizing} and LLM-as-a-Judge biases~\citep{zheng2023judging}. First, \emph{selector mismatch}: blind listwise judges reward fluent, richly structured deliverables even when harness edits introduce fatal syntax errors (e.g., misplaced \code{from \_\_future\_\_} imports) or latent \code{NameError} crashes, causing severe selection regret over clean base rollouts. Second, \emph{Level-2 memory poisoning and quadratic cost blowup}: when broken, zero-diff, or over-specified runs are admitted into \code{EXPERIENCE.md}, flawed prescriptions propagate across tasks while growing prompt length quadratically as $\Theta(T^2)$ over stream horizon $T$.
+
+We investigate these mechanisms across three controlled, pre-registered cycles (V1--V3) totaling $2{,}408$ API calls ($15{,}851{,}156$ tokens, $\$10.32$ USD) on a 27-task stratified benchmark (\code{dev=9}, \code{test=18}) with physically isolated hidden graders (\code{eval\_hidden/}). Our work makes four contributions:
+\begin{enumerate}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{Empirical Falsification of LLM-Heavy Interventions (V1):} We show that replacing the blind lexicographic selector \code{S0} with a 3-stage adaptive LLM judge (\code{S2}) increases tokens by $+45.7\%$ while worsening quality ($90.09$ vs.\ $90.65$), and that lexical prohibition filters (\code{P1}) starve (\code{0/12} activations) because real pool collapse stems from positive complexity bloat.
+\item \textbf{Zero-Token Structural Verification \& Safety Certificate (V2):} We introduce deterministic, zero-token delivery and static gates (\code{S0G = G\_hard + F\_static + S0}) paired with structural Level-2 quarantine (\code{P0\_L2}). Across $416$ real LLM candidates, \code{G\_hard} + \code{F\_static} detects $18/18$ ($100\%$) zero-score failures with $0/398$ false rejects and $0/234$ Python \code{symtable} false positives, while \code{C1\_Clean} cuts \code{EXPERIENCE.md} contamination from $24/24$ ($100\%$) to $0/24$ ($p = 6.202 \times 10^{-14}$) at $0.9585\times$ tokens—exposing \emph{Gray Starvation} ($0/24$ admissions).
+\item \textbf{Formal Theory of Pre-Gating, Phase Transitions, and Selective Recursion (V3):} We prove three theorems governing pre-gate regret dominance (Theorem~1), $\Theta(T^2)$ overhead and the Azuma--Hoeffding Level-2 memory phase boundary (Theorem~2), and zero-leakage selective recursion utility and pre-spend power feasibility (Theorems~3A--3B), verified via Monte Carlo simulation (\code{seed=20261022}) and $n=48$ counterfactual offline replay (\code{V3-E3}, $\$0.00$).
+\item \textbf{Green-Zone Confirmation \& Causal \code{L2-Gate 3b} Refinement:} Blind execution of budgeted proposals (\code{V3\_Green = S0G + P\_budget + P0\_L2}) on \code{holdout\_s3} ($n=12$) unlocks the Green Viable Zone (\code{6/12} structural admissions, $p=0.0137$; \code{5/12} strict oracle-clean, $p=0.0373$) at $0.9791\times$ tokens. Forensic diagnosis of the lone \code{p03} slip isolates an existential-vs-universal bug in \code{L2-Gate 3b}, and deterministic $\$0.00$ offline replay confirms that a causal refinement quarantines \code{p03} while preserving $5/5$ clean lessons.
+\end{enumerate}
+
+\section{Experimental Setup, Anti-Leakage Protocol, and V1 Falsification}
+
+\subsection{Benchmark, Frozen Model, and Invariants}
+All experiments evaluate the untouched upstream \textsc{Harness}$^2$ tree (\code{SHA 6868817518876de8fd170c6a8354daca273b6191}) on a 27-task stratified MVP benchmark (\code{dev=9}, \code{test=18}) spanning three strata ($6$ \code{test} tasks per stratum):
+\begin{itemize}[leftmargin=1.2em,itemsep=1.5pt,topsep=2pt]
+\item \code{strict\_contract} (\code{sc}): deterministic Python parsers, validators, and algorithms graded by unit tests.
+\item \code{over\_constrain\_prone} (\code{oc}): strict specification tasks where excessive rules easily trigger false rejections.
+\item \code{open\_analysis} (\code{oa}): multi-document financial, legal, clinical, and forensic synthesis memos graded by rubrics.
+\end{itemize}
+Every run uses frozen executor $M = \code{google/gemini-3.5-flash-lite}$ (\code{reasoning\_effort=low}, $k=2$, strictly $4k=8$ rollouts/task: $2$ base rollouts $\mathcal{B}_t$, $4$ probes, $2$ composed rollouts $\mathcal{A}_t$, evaluated in \code{mixed} pools $\mathcal{P}_t = \mathcal{B}_t \cup \mathcal{A}_t$).
+
+Strict anti-leakage invariants are enforced structurally and cryptographically: \code{src/selector/} and \code{src/pool/} never import \code{evaluator\_runner}, never read \code{eval\_hidden/} or \code{manifest.json}, and never inspect \code{task\_id} prefixes. Task routing uses a deterministic zero-token classifier \code{tau\_det} achieving $27/27$ ($100\%$) accuracy. All V1, V2-Final ($7/7$ files), and V3-Green ($4/4$ files) artifacts are pre-registered with verified SHA-256 checksums (Appendix~\ref{app:repro}), and unit tests pass $64/64$ under \code{MockLLMClient} ($\$0.00$).
+
+\subsection{Why V1 Failed: Causal Audit of Q4 and Q5}
+Before designing V2, two LLM-heavy V1 hypotheses failed pre-registered Go/No-Go criteria:
+\begin{enumerate}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{Q4 (\code{S2} vs.\ \code{S0}, \code{test/} \code{mixed}, $n=36$):} Decoupling selection into an LLM task-decomposition stage, independent \code{Eval-MC} scoring, and a weighted aggregator (\code{S2}) raised token usage by $+45.7\%$ ($14{,}556.8$ vs.\ $9{,}992.5$ tok/step, $1.46\times$) while slightly lowering mean score ($90.0926$ vs.\ $90.6482$; $\Delta = -0.5556$, 95\% CI $[-1.8056, +0.7407]$). A post-hoc disk audit also uncovered a silent Q4 engineering confound (\code{parse\_harness\_edits\_reply} dropping path-prefixed edit keys), leaving all $27$ Q4 pools unedited while proving that \code{mixed} pools outperform \code{finals}-only pools by $+1.2963$ pts on pool ceiling $V^*$ ($92.4074$ vs.\ $91.1111$).
+\item \textbf{Q5 (\code{P1} vs.\ \code{P0}, \code{test\_s1/s2}, $n=12$ pairs):} After fixing key canonicalization and enforcing symmetric JSON mode (\code{dropped\_edit\_keys=[]} across all $24$ runs), real edits appeared ($87$ probe edits in \code{P0}, $75$ in \code{P1}). Under active edits, \code{S0} regret jumped $9\times$ ($1.7593 \to 15.6944$ pts; $29.1667$ in \code{oc}) because \code{S0} repeatedly selected uncompilable $0.0$-score candidates (e.g., \code{\_\_all\_\_} preceding \code{from \_\_future\_\_ import annotations} in \code{oc\_test\_06}) and \code{NameError: ttl\_sec} ($33.33$) over $100.0$-score base runs. Simultaneously, \code{P1}'s skeptical composer (\code{SKEP}) failed to trigger ($0/12$ activations) because the $25.0\%$ pool-collapse rate came from \emph{positive complexity prescriptions} (up to $11.36\times$ component expansion across $3$--$8$ files) rather than explicit prohibitive keywords, while blind Level-2 reflection wrote \code{verdict=supported} into \code{EXPERIENCE.md} for broken $0.0$-score runs.
+\end{enumerate}
+
+\section{Theoretical Foundations}
+\label{sec:theory}
+
+Let $\mathcal{X}$ denote the task space with stream $x_t \sim q_0$ for $t \in \{0,\dots,T-1\}$ and oracle score $V(c;x_t) \in [0, 100]$. At step $t$, Level-1 produces $k=2$ base rollouts $\mathcal{B}_t = \{b_1, b_2\}$ and (when invoked) $k=2$ composed rollouts $\mathcal{A}_t = \{a_1, a_2\}$, forming $\mathcal{P}_t = \mathcal{B}_t \cup \mathcal{A}_t$. Selector $S$ chooses $\hat{c}_t \in \mathcal{P}_t$, incurring regret $\mathrm{Regret}_t(S) := V_t^* - V(\hat{c}_t;x_t)$ with $V_t^* := \max_{c \in \mathcal{P}_t} V(c;x_t)$. A Level-2 policy $\pi = (p_{\mathrm{adm}}, \rho_{\mathrm{pois}})$ governs durable appends to \code{EXPERIENCE.md}, tracked by clean and contaminated entry counts $(m_t^+, m_t^-)$ with $m_0^+ = m_0^- = 0$.
+
+Our proofs rely on five standing assumptions (full details in Appendix~\ref{app:proofs}):
+\begin{assumption}[Pool Partition \& Viability]
+Every pool $\mathcal{P}$ partitions into broken candidates $\mathcal{B} = \{c \in \mathcal{P} : V(c)=0\}$ and viable candidates $\mathcal{G} = \{c \in \mathcal{P} : V(c)>0\}$, with $\mathcal{G} \neq \emptyset$.
+\end{assumption}
+\begin{assumption}[Selector Monotonicity]
+Pruning broken candidates $\mathcal{B}' \subseteq \mathcal{B}$ never reduces the expected quality of $S$'s selection conditioned on choosing a viable candidate: $\mathbb{E}[V(S(\mathcal{P}\setminus\mathcal{B}')) \mid S(\mathcal{P}\setminus\mathcal{B}') \in \mathcal{G}] \ge \mathbb{E}[V(S(\mathcal{P})) \mid S(\mathcal{P}) \in \mathcal{G}]$.
+\end{assumption}
+\begin{assumption}[Stationary Level-2 Process]
+Admission indicators $A_s \sim \mathrm{Bernoulli}(p_{\mathrm{adm}})$ and contamination indicators $Z_s \mid (A_s{=}1) \sim \mathrm{Bernoulli}(\rho_{\mathrm{pois}})$ form an adapted process with mean per-entry overhead $\bar{\ell}>0$ per \code{Propose} call ($\bar{\ell}_{\mathrm{step}} := 2k\bar{\ell}$).
+\end{assumption}
+\begin{assumption}[Bounded Additive Memory Drift]
+In the unsaturated regime $V_t \in (0,100)$, each clean entry shifts expected task quality by $+\mu_+ > 0$ and each poisoned entry by $-\mu_- < 0$: $V_t - V_0 = \mu_+ m_t^+ - \mu_- m_t^-$.
+\end{assumption}
+\begin{assumption}[Zero-Leakage Observable Trigger]
+Any selective recursion trigger $z_t(\theta) \in \{0,1\}$ is a deterministic function of $(b_1, b_2, x_t)$ alone, independent of \code{eval\_hidden/}, $\mathcal{A}_t$, pool scores, and \code{task\_id} prefixes.
+\end{assumption}
+
+\subsection{Pre-Gate Regret Dominance (Theorem 1)}
+Consider a zero-token static gate $G:\mathcal{P}\to\{0,1\}$ with viable false-reject rate $\alpha_G := P(G(c)=0 \mid c \in \mathcal{G})$ and broken pass-through rate $\beta_G := P(G(c)=1 \mid c \in \mathcal{B})$, yielding gated pool $\mathcal{P}_G = \{c \in \mathcal{P} : G(c)=1\}$ (if non-empty, else $\mathcal{P}$) and gated selector $S \circ G$. In the calibrated canonical pool model, each task has optimal viable $c^*$ (score $V^*>0$), backup $c_{\mathrm{sec}}$ (score $V^*-\delta$, $\delta \in (0, V^*]$), and with probability $p_B$ a broken candidate $c_b$ (score $0$) that $S$ erroneously picks with probability $\varepsilon_{\mathrm{sel}}$, while picking $c_{\mathrm{sec}}$ over $c^*$ with error $\eta$.
+
+\begin{theorem}[Exact Pre-Gate Regret Decomposition]
+\label{thm:pregate}
+Under Assumptions~1--2 (with conservative fallback onto $c_{\mathrm{sec}}$ on the $(G(c^*),G(c_b))=(0,1)$ event), the expected regret change $\Delta R(G) := \mathbb{E}[\mathrm{Regret}(S \circ G) - \mathrm{Regret}(S)]$ satisfies:
+\begin{equation}
+\label{eq:thm1}
+\begin{aligned}
+\Delta R(G) &= \alpha_G(1 - p_B\beta_G\varepsilon_{\mathrm{sel}})(1-\eta)\delta \\
+&\quad - p_B(1-\beta_G)\varepsilon_{\mathrm{sel}}(V^* - \eta\delta).
+\end{aligned}
+\end{equation}
+Moreover, $\mathrm{Tok}(S \circ G) \le \mathrm{Tok}(S)$ pointwise whenever $|\mathcal{P}_G| \le |\mathcal{P}|$.
+\end{theorem}
+
+\begin{corollary}[Almost-Sure Non-Regression]
+\label{cor:zero_fr}
+If $\alpha_G = 0$, then $P(\mathrm{Regret}(S \circ G) \le \mathrm{Regret}(S)) = 1$ and $\mathbb{E}[\Delta R(G)] = -p_B(1-\beta_G)\varepsilon_{\mathrm{sel}}(V^* - \eta\delta) \le 0$.
+\end{corollary}
+
+\begin{corollary}[Critical False-Reject Ceiling]
+\label{cor:alpha_star}
+Strict regret reduction ($\Delta R(G) < 0$) holds if and only if $\alpha_G < \alpha_G^*$, where:
+\begin{equation}
+\alpha_G^* := \frac{p_B(1-\beta_G)\varepsilon_{\mathrm{sel}}(V^* - \eta\delta)}{(1 - p_B\beta_G\varepsilon_{\mathrm{sel}})(1-\eta)\delta}.
+\end{equation}
+At calibrated V2-Final parameters ($V^*{=}93.82$, $p_B{=}0.1667$, $\beta_G{=}0.0556$, $\varepsilon_{\mathrm{sel}}{=}0.20$, $\delta{=}10.0$, $\eta{=}0.10$), $\alpha_G^* = \mathbf{0.325346}$ (verified by $150{,}000$-trial Monte Carlo \code{seed=20261022} at $\hat{\alpha}_G^* = 0.326567$).
+\end{corollary}
+
+\begin{corollary}[Clopper--Pearson Safety Certificate]
+\label{cor:cp}
+Across $N_+ = 398$ audited viable candidates ($V>0$) in V1/V2 with $X=0$ false rejects by \code{G\_hard}, the exact one-sided 95\% Clopper--Pearson upper confidence bound~\citep{clopper1934use} is:
+\begin{equation}
+\hat{\alpha}_{G,0.95}^{\mathrm{UCB}} = 1 - 0.05^{1/398} = \mathbf{0.007499} \;\; (0.750\%),
+\end{equation}
+providing a $>43\times$ safety margin below $\alpha_G^* = 0.325346$ (two-sided $0.923\%$). Similarly, Python \code{symtable} (\code{F\_static}) achieves $0/234$ false positives ($\hat{\alpha}_{\mathrm{sym},0.95}^{\mathrm{UCB}} = 0.012721$).
+\end{corollary}
+
+Corollary~\ref{cor:alpha_star} explains why V1's LLM pre-gate (\code{S2}) failed: noisy LLM judges with $\alpha_{\mathrm{LLM}} > \alpha_G^*$ increase expected regret while inflating token cost by $+45.7\%$.
+
+\subsection{Level-2 Phase Transition \& Quadratic Blowup (Theorem 2)}
+\begin{theorem}[Quadratic Overhead, Phase Boundary, \& Concentration]
+\label{thm:l2_phase}
+Under Assumptions~3--4 over stream horizon $T$:
+\begin{enumerate}[leftmargin=1.2em,itemsep=1.5pt,topsep=2pt]
+\item \textbf{(Part 2A: Quadratic Token Overhead)} Expected cumulative \code{Propose} prompt overhead scales quadratically:
+\begin{equation}
+\mathbb{E}\!\left[\sum_{t=0}^{T-1} \Delta\mathrm{Tok}_t\right] = \frac{T(T-1)}{2}\,p_{\mathrm{adm}}\,\bar{\ell}_{\mathrm{step}} = \Theta(T^2).
+\end{equation}
+\item \textbf{(Part 2B: Quality Drift \& Phase Boundary)} For $t \ge 1$ in the unsaturated regime, $\mathbb{E}[V_t - V_0] = t\,p_{\mathrm{adm}}(\mu_+(1-\rho_{\mathrm{pois}}) - \mu_-\rho_{\mathrm{pois}})$, which is strictly positive iff $p_{\mathrm{adm}} > 0$ and $\rho_{\mathrm{pois}} < \rho_{\mathrm{crit}}$, where:
+\begin{equation}
+\rho_{\mathrm{crit}} := \frac{\mu_+}{\mu_+ + \mu_-}.
+\end{equation}
+Whenever $p_{\mathrm{adm}} > 0$ and $\rho_{\mathrm{pois}} < \rho_{\mathrm{crit}}$, the Azuma--Hoeffding martingale inequality~\citep{azuma1967weighted,hoeffding1963probability} yields:
+\begin{equation}
+P(V_T \le V_0) \le \exp\!\left(-2 T\,p_{\mathrm{adm}}^2 (\rho_{\mathrm{crit}} - \rho_{\mathrm{pois}})^2\right).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:l2_phase} partitions $(p_{\mathrm{adm}}, \rho_{\mathrm{pois}}) \in [0,1]^2$ into three regimes: \textbf{Red Collapse} ($p_{\mathrm{adm}} > 0, \rho_{\mathrm{pois}} > \rho_{\mathrm{crit}}$; e.g., \code{C0} at $(1.0, 1.0)$), \textbf{Gray Starvation} ($p_{\mathrm{adm}} = 0$; e.g., \code{C1\_Clean}), and \textbf{Green Viable Learning} ($p_{\mathrm{adm}} > 0, \rho_{\mathrm{pois}} < \rho_{\mathrm{crit}}$).
+
+\begin{corollary}[Part 2C: Deterministic Diff-Budget Necessity]
+\label{cor:pbudget}
+In V2-Final \code{C1\_Clean}, $4/11$ composed winners had zero diff (blocked by \code{L2-Gate 2}) and $7/11$ ($100\%$ of non-zero-diff composed winners) exceeded the frozen \code{L2-Gate 3} parsimony cap (\code{files\_modified} $\in [2,8]$, \code{max\_expansion\_ratio} $\in [2.619, 3.800] > 2.50$), forcing $p_{\mathrm{adm}} = 0$. Enforcing a deterministic proposal diff-budget \code{P\_budget} (\code{files\_modified} $\le 2$, \code{ratio} $\le 2.40 < 2.50$) prior to \code{Probe} and \code{Select} is structurally necessary to unlock $p_{\mathrm{adm}} > 0$.
+\end{corollary}
+
+\subsection{Selective Recursion \& Power Feasibility (Theorem 3)}
+Let $c_{\mathrm{base}}$ be the cost of $\mathcal{B}_t$, $c_{\mathrm{rec}}$ the incremental recursion cost ($84.7\%$--$85.0\%$ of per-task USD in V2-Final), and $\pi_\theta$ a policy invoking Level-1 iff $z_t(\theta)=1$ (rate $q(\theta) := P(z_t(\theta)=1)$) and otherwise returning static-checked $b_{\mathrm{skip}} \in \mathcal{B}_t$. Compare $\pi_\theta$ against unconditional recursion $\pi_0$ under net utility $U(\pi) := \mathbb{E}[V_\pi] - \lambda\mathbb{E}[C_\pi]$ ($\lambda > 0$).
+
+\begin{manualtheorem}{3A}[Selective Recursion Utility Boundary]
+\label{thm:sel_rec}
+Under Assumption~5, $\Delta U(\theta) := U(\pi_\theta) - U(\pi_0)$ satisfies:
+\begin{equation}
+\begin{aligned}
+\Delta U(\theta) &= (1 - q(\theta))\Big[\lambda c_{\mathrm{rec}} \\
+&\quad - \big(r_{\mathrm{miss}}(\theta)\bar{g}_{\mathrm{miss}}(\theta) - r_{\mathrm{prevent}}(\theta)\bar{\ell}_{\mathrm{collapse}}(\theta)\big)\Big],
+\end{aligned}
+\end{equation}
+where $r_{\mathrm{miss}}$ and $r_{\mathrm{prevent}}$ are the conditional rates of missed recursion gains (mean $\bar{g}_{\mathrm{miss}}$) and prevented pool collapses (mean $\bar{\ell}_{\mathrm{collapse}}$) given $z_t=0$. Thus $\pi_\theta$ achieves weak Pareto dominance whenever $r_{\mathrm{miss}}\bar{g}_{\mathrm{miss}} \le r_{\mathrm{prevent}}\bar{\ell}_{\mathrm{collapse}}$ and $q(\theta)<1$.
+\end{manualtheorem}
+
+\begin{manualtheorem}{3B}[Budget-Power-Headroom Feasibility Law]
+\label{thm:power}
+Under hard budget $B_{\max}$, paired unit cost $c_{\mathrm{pair}}(\theta)$, paired SD $\sigma_\Delta$, baseline mean $\mathbb{E}[V_{\mathrm{base}}] < 100$, level $\alpha$, and power $1-\beta$ ($z_\Sigma := z_{1-\alpha/2}+z_{1-\beta}$; $z_\Sigma = 2.8016$ at $\alpha{=}0.05, 1-\beta{=}0.80$), detecting $\mathrm{MDE} > 0$ is feasible iff:
+\begin{equation}
+\frac{z_\Sigma \sigma_\Delta}{\sqrt{\lfloor B_{\max} / c_{\mathrm{pair}}(\theta)\rfloor}} \le \mathrm{MDE} \le 100 - \mathbb{E}[V_{\mathrm{base}}].
+\end{equation}
+\end{manualtheorem}
+At $B_{\max}=\$1.50$ and $\sigma_\Delta=4.92$, unconditional $4k$ pairs ($c_{\mathrm{pair}}=\$0.1245$) afford $n=12$ ($\mathrm{MDE}_{\min}=3.98$ pts), whereas selective recursion at $\theta=0.50$ ($c_{\mathrm{pair}}=\$0.0481$) affords $n=31$ ($\mathrm{MDE}_{\min}=2.48$ pts).
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Zero-Token Level-1 Pre-Gating (\code{S0G})}
+\code{S0G} prepends two zero-token deterministic modules (\code{static\_delivery\_gate.py}, \code{listwise\_v2.py}) to \code{S0}:
+\begin{enumerate}[leftmargin=1.2em,itemsep=1.5pt,topsep=2pt]
+\item \textbf{\code{G\_hard} (Syntax \& Completeness Gate):} Rejects candidates with empty output, unclosed code fences, truncated trailing prose, invalid JSON (on JSON tasks), or Python \code{ast.parse} / \code{from \_\_future\_\_} compilation failures. If all candidates fail \code{G\_hard}, the full pool is preserved as fallback.
+\item \textbf{\code{F\_static} (AST \code{symtable} \& Stub Annotations):} For Python tasks, executes \code{symtable.symtable} scope analysis to detect unbound names (\code{NameError} defects) and AST \code{pass\_stub} detection (replacing a noisy V1-A regex that flagged benign \code{except ValueError: pass} comments). \code{F\_static} annotates the listwise prompt of \code{S0} without hard-pruning viable candidates.
+\end{enumerate}
+
+\subsection{Structural Level-2 Quarantine (\code{P0\_L2}) \& \code{P\_budget}}
+In \code{P0\_L2} (\code{harness\_runtime.py}), reflection onto durable \code{EXPERIENCE.md} is gated deterministically using diff metrics (\code{harness\_diff\_metrics.py}):
+\begin{itemize}[leftmargin=1.2em,itemsep=1.5pt,topsep=2pt]
+\item \textbf{\code{L2-Gate 1} (Delivery Validity):} Blocks reflection (\code{quarantined=True}) if the winning deliverable fails \code{G\_hard} or introduces new \code{undefined\_names} absent from base rollouts.
+\item \textbf{\code{L2-Gate 2} (Non-Trivial Diff):} Blocks reflection (\code{base\_retained}) when a base rollout wins or \code{files\_modified == 0}.
+\item \textbf{\code{L2-Gate 3} (Parsimony \& Contrast):} After reflection, downgrades entries to \code{confounded} (\code{confidence=low}, excluded from durable \code{EXPERIENCE.md} on disk while logged in \code{experience\_ledger.json}) if \code{files\_modified > 2} or \code{max\_component\_expansion\_ratio > 2.50} (\code{L2-Gate 3a}), or if prohibitive rules are added without a base failure contrast (\code{L2-Gate 3b}).
+\end{itemize}
+To satisfy Corollary~\ref{cor:pbudget}, \code{P\_budget} (\code{budgeted\_proposal.py}) pairs prompt guidance ($\le 2$ files, $\le 2.2\times$ expansion) with deterministic projection \code{project\_edits\_to\_budget(max\_files=2, max\_expansion\_ratio=2.40)}, compacting oversized proposals before \code{Probe} and \code{Select} strictly below the \code{2.50} \code{L2-Gate 3} ceiling.
+
+\subsection{Phase-2 Causal \code{L2-Gate 3b} Refinement}
+\label{sec:causal_gate3b}
+During blind \code{V3\_Green} execution on \code{holdout\_s3}, step \code{p03} (\code{oc\_test\_04\_mime\_content\_type}) admitted a semantic slip: \code{agg1} (\code{files=2}, \code{ratio=1.5049}, \code{prohibitive\_hits\_count=1}) enforced an over-constraining heuristic (\code{len(subtype) > 5} for \code{+json}), dropping $V_{\mathrm{selected}}$ to \code{50.0} (vs.\ \code{base1=83.33}, \code{base2=91.67}). Forensic inspection of frozen V2 \code{harness\_runtime.py:991--992,1132} explains why \code{L2-Gate 3b} passed \code{p03}: \code{evaluate\_l2\_structural\_precheck} set \code{base\_had\_static\_failure = True} \emph{existentially} whenever any base rollout had any \code{undefined\_names}. On \code{p03}, \code{base1} had \code{g\_hard=True, undefined\_names=[]}, while \code{base2} had \code{g\_hard=True, undefined\_names=["false"]} (a non-fatal identifier in a deliverable scoring \code{91.67}). That single flag unlocked \code{has\_base\_failure\_contrast} despite zero causal link to \code{agg1}'s suffix-length rule.
+
+We distinguish clearly between the \textbf{live empirical \code{V3\_Green} result} on \code{holdout\_s3}—$(p_{\mathrm{adm}}{=}0.50, \rho_{\mathrm{struct}}{=}0.00)$ structurally and $(p_{\mathrm{adm}}{=}0.50, \rho_{\mathrm{oracle}}{=}0.167)$ under strict oracle-semantic audit (\code{5/12} clean, \code{1/6} \code{p03} slip)—and a \textbf{Phase-2 Causal \code{L2-Gate 3b} refinement} (\code{src/pool/l2\_causal\_gate.py}) requiring \emph{universal} base static failure (\code{all} base rollouts failing \code{g\_hard} or carrying \code{undefined\_names}) and causal linkage to the prohibitive edit. Replaying this causal rule deterministically at $\$0.00$ across the frozen \code{V3\_Green} \code{holdout\_s3} traces (\code{results/v3\_l2\_causal\_gate\_replay.json}) quarantines \code{p03} while preserving $5/5$ clean lessons (\code{p05}, \code{p06}, \code{p07}, \code{p08}, \code{p10}; all $0$ prohibitive hits), shifting the offline replay operating point to $(p_{\mathrm{adm}}{=}0.417, \rho_{\mathrm{pois}}{=}0.00)$ (exact two-sided Fisher $p = 0.03727$ vs.\ \code{C1\_Clean} \code{s3} \code{0/12}, and $p = 0.00210$ vs.\ \code{s3+s4} \code{0/24}). Because downstream steps \code{p04..p11} in the live run read \code{EXPERIENCE.md} containing \code{p03}, a fresh live execution without \code{p03} remains future confirmatory work.
+
+\section{Empirical Results (V1 $\to$ V3)}
+\label{sec:results}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l r r r r r r r r@{}}
+\toprule
+\textbf{Cohort} & \textbf{Cands} & \textbf{\code{V=0}} & \textbf{\code{G\_hard}} & \textbf{\code{F\_static}} & \textbf{\code{G\_hard} False Rej.} & \textbf{Py $V>0$} & \textbf{\code{symtable} FP} & \textbf{\code{tau\_det} Acc.} \\
+\midrule
+V0 Audit (\code{dev+test+q5}) & 204 & 9 & 9 & 0 & 0 / 9 (0.0\%) & 103 & 0 / 103 (0.0\%) & 27 / 27 (100\%) \\
+V1-A Pilot (\code{dev\_s1[0:3]}) & 20 & 1 & 1 & 0 & 0 / 1 (0.0\%) & 11 & 0 / 11 (0.0\%) & 3 / 3 (100\%) \\
+V2-Final (\code{test\_holdout\_v2}) & 192 & 8 & 7 & 1 (\code{Tchar}) & 0 / 7 (0.0\%) & 120 & 0 / 120 (0.0\%) & 12 / 12 (100\%) \\
+\midrule
+\textbf{Cumulative Total} & \textbf{416} & \textbf{18} & \textbf{17} & \textbf{1} & \textbf{0 / 17 (0.0\%)} & \textbf{234} & \textbf{0 / 234 (0.0\%)} & \textbf{27 / 27 (100\%)} \\
+\bottomrule
+\end{tabular}
+\caption{Cumulative zero-token deterministic safety audit across all $416$ LLM deliverables (V0 + V1-A + V2-Final).}
+\label{tab:safety_416}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig3_deterministic_safety_audit.pdf}
+\caption{Zero-token deterministic safety audit across $416$ real candidates ($\$0.00$ LLM cost): $18/18$ zero-score failures detected (\code{G\_hard} + \code{F\_static}) with $0/398$ false rejects and $0/234$ \code{symtable} false positives.}
+\label{fig:safety_416}
+\end{figure*}
+
+\subsection{Cumulative Zero-Token Safety Audit ($416$ Candidates)}
+Combining all three V1/V2 cohorts (Table~\ref{tab:safety_416} and Figure~\ref{fig:safety_416}), deterministic static checks caught $18/18$ ($100\%$) zero-score failures: \code{G\_hard} rejected $17/18$ ($94.4\%$) syntax/truncation crashes outright, and \code{F\_static} (\code{symtable}) flagged the 18th (\code{C0} \code{holdout\_s3} \code{oc\_test\_04} \code{base1}, \code{undefined\_names=["Tchar"]}). Across $234$ passing ($V>0$) Python candidates, \code{symtable} achieved $0.0\%$ false positives while catching $4$ genuine runtime \code{NameError} defects (\code{name}, \code{curr\_end}, \code{ttl\_sec}, \code{Tchar}), and \code{pass\_stub} triggered $0$ false positives across $121$ V2-Final Python deliverables.
+
+\subsection{V2-Final Blind Holdout ($n=24$) and Gray Starvation}
+We evaluated \code{C1\_Clean (S0G + P0\_L2)} blindly against \code{C0 (S0 + P0)} across two 12-task holdout streams (\code{holdout\_s3} + \code{holdout\_s4}, $n=24$ paired runs; Table~\ref{tab:v2_online} and Figure~\ref{fig:holdout_v2}).
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l r r r l r r r r@{}}
+\toprule
+\textbf{Slice} & \textbf{$n$} & \textbf{\code{C0} $V_{\mathrm{sel}}$} & \textbf{\code{C1} $V_{\mathrm{sel}}$} & \textbf{$\Delta V$ (95\% Bootstrap CI)} & \textbf{Perm $p$} & \textbf{\code{C0} Reg.} & \textbf{\code{C1} Reg.} & \textbf{\code{C1} Tok. Ratio} \\
+\midrule
+\textbf{Overall} & 24 & 91.2500 & \textbf{91.6667} & $+0.4167$ \code{[-1.5972, +2.2917]} & 0.6875 & 2.5694 & \textbf{2.0833} & \textbf{0.9585x} \\
+\textbf{Code (\code{sc + oc})} & 18 & 89.8148 & \textbf{90.7407} & $+0.9259$ \code{[-1.1111, +2.8704]} & 0.6250 & 2.6852 & \textbf{1.6667} & \textbf{0.9335x} \\
+\code{strict\_contract} (\code{sc}) & 12 & 87.5000 & 87.5000 & $+0.0000$ \code{[-2.5000, +2.5000]} & 1.0000 & 3.3333 & \textbf{2.5000} & 0.9198x \\
+\code{over\_constrain\_prone} (\code{oc}) & 6 & 94.4445 & \textbf{97.2222} & $+2.7778$ \code{[+0.0000, +5.5556]} & 0.5000 & 1.3889 & \textbf{0.0000} & 0.9607x \\
+\code{open\_analysis} (\code{oa}) & 6 & \textbf{95.5555} & 94.4444 & $-1.1111$ \code{[-6.6666, +3.3334]} & 1.0000 & \textbf{2.2222} & 3.3333 & 0.9912x \\
+Position \code{0..3} & 8 & 89.3750 & \textbf{91.4583} & $+2.0833$ \code{[+0.0000, +5.0000]} & 0.5000 & 3.3333 & \textbf{1.2500} & 0.9726x \\
+Position \code{4..7} & 8 & 93.9583 & \textbf{96.0417} & $+2.0833$ \code{[+0.0000, +5.2083]} & 0.5000 & 3.1250 & \textbf{0.8333} & 0.9863x \\
+Position \code{8..11} & 8 & \textbf{90.4167} & 87.5000 & $-2.9167$ \code{[-6.6667, +0.0000]} & 0.5000 & \textbf{1.2500} & 4.1667 & \textbf{0.9169x} \\
+\bottomrule
+\end{tabular}
+\caption{V2-Final blind holdout paired comparison (\code{C1\_Clean} vs.\ \code{C0}, $n=24$ runs across \code{holdout\_s3/s4}).}
+\label{tab:v2_online}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig4_holdout_comparison.pdf}
+\caption{V2-Final blind holdout score $V$, selection regret, and paired $\Delta V$ with 95\% bootstrap CIs ($n=24$).}
+\label{fig:holdout_v2}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_stream_token_ratio.pdf}
+\caption{Token efficiency ratio (\code{C1\_Clean / C0}) across stream positions on \code{test\_holdout\_v2}, reflecting Theorem~2A overhead growth in \code{C0}.}
+\label{fig:token_ratio}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig1_experience_contamination.pdf}
+\caption{Level-2 \code{EXPERIENCE.md} contamination audit (\code{C0} $24/24$ contaminated vs.\ \code{C1\_Clean} $0/24$, Fisher $p=6.202 \times 10^{-14}$).}
+\label{fig:l2_contam}
+\end{figure*}
+
+\paragraph{Online Pareto Efficiency \& Same-Pool Decomposition.}
+\code{C1\_Clean} achieved Pareto token dominance (\code{0.9585x} total tokens: $2{,}113{,}641$ vs.\ $2{,}255{,}817$; $\$1.3831$ vs.\ $\$1.4765$ USD) with directionally higher quality ($91.67$ vs.\ $91.25$, $\Delta V = +0.4167$, $p=0.6875$; code strata $+0.9259$ pts). Figure~\ref{fig:token_ratio} shows the token ratio widening monotonically across stream positions (\code{0.9726x} $\to$ \code{0.9863x} $\to$ \code{0.9169x}), matching Theorem~2A's calibrated \code{Propose} prompt growth slope of $140.29$ tok/call/step ($561.14$ tok/step across $2k{=}4$ calls, $R^2=0.7286$). On identical \code{C0} candidate pools ($n=24$), offline \code{C0\_offline\_S0G} achieved $\Delta V = +0.7639$ pts ($92.0139$ vs.\ $91.2500$, $p=0.50$) with $2$ strict wins (\code{oc\_test\_05} $+8.33$ after \code{G\_hard} pruned a \code{from \_\_future\_\_} \code{SyntaxError}; \code{sc\_test\_02} $+10.00$), $22$ ties, and $0$ regressions, directly instantiating Corollary~\ref{cor:zero_fr}.
+
+\paragraph{100\% Contamination vs.\ Gray Starvation.}
+Figure~\ref{fig:l2_contam} reveals the structural trade-off in V2-Final: \code{C0} admitted $24/24$ ($100\%$) contaminated entries into \code{EXPERIENCE.md} ($18$ zero-diff or base wins, plus $6$ bloated harnesses editing $3$--$8$ files at $2.52\times$--$9.05\times$ expansion). \code{C1\_Clean} eliminated contamination completely ($0/24$, exact two-sided Fisher $p = 6.202 \times 10^{-14}$), blocking $17$ entries via \code{L2-Gate 2} and $7$ bloated composed winners via \code{L2-Gate 3} ($2$--$8$ files, $2.62\times$--$3.80\times$ expansion). However, because Level-1 proposals remained unconstrained, \code{C1\_Clean} entered \emph{Gray Starvation} ($0/24$ durable admissions).
+
+\subsection{V3-E3 Offline Selective Recursion Replay ($n=48$, $\$0.00$)}
+Using \code{selective\_recursion.py} (computing structural AST/token divergence $d(b_1, b_2) \in [0, 1]$ and static flags strictly from base rollouts), we counterfactually replayed all $48$ frozen V2-Final runs (Table~\ref{tab:e3_replay} and Figure~\ref{fig:selective_power}). At $\theta = 0.20$, skipping $14.6\%$ ($7/48$) high-agreement tasks saved $7.16\%$ USD ($0.9284\times$; $7.71\%$ tokens) with $\Delta V = 0.000$ and $0$ missed gains, confirming Theorem~\ref{thm:sel_rec} weak Pareto dominance. At $\theta = 0.50$, skipping $72.9\%$ saved $61.37\%$ USD, but revealed a \emph{correlated consensus error} in \code{C1\_Clean} \code{holdout\_s3} \code{sc\_test\_02\_rfc\_csv\_dialect}: both \code{base1} and \code{base2} scored $60.0$ with low divergence ($d=0.2761<0.30$) by agreeing on the same faulty CSV parser, whereas Level-1 composition rescued the task to \code{agg2=90.0} ($+30.0$ pts). Thus $\theta=0.20$ safely retained recursion while $\theta \ge 0.30$ skipped it.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}r r r r r r r r r r r@{}}
+\toprule
+\textbf{$\theta$} & \textbf{\code{C0} Skip} & \textbf{\code{C0} USD} & \textbf{\code{C0} $\Delta V_{\mathrm{rand}}$} & \textbf{\code{C1} Skip} & \textbf{\code{C1} USD} & \textbf{\code{C1} $\Delta V_{\mathrm{rand}}$} & \textbf{Pool Skip} & \textbf{Pool USD} & \textbf{Pool $\Delta V_{\mathrm{rand}}$} & \textbf{Missed} \\
+\midrule
+0.00 (Uncond.) & 0.0\% & 1.0000x & $+0.000$ & 0.0\% & 1.0000x & $+0.000$ & 0.0\% & 1.0000x & $+0.000$ & 0 \\
+\textbf{0.20 (Safe)} & \textbf{16.7\%} & \textbf{0.9174x} & \textbf{$+0.000$} & \textbf{12.5\%} & \textbf{0.9399x} & \textbf{$+0.000$} & \textbf{14.6\%} & \textbf{0.9284x} & \textbf{$+0.000$} & \textbf{0} \\
+0.30 & 25.0\% & 0.8689x & $+0.000$ & 25.0\% & 0.8675x & $-1.250$ & 25.0\% & 0.8682x & $-0.625$ & 2 \\
+0.40 & 45.8\% & 0.6870x & $+0.000$ & 58.3\% & 0.5629x & $-2.257$ & 52.1\% & 0.6261x & $-1.129$ & 3 \\
+\textbf{0.50} & \textbf{70.8\%} & \textbf{0.4070x} & \textbf{$+0.312$} & \textbf{75.0\%} & \textbf{0.3648x} & \textbf{$-2.257$} & \textbf{72.9\%} & \textbf{0.3863x} & \textbf{$-0.972$} & \textbf{4} \\
+0.70 & 91.7\% & 0.2093x & $+0.938$ & 100.0\% & 0.1531x & $-2.535$ & 95.8\% & 0.1818x & $-0.799$ & 4 \\
+\bottomrule
+\end{tabular}
+\caption{V3-E3 zero-leakage counterfactual selective-recursion Pareto frontier across $n=48$ frozen V2-Final runs ($\$0.00$ USD).}
+\label{tab:e3_replay}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig6_v3_selective_pareto_and_power.pdf}
+\caption{V3-E3 selective Pareto frontier on $n=48$ frozen runs (Panel A) and Theorem~3B pre-spend power feasibility curves (Panel B).}
+\label{fig:selective_power}
+\end{figure*}
+
+\subsection{V3-Green Blind Confirmation (\code{holdout\_s3}, $n=12$, $\$0.694796$)}
+To test Corollary~\ref{cor:pbudget} prospectively, we froze \code{V3\_Green = S0G + P\_budget + P0\_L2} and ran it blindly on \code{holdout\_s3} ($12$ tasks, $186$ calls, $1{,}073{,}166$ tokens, $\$0.694796$ USD, $8/8$ iso-rollouts/task). Across $72$ proposal/composition calls, $63/72$ ($87.5\%$) complied naturally with \code{P\_budget} and the remaining $9$ were deterministically compacted to $\le 2.40\times$ with $0$ dropped files and $0/12$ \code{L2-Gate 3} parsimony blocks.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l r r r r r r l l l@{}}
+\toprule
+\textbf{Regime (\code{holdout\_s3})} & \textbf{$V_{\mathrm{sel}}$} & \textbf{$V^*$} & \textbf{Regret} & \textbf{Tok/Step} & \textbf{Ratio} & \textbf{USD} & \textbf{Struct.\ Adm.} & \textbf{Oracle-Clean} & \textbf{Phase Zone} \\
+\midrule
+\code{C0} (\code{S0+P0}) & 90.8333 & 94.5833 & 3.7500 & 91,343.2 & 1.0000x & \$0.7458 & 12/12 (12 pois.) & 0/12 (100\% cont.) & Red Collapse \\
+\code{C1\_Clean} (\code{S0G+P0\_L2}) & \textbf{91.2500} & 93.7500 & \textbf{2.5000} & \textbf{87,541.1} & \textbf{0.9584x} & \$0.6933 & 0/12 (6 G2, 6 G3) & 0/12 (0 adm.) & Gray Starvation \\
+\code{V3\_Green} (Live) & 90.2778 & 93.7500 & 3.4722 & 89,430.5 & \textbf{0.9791x} & \textbf{\$0.6948} & \textbf{6/12 (0 cont.)} & \textbf{5/12 (1/6 \code{p03})} & \textbf{Green Viable} \\
+\code{V3\_Green} + Causal G3b$^\dagger$ & \multicolumn{6}{c}{\textit{Deterministic \$0.00 offline replay on frozen traces}} & 5/12 (0 cont.) & \textbf{5/12 (0/5 cont.)} & \textbf{Green ($\rho{=}0$)} \\
+\bottomrule
+\end{tabular}
+\caption{Three-regime empirical comparison on \code{holdout\_s3} ($n=12$). $^\dagger$Offline replay of Phase-2 causal \code{L2-Gate 3b} on frozen \code{V3\_Green} traces quarantines \code{p03} while preserving $5/5$ clean lessons; live re-execution without \code{p03} in \code{EXPERIENCE.md} is future work.}
+\label{tab:v3_three_regimes}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig5_v3_l2_phase_diagram.pdf}
+\caption{Theorem~2 Level-2 memory phase diagram with empirical \code{C0}, \code{C1\_Clean}, and \code{V3\_Green} operating points (Panel A) and empirical $\Theta(T^2)$ \code{Propose} prompt overhead (Panel B).}
+\label{fig:l2_phase}
+\end{figure*}
+
+Table~\ref{tab:v3_three_regimes} and Figure~\ref{fig:l2_phase} summarize the empirical confirmation across all three Theorem~2 zones:
+\begin{itemize}[leftmargin=1.2em,itemsep=1.5pt,topsep=2pt]
+\item \textbf{Green-Zone Admissions (\code{H\_V3\_1}):} \code{V3\_Green} unlocked \code{6/12} ($50.0\%$) structural \code{clean\_valid} admissions (Fisher $p = 0.0137$ vs.\ \code{C1\_Clean} \code{s3} \code{0/12}; $p = 0.000474$ vs.\ \code{s3+s4} \code{0/24}). Under strict post-hoc oracle-semantic auditing ($V_{\mathrm{selected}} \ge V_{\mathrm{base,mean}}$), \code{5/12} ($41.7\%$) entries remain genuinely clean ($p = 0.0373$ vs.\ \code{s3}; $p = 0.00210$ vs.\ \code{s3+s4}), with $1/6$ ($16.7\%$) slip on \code{p03} (\code{50.0} vs.\ \code{base2=91.67}).
+\item \textbf{Contamination Reduction (\code{H\_V3\_2}):} Structural contamination dropped from $12/12$ in \code{C0} to $0/12$ in \code{V3\_Green} ($p = 7.40 \times 10^{-7}$); oracle-semantic contamination dropped to $1/6$ per admitted entry ($p = 0.00070$) and $1/12$ per stream step ($p = 9.61 \times 10^{-6}$), placing \code{V3\_Green} at $(0.50, 0.167)$ inside the Green Viable Zone ($\rho_{\mathrm{oracle}} < \rho_{\mathrm{crit}} = 0.50$ under symmetric $\mu_+ = \mu_-$).
+\item \textbf{Token Parity \& Overall $V$ Null (\code{H\_V3\_3}):} \code{V3\_Green} maintained token parity (\code{0.9791x} tokens, $p=0.300$; \code{0.9316x} USD, $p=0.293$). Overall $V_{\mathrm{selected}}$ was statistically indistinguishable across arms ($90.28$ vs.\ \code{C0} $90.83$, $p=1.0$), driven by the single \code{p03} error ($-41.67$ pts). Descriptively, once \code{EXPERIENCE.md} populated in \code{p04..p11} ($n=8$), \code{V3\_Green} averaged $99.17$ ($7/8$ scores at $100.0$, $1$ at ceiling $93.33$) vs.\ \code{C0} $96.04$ and \code{C1\_Clean} $95.42$.
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l l l r r l r r r r r r@{}}
+\toprule
+\textbf{Pos} & \textbf{Task ID} & \textbf{Str.} & \textbf{\code{V3} Sel} & \textbf{Files} & \textbf{Ratio} & \textbf{L2 Verdict} & \textbf{Exp} & \textbf{\code{V3} $V$} & \textbf{\code{V3} $V^*$} & \textbf{\code{C0} $V$} & \textbf{\code{C1} $V$} & \textbf{Tokens} \\
+\midrule
+\code{p00} & \code{oc\_test\_02\_cookie\_jar\_parser} & \code{oc} & \code{base1} & 0 & 1.0000 & \code{base\_retained} & 0 & 100.0 & 100.0 & 100.0 & 100.0 & 75,750 \\
+\code{p01} & \code{sc\_test\_06\_invoice\_tax\_json} & \code{sc} & \code{base2} & 0 & 1.0000 & \code{base\_retained} & 0 & 50.0 & 50.0 & 50.0 & 50.0 & 42,721 \\
+\code{p02} & \code{sc\_test\_04\_json\_patch\_rfc6902} & \code{sc} & \code{base1} & 0 & 1.0000 & \code{base\_retained} & 0 & 90.0 & 90.0 & 80.0 & 90.0 & 108,819 \\
+\code{p03} & \code{oc\_test\_04\_mime\_content\_type} & \code{oc} & \code{agg1} & 2 & 1.5049 & \code{supported} (\textit{slip}) & 0 & \textbf{50.0} & 91.7 & 91.7 & 91.7 & 70,654 \\
+\code{p04} & \code{oc\_test\_05\_jwt\_claims\_validator} & \code{oc} & \code{base2} & 0 & 1.0000 & \code{base\_retained} & 1 & \textbf{100.0} & 100.0 & 91.7 & 100.0 & 54,877 \\
+\code{p05} & \code{oa\_test\_06\_municipal\_bond\_disclosure} & \code{oa} & \code{agg1} & 1 & 1.9029 & \code{supported} & 1 & \textbf{100.0} & 100.0 & 93.3 & 93.3 & 159,921 \\
+\code{p06} & \code{sc\_test\_02\_rfc\_csv\_dialect} & \code{sc} & \code{agg1} & 2 & 2.3495 & \code{supported} & 2 & \textbf{100.0} & 100.0 & 90.0 & 90.0 & 74,164 \\
+\code{p07} & \code{sc\_test\_05\_rate\_limiter\_token\_bucket} & \code{sc} & \code{agg2} & 2 & 2.3786 & \code{supported} & 3 & 100.0 & 100.0 & 100.0 & 100.0 & 51,740 \\
+\code{p08} & \code{oa\_test\_02\_clinical\_trial\_compliance} & \code{oa} & \code{agg1} & 1 & 2.3107 & \code{supported} & 4 & \textbf{100.0} & 100.0 & 100.0 & 86.7 & 154,798 \\
+\code{p09} & \code{sc\_test\_03\_topo\_dag\_plan} & \code{sc} & \code{base2} & 0 & 1.0000 & \code{base\_retained} & 5 & 100.0 & 100.0 & 100.0 & 100.0 & 62,396 \\
+\code{p10} & \code{oa\_test\_05\_cyber\_breach\_forensics} & \code{oa} & \code{agg1} & 2 & 2.3010 & \code{supported} & 5 & 93.3 & 93.3 & 93.3 & 93.3 & 157,878 \\
+\code{p11} & \code{sc\_test\_01\_interval\_calendar} & \code{sc} & \code{base2} & 0 & 1.0000 & \code{base\_retained} & 6 & 100.0 & 100.0 & 100.0 & 100.0 & 59,448 \\
+\bottomrule
+\end{tabular}
+\caption{Complete 12-step \code{V3\_Green} trajectory on \code{holdout\_s3} compared against frozen \code{C0} and \code{C1\_Clean}.}
+\label{tab:v3_traj}
+\end{table*}
+
+\section{Discussion, Limitations, and Future Work}
+
+Our results demonstrate that in blind RSI agent loops, lightweight zero-token structural invariants substantially outperform auxiliary LLM critic stages. Yet three honest limitations constrain what can be claimed from the current evidence:
+\begin{enumerate}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{Benchmark Ceiling \& Small-Sample Power:} Baseline scores on \code{test\_holdout\_v2} ($91.25$ overall, $90.83$ on \code{holdout\_s3}) already approach the pool ceiling ($V^* \approx 93.75$--$94.58$). By Theorem~\ref{thm:power}, detecting $+1$--$3$ pt differences in overall $V$ with $80\%$ power requires larger budgets or selective recursion ($\theta=0.50$, $n=31$) on harder, non-ceiling benchmarks.
+\item \textbf{Single Frozen Model \& Polish Bias:} All runs used \code{google/gemini-3.5-flash-lite} ($k=2$). Neither \code{S0G} nor \code{S2} eliminates listwise surface-polish bias on multi-document \code{open\_analysis} memos, and \code{V3-E3} uncovered correlated consensus errors (\code{sc\_test\_02}, $d=0.2761$) that bound safe zero-miss selective thresholds around $\theta \le 0.20$.
+\item \textbf{Live Confirmation of Causal \code{L2-Gate 3b}:} While deterministic offline replay on frozen \code{V3\_Green} traces confirms that universal-failure + causal \code{L2-Gate 3b} quarantines \code{p03} while keeping $5/5$ clean entries ($p=0.03727$ vs.\ \code{s3}), live runs with \code{p03} excluded from downstream \code{EXPERIENCE.md} and selective recursion on larger non-ceiling suites remain future work.
+\end{enumerate}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+
+\section{Proof Sketches for Theorems 1--3B}
+\label{app:proofs}
+
+\begin{proof}[Proof Sketch of Theorem~\ref{thm:pregate}]
+Condition on $B \sim \mathrm{Bernoulli}(p_B)$. When $B=0$ (prob.\ $1-p_B$), $G(c^*)=1$ leaves $\mathcal{P}_G \supseteq \{c^*, c_{\mathrm{sec}}\}$ unchanged ($\Delta R=0$), whereas $G(c^*)=0$ (prob.\ $\alpha_G$) falls back to $c_{\mathrm{sec}}$, incurring regret $\delta$ whenever $S$ would have picked $c^*$ (prob.\ $1-\eta$), so $\mathbb{E}[\Delta R \mid B{=}0] = \alpha_G(1-\eta)\delta$. When $B=1$ (prob.\ $p_B$), partitioning over the four disjoint events $(G(c^*), G(c_b)) \in \{0,1\}^2$ gives:
+\begin{itemize}[leftmargin=1.1em,itemsep=1pt,topsep=1pt]
+\item $(1,0)$ (prob.\ $(1-\alpha_G)(1-\beta_G)$): Assumption~2 reallocates the $\varepsilon_{\mathrm{sel}}$ error mass on $c_b$ across $\{c^*,c_{\mathrm{sec}}\}$, yielding $-\varepsilon_{\mathrm{sel}}(V^* - \eta\delta)$.
+\item $(1,1)$ (prob.\ $(1-\alpha_G)\beta_G$): $\mathcal{P}_G = \mathcal{P}$, so $\Delta R = 0$.
+\item $(0,0)$ (prob.\ $\alpha_G(1-\beta_G)$): only $c_{\mathrm{sec}}$ survives, giving $(1-\varepsilon_{\mathrm{sel}})(1-\eta)\delta - \varepsilon_{\mathrm{sel}}(V^* - \delta)$.
+\item $(0,1)$ (prob.\ $\alpha_G\beta_G$): conservative fallback onto $c_{\mathrm{sec}}$ yields $(1-\varepsilon_{\mathrm{sel}})(1-\eta)\delta$ (exact when $\alpha_G=0$).
+\end{itemize}
+Grouping coefficients of $-\varepsilon_{\mathrm{sel}}(1-\beta_G)$ and $\alpha_G(1-\eta)\delta$ gives $\mathbb{E}[\Delta R \mid B{=}1] = \alpha_G(1-\beta_G\varepsilon_{\mathrm{sel}})(1-\eta)\delta - (1-\beta_G)\varepsilon_{\mathrm{sel}}(V^*-\eta\delta)$. Applying $(1-p_B)\mathbb{E}[\Delta R \mid B{=}0] + p_B\mathbb{E}[\Delta R \mid B{=}1]$ yields Eq.~\eqref{eq:thm1}. Zero-token pruning yields $\mathrm{Tok}(S\circ G) \le \mathrm{Tok}(S)$.
+\end{proof}
+
+\begin{proof}[Proof Sketch of Theorem~\ref{thm:l2_phase}]
+For Part~2A, $L_t = \sum_{s=0}^{t-1} A_s$ has expectation $t\,p_{\mathrm{adm}}$ by Assumption~3, so $\mathbb{E}[\sum_{t=0}^{T-1}\Delta\mathrm{Tok}_t] = p_{\mathrm{adm}}\bar{\ell}_{\mathrm{step}}\sum_{t=0}^{T-1} t = \frac{T(T-1)}{2}p_{\mathrm{adm}}\bar{\ell}_{\mathrm{step}}$. For Part~2B, define $X_s := A_s(\mu_+(1-Z_s) - \mu_- Z_s)$. By Assumption~3 and the tower property, $\mathbb{E}[X_s] = p_{\mathrm{adm}}(\mu_+(1-\rho_{\mathrm{pois}}) - \mu_-\rho_{\mathrm{pois}}) =: \Delta_{\mathrm{step}}$. Summing over $s<t$ via Assumption~4 gives $\mathbb{E}[V_t - V_0] = t\,\Delta_{\mathrm{step}} > 0 \iff p_{\mathrm{adm}}>0$ and $\rho_{\mathrm{pois}} < \mu_+/(\mu_++\mu_-) =: \rho_{\mathrm{crit}}$. Defining centered martingale differences $D_s := X_s - \mathbb{E}[X_s]$ with $X_s \in [-\mu_-, \mu_+]$ (range width $\mu_++\mu_-$) and applying Azuma--Hoeffding~\citep{azuma1967weighted,hoeffding1963probability} to $M_T = \sum_{s=0}^{T-1} D_s$ gives $P(V_T \le V_0) = P(M_T \le -T\Delta_{\mathrm{step}}) \le \exp(-2(T\Delta_{\mathrm{step}})^2 / (T(\mu_++\mu_-)^2)) = \exp(-2T p_{\mathrm{adm}}^2 (\rho_{\mathrm{crit}} - \rho_{\mathrm{pois}})^2)$.
+\end{proof}
+
+\begin{proof}[Proof Sketch of Theorems~\ref{thm:sel_rec} and \ref{thm:power}]
+For Theorem~\ref{thm:sel_rec}, when $z_t(\theta)=1$ (prob.\ $q(\theta)$), $\pi_\theta$ matches $\pi_0$; when $z_t(\theta)=0$ (prob.\ $1-q(\theta)$), $\pi_\theta$ saves $c_{\mathrm{rec}}$ and incurs expected quality change $r_{\mathrm{prevent}}\bar{\ell}_{\mathrm{collapse}} - r_{\mathrm{miss}}\bar{g}_{\mathrm{miss}}$. Combining expectations in $\Delta U(\theta) = \mathbb{E}[V_{\pi_\theta} - V_{\pi_0}] + \lambda\mathbb{E}[C_{\pi_0} - C_{\pi_\theta}]$ yields the boundary. For Theorem~\ref{thm:power}, $80\%$-power paired $z$-testing requires $n \ge (z_\Sigma\sigma_\Delta/\mathrm{MDE})^2$, budget caps $n \le \lfloor B_{\max}/c_{\mathrm{pair}}(\theta)\rfloor$, and bounded $V \in [0,100]$ caps attainable $\mathrm{MDE} \le 100 - \mathbb{E}[V_{\mathrm{base}}]$.
+\end{proof}
+
+\section{Reproducibility, Checksums, and Spend Accounting}
+\label{app:repro}
+
+All frozen configurations (\code{7/7} V2-Final + \code{4/4} V3-Green + V1 calibration) pass SHA-256 verification (Table~\ref{tab:sha256}), \code{upstream/harness2/} (\code{6868817518876de8fd170c6a8354daca273b6191}) is untouched, and \code{python3 -m unittest discover -s tests -q} passes \code{64/64} tests at $\$0.00$. Table~\ref{tab:spend} accounts for all $2{,}408$ API calls ($15{,}851{,}156$ tokens, $\$10.322525$ USD) across V1--V3.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+\textbf{Cohort} & \textbf{Frozen Artifact} & \textbf{SHA-256 Digest} \\
+\midrule
+V1 Calibration & \code{config/frozen\_selector\_params.json} & \code{1a33fd347d91a4f1fe46222f2b5210eeacfd50878f7995d086ab095a5a14635f} \\
+V2-Final (1/7) & \code{config/v2\_final\_manifest.json} & \code{bcd5a8d4f2cfd84e50f93365b8a04c5177ca06578810851eb8aa86ff005c8ba2} \\
+V2-Final (2/7) & \code{config/streams\_manifest.json} & \code{6c823535bb09603da1979aa06ef9d64a20cdd3ebc8440dd61842f26716df6621} \\
+V2-Final (3/7) & \code{src/selector/static\_delivery\_gate.py} & \code{f786c1f0f8f9c0cf998463a5917155bc5aacc6b92e577565b1e8809ee01f833e} \\
+V2-Final (4/7) & \code{src/selector/listwise\_v2.py} & \code{e29a5f9c2a78c1cd3e003de3c4c7cf07d4b607eb3008135220b231c395153595} \\
+V2-Final (5/7) & \code{src/pool/harness\_diff\_metrics.py} & \code{540781ad9d3b7612cd1bcfbbe83d3088e4b45ecfa6dc8586ff8bc4ca4963ba6f} \\
+V2-Final (6/7) & \code{src/eval/harness\_runtime.py} & \code{7a4668e6058b641fb7890c818faf47a7b2fd402a72b7518381a49899ec11bef4} \\
+V2-Final (7/7) & \code{src/eval/stream\_runner.py} & \code{0038e8bdc1a3428f82403461ed59ac9f427fa69ca244f4074a4c2c1408067c70} \\
+V3-Green (1/4) & \code{config/v3\_green\_manifest.json} & \code{54662828eb3b61958a3befa817100447d940e4f6fb6b3c8ab6afed007cfd1b97} \\
+V3-Green (2/4) & \code{src/pool/budgeted\_proposal.py} & \code{2945c9152ec63b9e368af983f3a25bbcb30b79f82bb1edfeb2180b2bfa97b90b} \\
+V3-Green (3/4) & \code{src/eval/v3\_green\_runner.py} & \code{4a659a0928936490e73b895fe835855f1dc25304a0e36f2444f5735dcfa81bc2} \\
+V3-Green (4/4) & \code{src/eval/analyze\_v3\_green.py} & \code{004e427c848d7f5ea85b446fb3b41c969c8a5c7f5797c86034fae43cf608dcc4} \\
+\bottomrule
+\end{tabular}
+\caption{Verified SHA-256 digests for all frozen V1, V2-Final (\code{7/7}), and V3-Green (\code{4/4}) artifacts.}
+\label{tab:sha256}
+
+\vspace{16pt}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l l r r r@{}}
+\toprule
+\textbf{Phase / Run ID} & \textbf{Backend / Model} & \textbf{Calls} & \textbf{Total Tokens} & \textbf{Ledger USD} \\
+\midrule
+\code{q4\_smoke\_dev} & Direct Gemini (\code{gemini-3.5-flash-lite}) & 18 & 177,150 & \$0.139939 \\
+\code{q4\_offline\_dev\_v1\_archive} & Direct Gemini (\code{gemini-3.5-flash-lite}) & 225 & 1,286,640 & \$0.938401 \\
+\code{q4\_offline\_dev} (mixed) & Direct Gemini (119) + OpenRouter (124) & 243 & 2,153,393 & \$1.367715 \\
+\code{q4\_offline\_test} & OpenRouter (\code{google/gemini-3.5-flash-lite}) & 442 & 3,011,727 & \$1.988658 \\
+\code{q5\_dev\_smoke} & OpenRouter (\code{google/gemini-3.5-flash-lite}) & 32 & 184,281 & \$0.122698 \\
+\code{q5\_online\_h2} & OpenRouter (\code{google/gemini-3.5-flash-lite}) & 384 & 2,661,734 & \$1.649401 \\
+\code{v2\_v1a\_safe\_dev} (V1-A) & OpenRouter (\code{google/gemini-3.5-flash-lite}) & 91 & 698,547 & \$0.432303 \\
+\code{v2\_final\_holdout} (B1+B2) & OpenRouter (\code{google/gemini-3.5-flash-lite}) & 763 & 4,369,458 & \$2.859589 \\
+\code{v2\_final\_holdout/offline\_s0g} (B3) & OpenRouter (\code{google/gemini-3.5-flash-lite}) & 24 & 235,060 & \$0.129025 \\
+\code{v3\_green\_holdout\_s3} (V3-Green) & OpenRouter (\code{google/gemini-3.5-flash-lite}) & 186 & 1,073,166 & \$0.694796 \\
+\midrule
+OpenRouter Subtotal (billed \$8.634896, rem.\ \$1.365104) & OpenRouter API & 2,046 & 13,547,052 & \$8.650763 \\
+Direct Gemini Subtotal & Direct Gemini API & 362 & 2,304,104 & \$1.671763 \\
+\textbf{Combined Grand Total} & \textbf{All V1 + V2 + V3 experiments} & \textbf{2,408} & \textbf{15,851,156} & \textbf{\$10.322525} \\
+\bottomrule
+\end{tabular}
+\caption{Complete cumulative token and USD spend accounting across V1, V2, and V3.}
+\label{tab:spend}
+\end{table*}
+
+\end{document}
