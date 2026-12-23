@@ -1,3 +1,4 @@
+\pdfoutput=1
 \documentclass[10pt,twocolumn,letterpaper]{article}
 
 \usepackage[margin=0.68in,top=0.72in,bottom=0.72in,columnsep=0.24in]{geometry}
@@ -25,10 +26,10 @@
   citecolor=AccentBlue,
   urlcolor=AccentBlue,
   pdftitle={Zero-Token Structural Verification and Budgeted Anti-Poisoning for Recursive Self-Improving Agent Harnesses},
-  pdfauthor={Facundo (fAcuggod)}
+  pdfauthor={Facundo Antelo}
 }
 
-\graphicspath{{../results/figures/}}
+\graphicspath{{figures/}{../results/figures/}}
 
 \captionsetup{font=small,labelfont=bf,skip=4pt}
 \setlength{\emergencystretch}{2em}
@@ -64,10 +65,10 @@
 \vspace{4pt}
 {\Large\bfseries Zero-Token Structural Verification and Budgeted Anti-Poisoning\\for Recursive Self-Improving Agent Harnesses\par}
 \vspace{6pt}
-{\normalsize Facundo (\code{fAcuggod})\par}
+{\normalsize Facundo Antelo\par}
 \vspace{2pt}
-{\small\textit{Harness2-Research-AdaptiveSelector-AntiPoisoning} \;\textbar\; Independent Research\par}
-{\footnotesize\href{https://github.com/fAcuggod/harness2-improvement-research}{\code{github.com/fAcuggod/harness2-improvement-research}} \;\textbar\; Frozen Executor: \code{google/gemini-3.5-flash-lite}\par}
+{\small Computer Science Student, Universidad de Buenos Aires (UBA), Buenos Aires, Argentina\par}
+{\footnotesize Code \& Data: \href{https://github.com/fAcuggod/harness2-improvement-research}{\code{github.com/fAcuggod/harness2-improvement-research}} \;\textbar\; Frozen Executor: \code{google/gemini-3.5-flash-lite}\par}
 \vspace{4pt}
 \end{center}
 \noindent\rule{\textwidth}{0.6pt}
@@ -334,7 +335,7 @@ Position \code{8..11} & 8 & \textbf{90.4167} & 87.5000 & $-2.9167$ \code{[-6.666
 \code{C1\_Clean} achieved Pareto token dominance (\code{0.9585x} total tokens: $2{,}113{,}641$ vs.\ $2{,}255{,}817$; $\$1.3831$ vs.\ $\$1.4765$ USD) with directionally higher quality ($91.67$ vs.\ $91.25$, $\Delta V = +0.4167$, $p=0.6875$; code strata $+0.9259$ pts). Figure~\ref{fig:token_ratio} shows the token ratio widening monotonically across stream positions (\code{0.9726x} $\to$ \code{0.9863x} $\to$ \code{0.9169x}), matching Theorem~2A's calibrated \code{Propose} prompt growth slope of $140.29$ tok/call/step ($561.14$ tok/step across $2k{=}4$ calls, $R^2=0.7286$). On identical \code{C0} candidate pools ($n=24$), offline \code{C0\_offline\_S0G} achieved $\Delta V = +0.7639$ pts ($92.0139$ vs.\ $91.2500$, $p=0.50$) with $2$ strict wins (\code{oc\_test\_05} $+8.33$ after \code{G\_hard} pruned a \code{from \_\_future\_\_} \code{SyntaxError}; \code{sc\_test\_02} $+10.00$), $22$ ties, and $0$ regressions, directly instantiating Corollary~\ref{cor:zero_fr}.
 
 \paragraph{100\% Contamination vs.\ Gray Starvation.}
-Figure~\ref{fig:l2_contam} reveals the structural trade-off in V2-Final: \code{C0} admitted $24/24$ ($100\%$) contaminated entries into \code{EXPERIENCE.md} ($18$ zero-diff or base wins, plus $6$ bloated harnesses editing $3$--$8$ files at $2.52\times$--$9.05\times$ expansion). \code{C1\_Clean} eliminated contamination completely ($0/24$, exact two-sided Fisher $p = 6.202 \times 10^{-14}$), blocking $17$ entries via \code{L2-Gate 2} and $7$ bloated composed winners via \code{L2-Gate 3} ($2$--$8$ files, $2.62\times$--$3.80\times$ expansion). However, because Level-1 proposals remained unconstrained, \code{C1\_Clean} entered \emph{Gray Starvation} ($0/24$ durable admissions).
+Figure~\ref{fig:l2_contam} reveals the structural trade-off in V2-Final: \code{C0} admitted $24/24$ ($100\%$) contaminated entries into \code{EXPERIENCE.md} ($18$ zero-diff or base wins, plus $6$ bloated harnesses editing $3$--$8$ files at $2.52\times$--$9.05\times$ expansion). \code{C1\_Clean} eliminated contamination completely ($0/24$, exact two-sided Fisher $p = 6.202 \times 10^{-14}$~\citep{fisher1922interpretation}), blocking $17$ entries via \code{L2-Gate 2} and $7$ bloated composed winners via \code{L2-Gate 3} ($2$--$8$ files, $2.62\times$--$3.80\times$ expansion). However, because Level-1 proposals remained unconstrained, \code{C1\_Clean} entered \emph{Gray Starvation} ($0/24$ durable admissions).
 
 \subsection{V3-E3 Offline Selective Recursion Replay ($n=48$, $\$0.00$)}
 Using \code{selective\_recursion.py} (computing structural AST/token divergence $d(b_1, b_2) \in [0, 1]$ and static flags strictly from base rollouts), we counterfactually replayed all $48$ frozen V2-Final runs (Table~\ref{tab:e3_replay} and Figure~\ref{fig:selective_power}). At $\theta = 0.20$, skipping $14.6\%$ ($7/48$) high-agreement tasks saved $7.16\%$ USD ($0.9284\times$; $7.71\%$ tokens) with $\Delta V = 0.000$ and $0$ missed gains, confirming Theorem~\ref{thm:sel_rec} weak Pareto dominance. At $\theta = 0.50$, skipping $72.9\%$ saved $61.37\%$ USD, but revealed a \emph{correlated consensus error} in \code{C1\_Clean} \code{holdout\_s3} \code{sc\_test\_02\_rfc\_csv\_dialect}: both \code{base1} and \code{base2} scored $60.0$ with low divergence ($d=0.2761<0.30$) by agreeing on the same faulty CSV parser, whereas Level-1 composition rescued the task to \code{agg2=90.0} ($+30.0$ pts). Thus $\theta=0.20$ safely retained recursion while $\theta \ge 0.30$ skipped it.
@@ -436,6 +437,9 @@ Our results demonstrate that in blind RSI agent loops, lightweight zero-token st
 \item \textbf{Live Confirmation of Causal \code{L2-Gate 3b}:} While deterministic offline replay on frozen \code{V3\_Green} traces confirms that universal-failure + causal \code{L2-Gate 3b} quarantines \code{p03} while keeping $5/5$ clean entries ($p=0.03727$ vs.\ \code{s3}), live runs with \code{p03} excluded from downstream \code{EXPERIENCE.md} and selective recursion on larger non-ceiling suites remain future work.
 \end{enumerate}
 
+\section*{Disclosure of Generative AI Use and Author Responsibility}
+In accordance with arXiv's policy on generative AI language tools, we distinguish two separate roles played by language models in this work. First, as the \emph{experimental subject}, all benchmark rollouts, harness proposals, probes, compositions, selections, and Level-2 reflections were executed strictly by the frozen model \code{google/gemini-3.5-flash-lite} under pre-registered, SHA-256-verified configurations. Second, as a \emph{research and writing assistant}, the author used Google Antigravity powered by \textbf{Gemini 4 Neon (Extra High thinking level)}---together with lightweight auxiliary models for routine scripting, formatting, and test execution---to assist with mathematical formalization, software implementation, statistical analysis scripts, and English manuscript drafting and editing. No AI system is listed as an author. The sole human author (Facundo Antelo) conceived and directed the research program, approved every pre-registered experimental gate, independently reviewed and verified all theorems, proof sketches, empirical ledgers, deterministic offline tests (\code{64/64}), cryptographic checksums, and bibliographic citations, and assumes full and sole responsibility for all contents of this manuscript.
+
 \bibliographystyle{plainnat}
 \bibliography{references}
 
@@ -454,19 +458,6 @@ Condition on $B \sim \mathrm{Bernoulli}(p_B)$. When $B=0$ (prob.\ $1-p_B$), $G(c
 \end{itemize}
 Grouping coefficients of $-\varepsilon_{\mathrm{sel}}(1-\beta_G)$ and $\alpha_G(1-\eta)\delta$ gives $\mathbb{E}[\Delta R \mid B{=}1] = \alpha_G(1-\beta_G\varepsilon_{\mathrm{sel}})(1-\eta)\delta - (1-\beta_G)\varepsilon_{\mathrm{sel}}(V^*-\eta\delta)$. Applying $(1-p_B)\mathbb{E}[\Delta R \mid B{=}0] + p_B\mathbb{E}[\Delta R \mid B{=}1]$ yields Eq.~\eqref{eq:thm1}. Zero-token pruning yields $\mathrm{Tok}(S\circ G) \le \mathrm{Tok}(S)$.
 \end{proof}
-
-\begin{proof}[Proof Sketch of Theorem~\ref{thm:l2_phase}]
-For Part~2A, $L_t = \sum_{s=0}^{t-1} A_s$ has expectation $t\,p_{\mathrm{adm}}$ by Assumption~3, so $\mathbb{E}[\sum_{t=0}^{T-1}\Delta\mathrm{Tok}_t] = p_{\mathrm{adm}}\bar{\ell}_{\mathrm{step}}\sum_{t=0}^{T-1} t = \frac{T(T-1)}{2}p_{\mathrm{adm}}\bar{\ell}_{\mathrm{step}}$. For Part~2B, define $X_s := A_s(\mu_+(1-Z_s) - \mu_- Z_s)$. By Assumption~3 and the tower property, $\mathbb{E}[X_s] = p_{\mathrm{adm}}(\mu_+(1-\rho_{\mathrm{pois}}) - \mu_-\rho_{\mathrm{pois}}) =: \Delta_{\mathrm{step}}$. Summing over $s<t$ via Assumption~4 gives $\mathbb{E}[V_t - V_0] = t\,\Delta_{\mathrm{step}} > 0 \iff p_{\mathrm{adm}}>0$ and $\rho_{\mathrm{pois}} < \mu_+/(\mu_++\mu_-) =: \rho_{\mathrm{crit}}$. Defining centered martingale differences $D_s := X_s - \mathbb{E}[X_s]$ with $X_s \in [-\mu_-, \mu_+]$ (range width $\mu_++\mu_-$) and applying Azuma--Hoeffding~\citep{azuma1967weighted,hoeffding1963probability} to $M_T = \sum_{s=0}^{T-1} D_s$ gives $P(V_T \le V_0) = P(M_T \le -T\Delta_{\mathrm{step}}) \le \exp(-2(T\Delta_{\mathrm{step}})^2 / (T(\mu_++\mu_-)^2)) = \exp(-2T p_{\mathrm{adm}}^2 (\rho_{\mathrm{crit}} - \rho_{\mathrm{pois}})^2)$.
-\end{proof}
-
-\begin{proof}[Proof Sketch of Theorems~\ref{thm:sel_rec} and \ref{thm:power}]
-For Theorem~\ref{thm:sel_rec}, when $z_t(\theta)=1$ (prob.\ $q(\theta)$), $\pi_\theta$ matches $\pi_0$; when $z_t(\theta)=0$ (prob.\ $1-q(\theta)$), $\pi_\theta$ saves $c_{\mathrm{rec}}$ and incurs expected quality change $r_{\mathrm{prevent}}\bar{\ell}_{\mathrm{collapse}} - r_{\mathrm{miss}}\bar{g}_{\mathrm{miss}}$. Combining expectations in $\Delta U(\theta) = \mathbb{E}[V_{\pi_\theta} - V_{\pi_0}] + \lambda\mathbb{E}[C_{\pi_0} - C_{\pi_\theta}]$ yields the boundary. For Theorem~\ref{thm:power}, $80\%$-power paired $z$-testing requires $n \ge (z_\Sigma\sigma_\Delta/\mathrm{MDE})^2$, budget caps $n \le \lfloor B_{\max}/c_{\mathrm{pair}}(\theta)\rfloor$, and bounded $V \in [0,100]$ caps attainable $\mathrm{MDE} \le 100 - \mathbb{E}[V_{\mathrm{base}}]$.
-\end{proof}
-
-\section{Reproducibility, Checksums, and Spend Accounting}
-\label{app:repro}
-
-All frozen configurations (\code{7/7} V2-Final + \code{4/4} V3-Green + V1 calibration) pass SHA-256 verification (Table~\ref{tab:sha256}), \code{upstream/harness2/} (\code{6868817518876de8fd170c6a8354daca273b6191}) is untouched, and \code{python3 -m unittest discover -s tests -q} passes \code{64/64} tests at $\$0.00$. Table~\ref{tab:spend} accounts for all $2{,}408$ API calls ($15{,}851{,}156$ tokens, $\$10.322525$ USD) across V1--V3.
 
 \begin{table*}[t]
 \centering
@@ -493,7 +484,7 @@ V3-Green (4/4) & \code{src/eval/analyze\_v3\_green.py} & \code{004e427c848d7f5ea
 \caption{Verified SHA-256 digests for all frozen V1, V2-Final (\code{7/7}), and V3-Green (\code{4/4}) artifacts.}
 \label{tab:sha256}
 
-\vspace{16pt}
+\vspace{12pt}
 \centering
 \scriptsize
 \setlength{\tabcolsep}{5pt}
@@ -520,5 +511,18 @@ Direct Gemini Subtotal & Direct Gemini API & 362 & 2,304,104 & \$1.671763 \\
 \caption{Complete cumulative token and USD spend accounting across V1, V2, and V3.}
 \label{tab:spend}
 \end{table*}
+
+\begin{proof}[Proof Sketch of Theorem~\ref{thm:l2_phase}]
+For Part~2A, $L_t = \sum_{s=0}^{t-1} A_s$ has expectation $t\,p_{\mathrm{adm}}$ by Assumption~3, so $\mathbb{E}[\sum_{t=0}^{T-1}\Delta\mathrm{Tok}_t] = p_{\mathrm{adm}}\bar{\ell}_{\mathrm{step}}\sum_{t=0}^{T-1} t = \frac{T(T-1)}{2}p_{\mathrm{adm}}\bar{\ell}_{\mathrm{step}}$. For Part~2B, define $X_s := A_s(\mu_+(1-Z_s) - \mu_- Z_s)$. By Assumption~3 and the tower property, $\mathbb{E}[X_s] = p_{\mathrm{adm}}(\mu_+(1-\rho_{\mathrm{pois}}) - \mu_-\rho_{\mathrm{pois}}) =: \Delta_{\mathrm{step}}$. Summing over $s<t$ via Assumption~4 gives $\mathbb{E}[V_t - V_0] = t\,\Delta_{\mathrm{step}} > 0 \iff p_{\mathrm{adm}}>0$ and $\rho_{\mathrm{pois}} < \mu_+/(\mu_++\mu_-) =: \rho_{\mathrm{crit}}$. Defining centered martingale differences $D_s := X_s - \mathbb{E}[X_s]$ with $X_s \in [-\mu_-, \mu_+]$ (range width $\mu_++\mu_-$) and applying Azuma--Hoeffding~\citep{azuma1967weighted,hoeffding1963probability} to $M_T = \sum_{s=0}^{T-1} D_s$ gives $P(V_T \le V_0) = P(M_T \le -T\Delta_{\mathrm{step}}) \le \exp(-2(T\Delta_{\mathrm{step}})^2 / (T(\mu_++\mu_-)^2)) = \exp(-2T p_{\mathrm{adm}}^2 (\rho_{\mathrm{crit}} - \rho_{\mathrm{pois}})^2)$.
+\end{proof}
+
+\begin{proof}[Proof Sketch of Theorems~\ref{thm:sel_rec} and \ref{thm:power}]
+For Theorem~\ref{thm:sel_rec}, when $z_t(\theta)=1$ (prob.\ $q(\theta)$), $\pi_\theta$ matches $\pi_0$; when $z_t(\theta)=0$ (prob.\ $1-q(\theta)$), $\pi_\theta$ saves $c_{\mathrm{rec}}$ and incurs expected quality change $r_{\mathrm{prevent}}\bar{\ell}_{\mathrm{collapse}} - r_{\mathrm{miss}}\bar{g}_{\mathrm{miss}}$. Combining expectations in $\Delta U(\theta) = \mathbb{E}[V_{\pi_\theta} - V_{\pi_0}] + \lambda\mathbb{E}[C_{\pi_0} - C_{\pi_\theta}]$ yields the boundary. For Theorem~\ref{thm:power}, $80\%$-power paired $z$-testing requires $n \ge (z_\Sigma\sigma_\Delta/\mathrm{MDE})^2$, budget caps $n \le \lfloor B_{\max}/c_{\mathrm{pair}}(\theta)\rfloor$, and bounded $V \in [0,100]$ caps attainable $\mathrm{MDE} \le 100 - \mathbb{E}[V_{\mathrm{base}}]$.
+\end{proof}
+
+\section{Reproducibility, Checksums, and Spend Accounting}
+\label{app:repro}
+
+All frozen configurations (\code{7/7} V2-Final + \code{4/4} V3-Green + V1 calibration) pass SHA-256 verification (Table~\ref{tab:sha256}), \code{upstream/harness2/} (\code{6868817518876de8fd170c6a8354daca273b6191}) is untouched, and \code{python3 -m unittest discover -s tests -q} passes \code{64/64} tests at $\$0.00$. Table~\ref{tab:spend} accounts for all $2{,}408$ API calls ($15{,}851{,}156$ tokens, $\$10.322525$ USD) across V1--V3.
 
 \end{document}

@@ -3,8 +3,10 @@ message: "If you use this research repository, code, or empirical findings, plea
 title: "Harness² V1 -> V3 Improvement Research: Zero-Token Structural Verification, Level-2 Anti-Poisoning Phase Transitions, and Budgeted Green-Zone Transfer"
 type: software
 authors:
-  - given-names: Facundo
+  - family-names: Antelo
+    given-names: Facundo
     alias: fAcuggod
+    affiliation: "Universidad de Buenos Aires (UBA)"
 repository-code: "https://github.com/fAcuggod/harness2-improvement-research"
 url: "https://github.com/fAcuggod/harness2-improvement-research"
 license: MIT

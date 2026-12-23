@@ -2,12 +2,14 @@
 
 **Zero-Token Structural Verification, Level-2 Anti-Poisoning Phase Transitions, and Budgeted Green-Zone Transfer**
 
+**Author:** Facundo Antelo — Computer Science Student, Universidad de Buenos Aires (UBA)
+
 [![Tests](https://img.shields.io/badge/unittest-64%2F64%20passing-brightgreen)](#verification--reproducibility)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Upstream Commit](https://img.shields.io/badge/upstream-6868817-lightgrey)](https://github.com/google-research/harness2)
 
-📄 **Workshop Paper, Full Technical Reports & Formal Theory:**
-- **[2-Column Workshop Paper PDF (`paper/harness2_workshop_paper.pdf`)](paper/harness2_workshop_paper.pdf)** ([LaTeX source](paper/harness2_workshop_paper.tex), [BibTeX](paper/references.bib))
+📄 **Workshop / arXiv Paper, Full Technical Reports & Formal Theory:**
+- **[2-Column Paper PDF (`paper/harness2_workshop_paper.pdf`)](paper/harness2_workshop_paper.pdf)** ([LaTeX source](paper/harness2_workshop_paper.tex), [BibTeX](paper/references.bib), [arXiv source tarball](paper/arxiv_submission.tar.gz))
 - **[Unified V1 → V3 Markdown Report (`results/FINAL_RESEARCH_REPORT_V1_V3.md`)](results/FINAL_RESEARCH_REPORT_V1_V3.md)**
 - **[Compiled Full Technical Report PDF (`results/FINAL_RESEARCH_REPORT_V1_V3.pdf`)](results/FINAL_RESEARCH_REPORT_V1_V3.pdf)**
 - **[V3 Formal Proofs & Theorems 1–3 (`docs/V3_THEORY_AND_PROOFS.md`)](docs/V3_THEORY_AND_PROOFS.md)**
@@ -70,8 +72,9 @@ In **V3**, we proved three formal theorems ([docs/V3_THEORY_AND_PROOFS.md](docs/
 │   ├── upstream_map.md              # Interface map of pinned google-research/harness2
 │   └── V3_THEORY_AND_PROOFS.md      # Complete V3 proofs (Theorems 1–3, Corollaries, Power Law)
 ├── paper/
-│   ├── harness2_workshop_paper.tex  # 2-column LaTeX workshop paper source
-│   ├── harness2_workshop_paper.pdf  # Compiled 10-page workshop paper PDF
+│   ├── harness2_workshop_paper.tex  # 2-column arXiv-ready LaTeX paper source
+│   ├── harness2_workshop_paper.pdf  # Compiled 2-column paper PDF
+│   ├── arxiv_submission.tar.gz      # Verified self-contained arXiv AutoTeX source bundle
 │   └── references.bib               # BibTeX bibliography
 ├── src/
 │   ├── selector/                    # static_delivery_gate.py (frozen), listwise_v2.py (frozen), selective_recursion.py, V1 selectors
