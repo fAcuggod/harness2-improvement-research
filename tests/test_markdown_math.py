@@ -1,7 +1,7 @@
 """Static and pdflatex verification of GitHub Flavored Markdown (GFM) LaTeX rendering.
 
 Runs completely offline (no network calls) inside ``unittest`` and validates:
-1. All 6 documentation/report Markdown files render cleanly under GFM math rules:
+1. All 7 documentation/report Markdown files render cleanly under GFM math rules:
    - Display equations use standalone ``$$\\n...\\n$$`` blocks surrounded by blank lines.
    - Balanced ``$$`` / ``$`` delimiters and balanced ``{`` / ``}`` braces in every math span.
    - No pipe ``|`` characters inside math spans on Markdown table rows.
@@ -32,7 +32,8 @@ DOC_FILES: tuple[str, ...] = (
     "ARCHITECTURE.md",
     "protocol.md",
     "docs/upstream_map.md",
-    "results/FINAL_RESEARCH_REPORT_V1_V2.md",
+    "docs/V3_THEORY_AND_PROOFS.md",
+    "results/FINAL_RESEARCH_REPORT_V1_V3.md",
     "results/MVP_RESEARCH_REPORT.md",
 )
 

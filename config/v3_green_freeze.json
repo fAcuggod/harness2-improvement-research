@@ -1,0 +1,10 @@
+{
+  "schema_version": "v3-green-freeze-v1",
+  "study_id": "V3-Green-OptionB",
+  "files": {
+    "config/v3_green_manifest.json": "54662828eb3b61958a3befa817100447d940e4f6fb6b3c8ab6afed007cfd1b97",
+    "src/pool/budgeted_proposal.py": "2945c9152ec63b9e368af983f3a25bbcb30b79f82bb1edfeb2180b2bfa97b90b",
+    "src/eval/v3_green_runner.py": "4a659a0928936490e73b895fe835855f1dc25304a0e36f2444f5735dcfa81bc2",
+    "src/eval/analyze_v3_green.py": "004e427c848d7f5ea85b446fb3b41c969c8a5c7f5797c86034fae43cf608dcc4"
+  }
+}

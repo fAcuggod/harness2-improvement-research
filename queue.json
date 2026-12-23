@@ -220,14 +220,70 @@
       "artifacts": [
         "results/v2_v0_deterministic_audit.json",
         "results/v2_v1a_dev3_report.json",
-        "results/v2_final_holdout_report.json",
-        "results/FINAL_RESEARCH_REPORT_V1_V2.md"
+        "results/v2_final_holdout_report.json"
+      ]
+    },
+    {
+      "id": "V3-Theory-E0-E3",
+      "title": "V3 Theoretical Foundation (Theorems 1-3), E0 Calibration, E2 Monte Carlo, & E3 Offline Selective Replay",
+      "status": "COMPLETED",
+      "depends_on": ["V2-Final"],
+      "owner_model": "inherit",
+      "requires_human_checkpoint": false,
+      "experimental_config": {
+        "campaign_status": "COMPLETED",
+        "seed": 20261022,
+        "api_usd": 0.0,
+        "summary": "Proved Theorems 1-3 (Clopper-Pearson 0.00750 >43x below alpha_G^*=0.3253, Theta(T^2) 561.14 tok/step blowup, rho_crit phase boundary, Selective utility & Power-Budget feasibility law); E3 offline replay across n=48 frozen runs found theta=0.20 zero-miss Pareto regime (-7.16% USD, dV=0.000) and correlated consensus error on sc_test_02 (d=0.2761)."
+      },
+      "artifacts": [
+        "docs/V3_THEORY_AND_PROOFS.md",
+        "src/theory/v3_simulator.py",
+        "src/selector/selective_recursion.py",
+        "scripts/v3_e0_calibrate_params.py",
+        "scripts/run_v3_e2_simulation.py",
+        "scripts/run_v3_e3_offline_replay.py",
+        "results/v3_e0_calibration.json",
+        "results/v3_e2_simulation.json",
+        "results/v3_e3_offline_replay.json",
+        "results/figures/fig5_v3_l2_phase_diagram.png",
+        "results/figures/fig6_v3_selective_pareto_and_power.png"
+      ]
+    },
+    {
+      "id": "V3-Green-E4-E5",
+      "title": "V3-Green (S0G + P_budget + P0_L2) Blind Confirmation on holdout_s3 & Unified V1-V3 Packaging",
+      "status": "COMPLETED",
+      "depends_on": ["V3-Theory-E0-E3"],
+      "owner_model": "inherit",
+      "requires_human_checkpoint": false,
+      "experimental_config": {
+        "campaign_status": "COMPLETED",
+        "manifest": "config/v3_green_manifest.json",
+        "freeze": "config/v3_green_freeze.json",
+        "stream": "holdout_s3",
+        "n_tasks": 12,
+        "measured_total_tokens": 1073166,
+        "measured_total_usd": 0.694796,
+        "openrouter_remaining_usd": 1.365104,
+        "summary": "Unlocked Green Viable Zone: 6/12 structural clean_valid (p=0.0137 s3 / p=0.000474 s3+s4, rho_struct=0.00); 5/12 strict oracle-semantic clean (p=0.0373 s3 / p=0.00210 s3+s4, 1/6=16.7% p03 L2-Gate 3b base_had_static_failure loophole); 0.9791x tokens and 0.9316x USD vs C0; null overall V (p=1.0, p04..p11 late-stream mean 99.17)."
+      },
+      "artifacts": [
+        "src/pool/budgeted_proposal.py",
+        "src/eval/v3_green_runner.py",
+        "src/eval/analyze_v3_green.py",
+        "results/v3_green_holdout_s3_report.json",
+        "results/FINAL_RESEARCH_REPORT_V1_V3.md",
+        "results/FINAL_RESEARCH_REPORT_V1_V3.pdf"
       ]
     }
   ],
   "campaign_status": "COMPLETED",
   "final_reports": [
     "results/v2_final_holdout_report.json",
-    "results/FINAL_RESEARCH_REPORT_V1_V2.md"
+    "results/v3_green_holdout_s3_report.json",
+    "docs/V3_THEORY_AND_PROOFS.md",
+    "results/FINAL_RESEARCH_REPORT_V1_V3.md",
+    "results/FINAL_RESEARCH_REPORT_V1_V3.pdf"
   ]
 }

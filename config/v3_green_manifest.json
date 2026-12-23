@@ -1,0 +1,121 @@
+{
+  "schema_version": "v3-green-manifest-v1",
+  "study_id": "V3-Green-OptionB",
+  "split": "test",
+  "stream_id": "holdout_s3",
+  "derived_from": "test_s3",
+  "seed": 20261003,
+  "n_tasks": 12,
+  "source_v2_manifest": {
+    "path": "config/v2_final_manifest.json",
+    "sha256": "bcd5a8d4f2cfd84e50f93365b8a04c5177ca06578810851eb8aa86ff005c8ba2"
+  },
+  "task_ids": [
+    "oc_test_02_cookie_jar_parser",
+    "sc_test_06_invoice_tax_json",
+    "sc_test_04_json_patch_rfc6902",
+    "oc_test_04_mime_content_type",
+    "oc_test_05_jwt_claims_validator",
+    "oa_test_06_municipal_bond_disclosure",
+    "sc_test_02_rfc_csv_dialect",
+    "sc_test_05_rate_limiter_token_bucket",
+    "oa_test_02_clinical_trial_compliance",
+    "sc_test_03_topo_dag_plan",
+    "oa_test_05_cyber_breach_forensics",
+    "sc_test_01_interval_calendar"
+  ],
+  "holdout_tasks": [
+    {
+      "task_id": "oc_test_02_cookie_jar_parser",
+      "stratum": "over_constrain_prone",
+      "expected_regime": "strict_contract"
+    },
+    {
+      "task_id": "sc_test_06_invoice_tax_json",
+      "stratum": "strict_contract",
+      "expected_regime": "strict_contract"
+    },
+    {
+      "task_id": "sc_test_04_json_patch_rfc6902",
+      "stratum": "strict_contract",
+      "expected_regime": "strict_contract"
+    },
+    {
+      "task_id": "oc_test_04_mime_content_type",
+      "stratum": "over_constrain_prone",
+      "expected_regime": "strict_contract"
+    },
+    {
+      "task_id": "oc_test_05_jwt_claims_validator",
+      "stratum": "over_constrain_prone",
+      "expected_regime": "strict_contract"
+    },
+    {
+      "task_id": "oa_test_06_municipal_bond_disclosure",
+      "stratum": "open_analysis",
+      "expected_regime": "open_analysis"
+    },
+    {
+      "task_id": "sc_test_02_rfc_csv_dialect",
+      "stratum": "strict_contract",
+      "expected_regime": "strict_contract"
+    },
+    {
+      "task_id": "sc_test_05_rate_limiter_token_bucket",
+      "stratum": "strict_contract",
+      "expected_regime": "strict_contract"
+    },
+    {
+      "task_id": "oa_test_02_clinical_trial_compliance",
+      "stratum": "open_analysis",
+      "expected_regime": "open_analysis"
+    },
+    {
+      "task_id": "sc_test_03_topo_dag_plan",
+      "stratum": "strict_contract",
+      "expected_regime": "strict_contract"
+    },
+    {
+      "task_id": "oa_test_05_cyber_breach_forensics",
+      "stratum": "open_analysis",
+      "expected_regime": "open_analysis"
+    },
+    {
+      "task_id": "sc_test_01_interval_calendar",
+      "stratum": "strict_contract",
+      "expected_regime": "strict_contract"
+    }
+  ],
+  "arm": {
+    "name": "V3_Green",
+    "condition": "S0G_P_budget_L2_k2",
+    "selector": "S0G",
+    "proposal_policy": "P_budget",
+    "l2_policy": "P0_L2",
+    "pool_kind": "mixed",
+    "k": 2,
+    "iso_rollouts_per_task": 8,
+    "strict_edits": true,
+    "max_files": 2,
+    "max_expansion_ratio": 2.4,
+    "backend": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "reasoning_effort": "low",
+    "max_usd": 0.9
+  },
+  "preregistered": {
+    "hypotheses": {
+      "H_V3_1": "V3_Green (S0G + P_budget + P0_L2) unlocks Green-Zone clean_valid admission >= 4/12 on holdout_s3 with two-sided Fisher exact p < 0.05 vs C1_Clean.",
+      "H_V3_2": "V3_Green achieves 0/12 contaminated entries in durable EXPERIENCE.md (rho_pois = 0.0 < rho_crit).",
+      "H_V3_3": "V3_Green achieves Pareto token parity (token ratio <= 1.05x vs C0) and non-inferiority in V_selected on holdout_s3."
+    },
+    "max_files": 2,
+    "max_expansion_ratio": 2.4,
+    "max_usd": 0.9,
+    "bootstrap": {
+      "method": "paired_bootstrap_95_ci",
+      "B": 10000,
+      "seed": 20261022
+    }
+  }
+}
