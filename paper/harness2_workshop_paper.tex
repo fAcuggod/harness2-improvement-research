@@ -1,9 +1,13 @@
 \pdfoutput=1
+\RequirePackage{fix-cm}
 \documentclass[10pt,letterpaper]{article}
 
 \usepackage[left=0.92in,right=0.92in,top=0.88in,bottom=0.88in]{geometry}
-\usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=0.90]{helvet}
+\renewcommand{\$}{\ifmmode\mathdollar\else\textnormal{$\mathdollar$}\fi}
+\renewcommand{\labelitemi}{\textnormal{$\bullet$}}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{graphicx}
@@ -35,7 +39,7 @@
 
 \graphicspath{{figures/}{../results/figures/}}
 
-\linespread{1.08}
+\linespread{1.05}
 \captionsetup{font=small,labelfont=bf,skip=5pt}
 \setlength{\emergencystretch}{3em}
 \setlength{\parskip}{4pt}
@@ -58,7 +62,7 @@
 \fancyhead[L]{\footnotesize\sffamily\color{MetaGray} Zero-Token Structural Verification and Budgeted Anti-Poisoning for \textsc{Harness}$^2$}
 \fancyhead[R]{\footnotesize\sffamily\color{MetaGray} F.\ Antelo}
 \fancyfoot[C]{\footnotesize\sffamily\color{MetaGray}\thepage}
-\setlength{\headheight}{14pt}
+\setlength{\headheight}{19pt}
 
 % Allow clean line-wrapping inside monospace identifiers
 \newcommand{\code}[1]{{\small\texttt{\begingroup\hyphenchar\font=`\-\relax #1\endgroup}}}
@@ -81,9 +85,7 @@
 \thispagestyle{plain}
 
 % Modern single-column preprint header (Google Research / arXiv style)
-\vspace*{-12pt}
-{\color{AccentBlue}\noindent\rule{\textwidth}{1.6pt}}
-\vspace{8pt}
+\vspace*{-14pt}
 \begin{flushleft}
 {\LARGE\bfseries\sffamily Zero-Token Structural Verification and Budgeted Anti-Poisoning for Recursive Self-Improving Agent Harnesses\par}
 \vspace{9pt}
@@ -91,7 +93,7 @@
 \vspace{2pt}
 {\small\color{MetaGray} Computer Science Student, Universidad de Buenos Aires (UBA), Buenos Aires, Argentina\par}
 \vspace{3pt}
-{\footnotesize\color{MetaGray} Code: \href{https://github.com/fAcuggod/harness2-improvement-research}{\code{github.com/fAcuggod/harness2-improvement-research}} \;\textbar\; Frozen Executor: \code{google/gemini-3.5-flash-lite}\par}
+{\footnotesize\color{MetaGray} Code: \href{https://github.com/fAcuggod/harness2-improvement-research}{\code{github.com/fAcuggod/harness2-improvement-research}} \;$\vert$\; Frozen Executor: \code{google/gemini-3.5-flash-lite}\par}
 \end{flushleft}
 \vspace{4pt}
 {\color{RuleSlate}\noindent\rule{\textwidth}{0.6pt}}
